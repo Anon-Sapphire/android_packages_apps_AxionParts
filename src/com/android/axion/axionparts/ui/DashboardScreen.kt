@@ -474,6 +474,7 @@ private fun DetailScreen(
         "trickystore" -> TrickyStoreScreen(onBackClick = onBackClick)
         "playintegrityfix" -> PlayIntegrityFixScreen(onBackClick = onBackClick)
         "appspoofing", "gamespoofing" -> AppSpoofingScreen(onBackClick = onBackClick)
+        "advancedspoof" -> AdvancedSpoofScreen(onBackClick = onBackClick)
         "pcmode" -> PcModeScreen(onBackClick = onBackClick)
         "routines" -> RoutinesScreen(onBackClick = onBackClick)
         "performance" ->
@@ -536,6 +537,7 @@ private fun DetailPaneContent(
         "trickystore" -> TrickyStoreScreen(onBackClick = onClose)
         "playintegrityfix" -> PlayIntegrityFixScreen(onBackClick = onClose)
         "appspoofing", "gamespoofing" -> AppSpoofingScreen(onBackClick = onClose)
+        "advancedspoof" -> AdvancedSpoofScreen(onBackClick = onClose)
         "pcmode" -> PcModeScreen(onBackClick = onClose)
         "routines" -> RoutinesScreen(onBackClick = onClose)
         "performance" ->

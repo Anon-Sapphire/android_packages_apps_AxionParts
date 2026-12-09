@@ -42,6 +42,7 @@ import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Gamepad
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.ScreenshotMonitor
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -101,6 +102,7 @@ fun EssentialsScreen(
                         onNavigateToTrickyStore = { currentSubScreen = "trickystore" },
                         onNavigateToPlayIntegrityFix = { currentSubScreen = "playintegrityfix" },
                         onNavigateToAppSpoofing = { currentSubScreen = "appspoofing" },
+                        onNavigateToAdvancedSpoof = { currentSubScreen = "advancedspoof" },
                         onNavigateToDualApps = { currentSubScreen = "dual_apps" },
                     )
                 }
@@ -117,6 +119,9 @@ fun EssentialsScreen(
             "appspoofing", "gamespoofing" -> {
                 AppSpoofingScreen(onBackClick = { currentSubScreen = null })
             }
+            "advancedspoof" -> {
+                AdvancedSpoofScreen(onBackClick = { currentSubScreen = null })
+            }
             "dual_apps" -> {
                 DualAppsScreen(onBackClick = { currentSubScreen = null })
             }
@@ -132,6 +137,7 @@ private fun EssentialsContent(
     onNavigateToTrickyStore: () -> Unit = {},
     onNavigateToPlayIntegrityFix: () -> Unit = {},
     onNavigateToAppSpoofing: () -> Unit = {},
+    onNavigateToAdvancedSpoof: () -> Unit = {},
     onNavigateToDualApps: () -> Unit = {},
 ) {
     val context = LocalContext.current
@@ -210,6 +216,14 @@ private fun EssentialsContent(
                     summary = stringResource(R.string.app_spoofing_summary),
                     icon = Icons.Default.Gamepad,
                     onClick = onNavigateToAppSpoofing,
+                )
+            }
+            item {
+                ClickablePreference(
+                    title = stringResource(R.string.advanced_spoof_title),
+                    summary = stringResource(R.string.advanced_spoof_summary),
+                    icon = Icons.Default.Speed,
+                    onClick = onNavigateToAdvancedSpoof,
                 )
             }
         }

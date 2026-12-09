@@ -252,6 +252,15 @@
     <string name="apps_configured">%1$d apps configured</string>
     <string name="no_apps_configured">No apps configured</string>
     <string name="configured_apps">Configured apps</string>
+
+    <!-- Advanced CPU / GPU spoof -->
+    <string name="advanced_spoof_title">Advanced CPU / GPU Spoof</string>
+    <string name="advanced_spoof_summary">Spoof the GPU renderer and CPU model reported to specific apps</string>
+    <string name="advanced_spoof_note">Changes apply the next time the app starts. Force stop the app after changing its profile.</string>
+    <string name="advanced_spoof_empty_summary">Add an app and pick the GPU and CPU it should see</string>
+    <string name="advanced_spoof_gpu">GPU</string>
+    <string name="advanced_spoof_cpu">CPU / SoC</string>
+    <string name="advanced_spoof_stock">Not spoofed</string>
     <string name="no_apps_configured_empty">No apps configured</string>
     <string name="add_apps_to_spoof">Add apps to start spoofing device properties</string>
     <string name="configuration_saved">Configuration saved</string>
