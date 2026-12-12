@@ -158,6 +158,8 @@ private const val SETTINGS_KEY_ENABLED = "ax_dynamic_bar_enabled"
 private const val SETTINGS_KEY_KEYGUARD_ENABLED = "ax_dynamic_bar_keyguard_enabled"
 private const val SETTINGS_KEY_EVENTS = "ax_dynamic_bar_events"
 private const val SETTINGS_KEY_KEYGUARD_HIDE_MEDIA = "ax_dynamic_bar_keyguard_hide_media_player"
+private const val SETTINGS_KEY_KEYGUARD_MUSIC_PILL = "ax_dynamic_bar_keyguard_music_pill"
+private const val SETTINGS_KEY_KEYGUARD_COLOROS_STYLE = "ax_dynamic_bar_keyguard_coloros_style"
 
 @Composable
 fun DynamicBarScreen(onBackClick: () -> Unit) {
@@ -254,6 +256,23 @@ internal fun DynamicBarMainContent(
                     summary = stringResource(R.string.dynamic_bar_keyguard_enable_summary),
                     defaultValue = true,
                     enabled = isEnabled,
+                )
+            }
+            item {
+                SecureSettingSwitch(
+                    settingKey = SETTINGS_KEY_KEYGUARD_MUSIC_PILL,
+                    title = stringResource(R.string.dynamic_bar_keyguard_music_pill),
+                    summary = stringResource(R.string.dynamic_bar_keyguard_music_pill_summary),
+                    defaultValue = false,
+                )
+            }
+            item {
+                SecureSettingSwitch(
+                    settingKey = SETTINGS_KEY_KEYGUARD_COLOROS_STYLE,
+                    title = stringResource(R.string.dynamic_bar_keyguard_coloros_style),
+                    summary = stringResource(R.string.dynamic_bar_keyguard_coloros_style_summary),
+                    defaultValue = false,
+                    enabled = isEnabled && isKeyguardEnabled,
                 )
             }
             item {
