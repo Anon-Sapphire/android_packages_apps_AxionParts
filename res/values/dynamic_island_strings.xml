@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2025-2026 AxionOS Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
+    <string name="dynamic_island">Dynamic Island</string>
+    <string name="dynamic_island_summary">Live activities in a pill around the camera</string>
+    <string name="dynamic_island_enable">Enable Dynamic Island</string>
+    <string name="dynamic_island_enable_summary">Show media, calls, timers and system events in an island around the camera cutout</string>
+    <string name="dynamic_island_general">General</string>
+    <string name="dynamic_island_lockscreen">Show on lock screen</string>
+    <string name="dynamic_island_lockscreen_summary">Also show the island on the lock screen</string>
+    <string name="dynamic_island_hide_lockscreen_content">Hide notification content on lock screen</string>
+    <string name="dynamic_island_hide_lockscreen_content_summary">Only show app and count while the device is locked</string>
+    <string name="dynamic_island_disable_landscape">Hide in landscape</string>
+    <string name="dynamic_island_disable_landscape_summary">Turn the island off while the screen is rotated</string>
+    <string name="dynamic_island_alt_animation">Fluid animations</string>
+    <string name="dynamic_island_alt_animation_summary">Animate popup content together with the island shape</string>
+    <string name="dynamic_island_alt_media">Alternative media player</string>
+    <string name="dynamic_island_alt_media_summary">Use the alternative layout for the media popup</string>
+    <string name="dynamic_island_alt_flashlight">Alternative flashlight card</string>
+    <string name="dynamic_island_alt_flashlight_summary">Use the alternative layout for the flashlight popup</string>
+    <string name="dynamic_island_popup_color">Popup background</string>
+    <string name="dynamic_island_popup_color_default">Default</string>
+    <string name="dynamic_island_popup_color_blur">Blur</string>
+    <string name="dynamic_island_popup_color_black">Solid black</string>
+    <string name="dynamic_island_width_scale">Island width</string>
+    <string name="dynamic_island_height_scale">Island height</string>
+    <string name="dynamic_island_scale_summary">Scale relative to the default size</string>
+    <string name="dynamic_island_style">Style</string>
+    <string name="dynamic_island_theme">Theme</string>
+    <string name="dynamic_island_theme_system">Follow system</string>
+    <string name="dynamic_island_theme_light">Light</string>
+    <string name="dynamic_island_theme_dark">Dark</string>
+    <string name="dynamic_island_animation_style">Animation style</string>
+    <string name="dynamic_island_animation_original">Spring</string>
+    <string name="dynamic_island_animation_morph">Smooth</string>
+    <string name="dynamic_island_animation_coloros">ColorOS</string>
+    <string name="dynamic_island_stacked_compact">Stacked compact mode</string>
+    <string name="dynamic_island_stacked_compact_summary">Stack several activities in one compact popup</string>
+    <string name="dynamic_island_always_visible">Always visible</string>
+    <string name="dynamic_island_always_visible_summary">Keep a small island around the camera even when nothing is active</string>
+    <string name="dynamic_island_haptics">Haptics</string>
+    <string name="dynamic_island_haptics_summary">Vibrate on island gestures</string>
+    <string name="dynamic_island_reduce_motion">Reduce motion</string>
+    <string name="dynamic_island_reduce_motion_summary">Use simpler island animations</string>
+    <string name="dynamic_island_events">System events</string>
+    <string name="dynamic_island_event_battery">Charging</string>
+    <string name="dynamic_island_event_battery_summary">Charger connected, live charging details and battery saver</string>
+    <string name="dynamic_island_event_unlock">Face / fingerprint unlock</string>
+    <string name="dynamic_island_event_unlock_summary">Show an unlock animation</string>
+    <string name="dynamic_island_event_bluetooth">Bluetooth</string>
+    <string name="dynamic_island_event_bluetooth_summary">Device connected, with earbud battery levels</string>
+    <string name="dynamic_island_event_calls">Calls</string>
+    <string name="dynamic_island_event_calls_summary">Incoming and ongoing calls, including Telegram calls</string>
+    <string name="dynamic_island_event_notifications">Notifications</string>
+    <string name="dynamic_island_event_notifications_summary">Preview new notifications with inline reply</string>
+    <string name="dynamic_island_event_ongoing">Ongoing activities</string>
+    <string name="dynamic_island_event_ongoing_summary">Navigation, deliveries and other promoted notifications</string>
+    <string name="dynamic_island_event_hotspot">Hotspot</string>
+    <string name="dynamic_island_event_hotspot_summary">Hotspot turned on and connected devices</string>
+    <string name="dynamic_island_event_vpn">VPN</string>
+    <string name="dynamic_island_event_vpn_summary">VPN connected or disconnected</string>
+    <string name="dynamic_island_event_ringer">Ringer mode</string>
+    <string name="dynamic_island_event_ringer_summary">Ring, vibrate and silent changes</string>
+    <string name="dynamic_island_event_timer">Timers</string>
+    <string name="dynamic_island_event_timer_summary">Running clock app timers</string>
+    <string name="dynamic_island_event_audio_recording">Audio recording</string>
+    <string name="dynamic_island_event_audio_recording_summary">Active voice recordings</string>
+    <string name="dynamic_island_event_now_playing">Now Playing</string>
+    <string name="dynamic_island_event_now_playing_summary">Songs recognized by Now Playing</string>
+    <string name="dynamic_island_popups">Activities</string>
+    <string name="dynamic_island_media_controls">Media</string>
+    <string name="dynamic_island_media_controls_summary">Media player with controls</string>
+    <string name="dynamic_island_redesigned_media">Redesigned media popup</string>
+    <string name="dynamic_island_redesigned_media_summary">Use the redesigned expanded media card</string>
+    <string name="dynamic_island_lyrics">Lyrics</string>
+    <string name="dynamic_island_lyrics_summary">Show synced lyrics for the playing song</string>
+    <string name="dynamic_island_screen_recording">Screen recording</string>
+    <string name="dynamic_island_screen_recording_summary">Countdown and recording controls</string>
+    <string name="dynamic_island_alarms">Alarms</string>
+    <string name="dynamic_island_alarms_summary">Ringing and upcoming alarms</string>
+    <string name="dynamic_island_flashlight">Flashlight</string>
+    <string name="dynamic_island_flashlight_summary">Flashlight state and brightness</string>
+    <string name="dynamic_island_stopwatch">Stopwatch</string>
+    <string name="dynamic_island_stopwatch_summary">Running stopwatch with lap and stop</string>
+    <string name="dynamic_island_live_scores">Live scores</string>
+    <string name="dynamic_island_live_scores_summary">Live sports scores from notifications</string>
+    <string name="dynamic_island_liquid">Liquid island heads-up</string>
+    <string name="dynamic_island_liquid_enable">Liquid island notifications</string>
+    <string name="dynamic_island_liquid_enable_summary">Show heads-up notifications as a liquid drop from the camera cutout</string>
+    <string name="dynamic_island_liquid_style">Liquid island style</string>
+    <string name="dynamic_island_liquid_style_blur">Blur</string>
+    <string name="dynamic_island_liquid_style_dark">Dark surface</string>
+    <string name="dynamic_island_liquid_style_app_icon">App icon color</string>
+    <string name="dynamic_island_liquid_timeout">Liquid island timeout</string>
+    <string name="dynamic_island_liquid_timeout_default">Same as heads-up</string>
+    <string name="dynamic_island_liquid_timeout_never">Never</string>
+    <string name="dynamic_island_liquid_hide_gaming">Hide while gaming</string>
+    <string name="dynamic_island_liquid_hide_gaming_summary">Use regular heads-up while a game is in the foreground</string>
+</resources>

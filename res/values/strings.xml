@@ -798,6 +798,10 @@
     <string name="keywords_kernel_manager">kernel manager, cpu frequency, gpu frequency, governor, tuning, overclock, underclock</string>
     <string name="keywords_ram_plus">ram plus, swap, zram, virtual ram, virtual memory, memory expansion</string>
     <string name="keywords_app_optimization">app optimization, odex, speed up, dexopt, launch speed, pre-compile</string>
+    <!-- HyperOS style shade animation -->
+    <string name="qs_miui_animation_category">Animation</string>
+    <string name="qs_miui_animation_title">HyperOS style animation</string>
+    <string name="qs_miui_animation_summary">Tiles and notifications spread out from the corner you pull the shade down from</string>
 
     <string name="device_extras_title">Device features</string>
     <string name="device_extras_summary">Hardware and device-specific settings</string>

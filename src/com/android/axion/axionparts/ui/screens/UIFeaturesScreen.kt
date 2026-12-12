@@ -46,6 +46,7 @@ private enum class UIFeaturesSubScreen {
     STATUS_BAR,
     DYNAMIC_BAR,
     DYNAMIC_BAR_GUIDE,
+    DYNAMIC_ISLAND,
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -60,6 +61,7 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
             UIFeaturesSubScreen.STATUS_BAR -> stringResource(R.string.status_bar)
             UIFeaturesSubScreen.DYNAMIC_BAR -> stringResource(R.string.dynamic_bar)
             UIFeaturesSubScreen.DYNAMIC_BAR_GUIDE -> stringResource(R.string.dynamic_bar_guide_title)
+            UIFeaturesSubScreen.DYNAMIC_ISLAND -> stringResource(R.string.dynamic_island)
         }
 
     val handleBack: () -> Unit = {
@@ -114,6 +116,9 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                         },
                         onNavigateToStatusBar = { currentScreen = UIFeaturesSubScreen.STATUS_BAR },
                         onNavigateToDynamicBar = { currentScreen = UIFeaturesSubScreen.DYNAMIC_BAR },
+                        onNavigateToDynamicIsland = {
+                            currentScreen = UIFeaturesSubScreen.DYNAMIC_ISLAND
+                        },
                     )
                 UIFeaturesSubScreen.QUICK_SETTINGS ->
                     QuickSettingsContent(modifier = Modifier.padding(innerPadding))
@@ -126,6 +131,8 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                     )
                 UIFeaturesSubScreen.DYNAMIC_BAR_GUIDE ->
                     DynamicBarGuideContent(modifier = Modifier.padding(innerPadding))
+                UIFeaturesSubScreen.DYNAMIC_ISLAND ->
+                    DynamicIslandContent(modifier = Modifier.padding(innerPadding))
             }
         }
     }
@@ -137,6 +144,7 @@ private fun UIFeaturesMainContent(
     onNavigateToQuickSettings: () -> Unit,
     onNavigateToStatusBar: () -> Unit,
     onNavigateToDynamicBar: () -> Unit,
+    onNavigateToDynamicIsland: () -> Unit,
 ) {
     Column(
         modifier =
@@ -168,6 +176,37 @@ private fun UIFeaturesMainContent(
             )
         }
 
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            FeatureCard(
+                title = stringResource(R.string.dynamic_island),
+                subtitle = stringResource(R.string.dynamic_island_summary),
+                icon = Icons.Filled.DynamicFeed,
+                onClick = onNavigateToDynamicIsland,
+                illustrationColor = MaterialTheme.colorScheme.primaryContainer,
+                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(modifier = Modifier.weight(1f))
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        PreferenceGroup(title = stringResource(R.string.qs_miui_animation_category)) {
+            item {
+                SecureSettingSwitch(
+                    settingKey = "axion_qs_miui_animation",
+                    title = stringResource(R.string.qs_miui_animation_title),
+                    summary = stringResource(R.string.qs_miui_animation_summary),
+                    defaultValue = false,
+                )
+            }
+        }
+
         MaintainerPartsSection(slot = PersonalizeSlot.UI_FEATURES)
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -181,6 +220,7 @@ fun QuickSettingsContent(modifier: Modifier = Modifier) {
             modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
     ) {
         Spacer(modifier = Modifier.height(8.dp))
+
 
         PreferenceGroup(title = stringResource(R.string.brightness_slider)) {
             item {
