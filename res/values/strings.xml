@@ -805,7 +805,9 @@
     <!-- HyperOS style shade animation -->
     <string name="qs_modular_category">Quick Settings</string>
     <string name="qs_modular_title">Modular Quick Settings</string>
-    <string name="qs_modular_summary">ColorOS and HyperOS like panel with large tiles, media card and folders. The status bar restarts when you change this. More options in the QS editor</string>
+    <string name="qs_modular_summary">ColorOS and HyperOS like panel with large tiles, media card and folders. More options in the QS editor</string>
+    <string name="qs_modular_restart_title">Restart System UI?</string>
+    <string name="qs_modular_restart_message">The status bar and Quick Settings restart to switch the panel design. The screen goes blank for a few seconds.</string>
     <string name="qs_miui_animation_category">Animation</string>
     <string name="qs_miui_animation_title">HyperOS style animation</string>
     <string name="qs_miui_animation_summary">Tiles and notifications spread out from the corner you pull the shade down from</string>
