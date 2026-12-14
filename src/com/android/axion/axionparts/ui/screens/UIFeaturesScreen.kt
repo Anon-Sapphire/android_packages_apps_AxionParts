@@ -196,6 +196,19 @@ private fun UIFeaturesMainContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        PreferenceGroup(title = stringResource(R.string.qs_modular_category)) {
+            item {
+                SystemSettingSwitch(
+                    settingKey = "qs_mist_enabled",
+                    title = stringResource(R.string.qs_modular_title),
+                    summary = stringResource(R.string.qs_modular_summary),
+                    defaultValue = false,
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
         PreferenceGroup(title = stringResource(R.string.qs_miui_animation_category)) {
             item {
                 SecureSettingSwitch(
