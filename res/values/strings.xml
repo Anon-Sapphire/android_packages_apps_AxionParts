@@ -41,6 +41,11 @@
     <string name="lockscreen_subtitle">Edge light, media &amp; visualizer</string>
     <string name="ui_features">UI Features</string>
     <string name="ui_features_subtitle">Status bar, QS &amp; more</string>
+    <string name="notification_shade">Notification shade</string>
+    <string name="shade_notification_stack">Stacked notifications</string>
+    <string name="shade_notification_stack_summary">Tuck notifications that do not fit behind each other at the bottom of the shade</string>
+    <string name="notification_rim">Glass edge</string>
+    <string name="notification_rim_summary">Soft light along the edges of notification cards</string>
     <string name="sound">Sound</string>
     <string name="sound_subtitle">Per-app volume &amp; multi audio</string>
     <string name="gestures">Gestures</string>
@@ -780,7 +785,7 @@
     <string name="keywords_media_art">media art, lockscreen, album, cover, blur</string>
     <string name="keywords_pulse">pulse, audio, visualizer, navbar</string>
     <string name="keywords_aod">aod, always-on, doze, schedule</string>
-    <string name="keywords_ui_features">status bar, dynamic bar</string>
+    <string name="keywords_ui_features">status bar, dynamic bar, stacked notifications, notification stack, glass edge</string>
     <string name="keywords_sound">per app, volume, multi audio</string>
     <string name="keywords_gestures">gestures, shake gestures, three finger</string>
     <string name="keywords_pcmode">pc mode, desktop</string>

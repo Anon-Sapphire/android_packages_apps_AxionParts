@@ -260,6 +260,27 @@ private fun UIFeaturesMainContent(
             }
         }
 
+        Spacer(modifier = Modifier.height(16.dp))
+
+        PreferenceGroup(title = stringResource(R.string.notification_shade)) {
+            item {
+                SecureSettingSwitch(
+                    settingKey = "ax_shade_notification_stack",
+                    title = stringResource(R.string.shade_notification_stack),
+                    summary = stringResource(R.string.shade_notification_stack_summary),
+                    defaultValue = false,
+                )
+            }
+            item {
+                SecureSettingSwitch(
+                    settingKey = "ax_notification_rim",
+                    title = stringResource(R.string.notification_rim),
+                    summary = stringResource(R.string.notification_rim_summary),
+                    defaultValue = false,
+                )
+            }
+        }
+
         MaintainerPartsSection(slot = PersonalizeSlot.UI_FEATURES)
 
         Spacer(modifier = Modifier.height(32.dp))
