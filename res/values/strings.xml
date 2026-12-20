@@ -808,6 +808,13 @@
     <string name="keywords_ram_plus">ram plus, swap, zram, virtual ram, virtual memory, memory expansion</string>
     <string name="keywords_app_optimization">app optimization, odex, speed up, dexopt, launch speed, pre-compile</string>
     <!-- HyperOS style shade animation -->
+    <string name="qs_glass_category">Quick Settings</string>
+    <string name="qs_glass_title">iOS style QS</string>
+    <string name="qs_glass_summary">Dark control panel that opens from the top right corner. The Notification Center opens from the top left</string>
+    <string name="qs_glass_blue_title">Blue accent</string>
+    <string name="qs_glass_blue_summary">Use blue for what is on, instead of the wallpaper color</string>
+    <string name="qs_glass_restart_title">Restart System UI?</string>
+    <string name="qs_glass_restart_message">The status bar and Quick Settings restart to switch the panel design. The screen goes blank for a few seconds.</string>
     <string name="qs_miui_animation_category">Animation</string>
     <string name="qs_miui_animation_title">HyperOS style animation</string>
     <string name="qs_miui_animation_summary">Tiles and notifications spread out from the corner you pull the shade down from</string>

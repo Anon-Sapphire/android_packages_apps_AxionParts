@@ -1,6 +1,7 @@
 package com.android.axion.axionparts.ui.screens
 
 import android.content.Intent
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -24,10 +25,14 @@ import androidx.compose.material.icons.filled.DynamicFeed
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.SignalCellularAlt
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -196,6 +201,20 @@ private fun UIFeaturesMainContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        PreferenceGroup(title = stringResource(R.string.qs_glass_category)) {
+            item { GlassQsSwitch() }
+            item {
+                SecureSettingSwitch(
+                    settingKey = "ax_glass_qs_blue_accent",
+                    title = stringResource(R.string.qs_glass_blue_title),
+                    summary = stringResource(R.string.qs_glass_blue_summary),
+                    defaultValue = false,
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
         PreferenceGroup(title = stringResource(R.string.qs_miui_animation_category)) {
             item {
                 SecureSettingSwitch(
@@ -233,6 +252,57 @@ private fun UIFeaturesMainContent(
         Spacer(modifier = Modifier.height(32.dp))
     }
 }
+
+/** Changing the panel design restarts SystemUI: asks first, changes only on OK. */
+@Composable
+private fun GlassQsSwitch() {
+    val context = LocalContext.current
+    var glassOn by remember {
+        mutableStateOf(
+            Settings.System.getInt(context.contentResolver, KEY_QS_STYLE, QS_STYLE_STOCK) ==
+                QS_STYLE_GLASS
+        )
+    }
+    var pending by remember { mutableStateOf<Boolean?>(null) }
+    SwitchPreference(
+        title = stringResource(R.string.qs_glass_title),
+        summary = stringResource(R.string.qs_glass_summary),
+        checked = glassOn,
+        onCheckedChange = { pending = it },
+    )
+    pending?.let { target ->
+        AlertDialog(
+            onDismissRequest = { pending = null },
+            title = { Text(stringResource(R.string.qs_glass_restart_title)) },
+            text = { Text(stringResource(R.string.qs_glass_restart_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pending = null
+                        glassOn = target
+                        Settings.System.putInt(
+                            context.contentResolver,
+                            KEY_QS_STYLE,
+                            if (target) QS_STYLE_GLASS else QS_STYLE_STOCK,
+                        )
+                    }
+                ) {
+                    Text(stringResource(android.R.string.ok))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pending = null }) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            },
+        )
+    }
+}
+
+// Same key and values as MistQsMode in SystemUI. 1 is the modular panel, which has no switch.
+private const val KEY_QS_STYLE = "qs_mist_enabled"
+private const val QS_STYLE_STOCK = 0
+private const val QS_STYLE_GLASS = 2
 
 @Composable
 fun QuickSettingsContent(modifier: Modifier = Modifier) {
