@@ -1,11 +1,6 @@
 package com.android.axion.axionparts.ui.screens
 
 import android.content.Intent
-import android.provider.Settings
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.remember
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -201,54 +196,6 @@ private fun UIFeaturesMainContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        PreferenceGroup(title = stringResource(R.string.qs_modular_category)) {
-            item {
-                // Changing the QS design restarts SystemUI: ask first, change only on OK.
-                val context = LocalContext.current
-                var modularOn by remember {
-                    mutableStateOf(
-                        Settings.System.getInt(context.contentResolver, KEY_MODULAR_QS, 0) == 1
-                    )
-                }
-                var pending by remember { mutableStateOf<Boolean?>(null) }
-                SwitchPreference(
-                    title = stringResource(R.string.qs_modular_title),
-                    summary = stringResource(R.string.qs_modular_summary),
-                    checked = modularOn,
-                    onCheckedChange = { pending = it },
-                )
-                pending?.let { target ->
-                    AlertDialog(
-                        onDismissRequest = { pending = null },
-                        title = { Text(stringResource(R.string.qs_modular_restart_title)) },
-                        text = { Text(stringResource(R.string.qs_modular_restart_message)) },
-                        confirmButton = {
-                            TextButton(
-                                onClick = {
-                                    pending = null
-                                    modularOn = target
-                                    Settings.System.putInt(
-                                        context.contentResolver,
-                                        KEY_MODULAR_QS,
-                                        if (target) 1 else 0,
-                                    )
-                                }
-                            ) {
-                                Text(stringResource(android.R.string.ok))
-                            }
-                        },
-                        dismissButton = {
-                            TextButton(onClick = { pending = null }) {
-                                Text(stringResource(android.R.string.cancel))
-                            }
-                        },
-                    )
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
         PreferenceGroup(title = stringResource(R.string.qs_miui_animation_category)) {
             item {
                 SecureSettingSwitch(
@@ -286,8 +233,6 @@ private fun UIFeaturesMainContent(
         Spacer(modifier = Modifier.height(32.dp))
     }
 }
-
-private const val KEY_MODULAR_QS = "qs_mist_enabled"
 
 @Composable
 fun QuickSettingsContent(modifier: Modifier = Modifier) {
