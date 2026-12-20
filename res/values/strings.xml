@@ -43,7 +43,7 @@
     <string name="ui_features_subtitle">Status bar, QS &amp; more</string>
     <string name="notification_shade">Notification shade</string>
     <string name="notification_one_ui_style">One UI style notifications</string>
-    <string name="notification_one_ui_style_summary">Flat, see-through cards, and groups as a stack</string>
+    <string name="notification_one_ui_style_summary">See-through cards with a bright edge, and groups as a stack</string>
     <string name="shade_notification_stack">Stacked notifications</string>
     <string name="shade_notification_stack_summary">Tuck notifications that do not fit behind each other at the bottom of the shade</string>
     <string name="notification_rim">Glass edge</string>
