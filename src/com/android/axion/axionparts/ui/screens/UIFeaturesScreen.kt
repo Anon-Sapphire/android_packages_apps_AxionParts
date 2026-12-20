@@ -254,8 +254,8 @@ private fun UIFeaturesMainContent(
             item {
                 SecureSettingSwitch(
                     settingKey = "ax_notification_style",
-                    title = stringResource(R.string.notification_ios_style),
-                    summary = stringResource(R.string.notification_ios_style_summary),
+                    title = stringResource(R.string.notification_one_ui_style),
+                    summary = stringResource(R.string.notification_one_ui_style_summary),
                     defaultValue = false,
                 )
             }
