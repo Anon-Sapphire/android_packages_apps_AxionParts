@@ -375,6 +375,10 @@ fun StatusBarContent(modifier: Modifier = Modifier) {
             }
         }
 
+        Spacer(modifier = Modifier.height(16.dp))
+
+        StatusBarLogoPreferences()
+
         Spacer(modifier = Modifier.height(32.dp))
     }
 }
