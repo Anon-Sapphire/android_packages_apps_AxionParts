@@ -205,10 +205,32 @@ private fun UIFeaturesMainContent(
             item { GlassQsSwitch() }
             item {
                 SecureSettingSwitch(
+                    settingKey = "ax_glass_qs_dark",
+                    title = stringResource(R.string.qs_glass_dark_title),
+                    summary = stringResource(R.string.qs_glass_dark_summary),
+                    defaultValue = false,
+                )
+            }
+            item {
+                SecureSettingSwitch(
                     settingKey = "ax_glass_qs_blue_accent",
                     title = stringResource(R.string.qs_glass_blue_title),
                     summary = stringResource(R.string.qs_glass_blue_summary),
                     defaultValue = false,
+                )
+            }
+            item {
+                SecureListPreference(
+                    key = "ax_glass_qs_size",
+                    title = stringResource(R.string.qs_glass_size_title),
+                    summary = stringResource(R.string.qs_glass_size_summary),
+                    options =
+                        listOf(
+                            "80" to stringResource(R.string.qs_glass_size_small),
+                            "90" to stringResource(R.string.qs_glass_size_medium),
+                            "100" to stringResource(R.string.qs_glass_size_large),
+                        ),
+                    defaultValue = "90",
                 )
             }
         }

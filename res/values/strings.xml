@@ -810,9 +810,16 @@
     <!-- HyperOS style shade animation -->
     <string name="qs_glass_category">Quick Settings</string>
     <string name="qs_glass_title">iOS style QS</string>
-    <string name="qs_glass_summary">Dark control panel that opens from the top right corner. The Notification Center opens from the top left</string>
+    <string name="qs_glass_summary">Control panel that opens from the top right corner. The Notification Center opens from the top left</string>
+    <string name="qs_glass_dark_title">Dark look</string>
+    <string name="qs_glass_dark_summary">Dark glass with one color for what is on, instead of clear glass with white tiles</string>
     <string name="qs_glass_blue_title">Blue accent</string>
-    <string name="qs_glass_blue_summary">Use blue for what is on, instead of the wallpaper color</string>
+    <string name="qs_glass_blue_summary">Use blue in the dark look, instead of the wallpaper color</string>
+    <string name="qs_glass_size_title">iOS style QS size</string>
+    <string name="qs_glass_size_summary">How large the tiles, cards and sliders are</string>
+    <string name="qs_glass_size_small">Small</string>
+    <string name="qs_glass_size_medium">Medium</string>
+    <string name="qs_glass_size_large">Large</string>
     <string name="qs_glass_restart_title">Restart System UI?</string>
     <string name="qs_glass_restart_message">The status bar and Quick Settings restart to switch the panel design. The screen goes blank for a few seconds.</string>
     <string name="qs_miui_animation_category">Animation</string>
