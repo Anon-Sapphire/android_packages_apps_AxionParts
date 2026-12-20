@@ -253,6 +253,14 @@ private fun UIFeaturesMainContent(
         PreferenceGroup(title = stringResource(R.string.notification_shade)) {
             item {
                 SecureSettingSwitch(
+                    settingKey = "ax_notification_style",
+                    title = stringResource(R.string.notification_ios_style),
+                    summary = stringResource(R.string.notification_ios_style_summary),
+                    defaultValue = false,
+                )
+            }
+            item {
+                SecureSettingSwitch(
                     settingKey = "ax_shade_notification_stack",
                     title = stringResource(R.string.shade_notification_stack),
                     summary = stringResource(R.string.shade_notification_stack_summary),

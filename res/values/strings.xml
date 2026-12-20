@@ -42,6 +42,8 @@
     <string name="ui_features">UI Features</string>
     <string name="ui_features_subtitle">Status bar, QS &amp; more</string>
     <string name="notification_shade">Notification shade</string>
+    <string name="notification_ios_style">iOS style notifications</string>
+    <string name="notification_ios_style_summary">Clear cards that bend the wallpaper at their edges, and groups as a stack</string>
     <string name="shade_notification_stack">Stacked notifications</string>
     <string name="shade_notification_stack_summary">Tuck notifications that do not fit behind each other at the bottom of the shade</string>
     <string name="notification_rim">Glass edge</string>
