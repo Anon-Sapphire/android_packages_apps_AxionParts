@@ -269,6 +269,14 @@ private fun UIFeaturesMainContent(
             }
             item {
                 SecureSettingSwitch(
+                    settingKey = "ax_lockscreen_clear_notifications",
+                    title = stringResource(R.string.lockscreen_clear_notifications),
+                    summary = stringResource(R.string.lockscreen_clear_notifications_summary),
+                    defaultValue = true,
+                )
+            }
+            item {
+                SecureSettingSwitch(
                     settingKey = "ax_notification_rim",
                     title = stringResource(R.string.notification_rim),
                     summary = stringResource(R.string.notification_rim_summary),

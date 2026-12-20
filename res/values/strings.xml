@@ -44,6 +44,8 @@
     <string name="notification_shade">Notification shade</string>
     <string name="notification_one_ui_style">One UI style notifications</string>
     <string name="notification_one_ui_style_summary">See-through cards with a bright edge, and groups as a stack</string>
+    <string name="lockscreen_clear_notifications">Clear lock screen notifications</string>
+    <string name="lockscreen_clear_notifications_summary">Clear glass that shows the wallpaper, instead of dark blur</string>
     <string name="shade_notification_stack">Stacked notifications</string>
     <string name="shade_notification_stack_summary">Tuck notifications that do not fit behind each other at the bottom of the shade</string>
     <string name="notification_rim">Glass edge</string>
