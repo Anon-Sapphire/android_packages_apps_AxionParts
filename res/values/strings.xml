@@ -44,6 +44,9 @@
     <string name="notification_shade">Notification shade</string>
     <string name="notification_one_ui_style">One UI style notifications</string>
     <string name="notification_one_ui_style_summary">See-through cards with a bright edge, and groups as a stack</string>
+    <string name="notification_options_title">Notification options</string>
+    <string name="notification_options_summary">Stack, glass edge and lock screen</string>
+    <string name="lockscreen_notifications_category">Lock screen</string>
     <string name="lockscreen_clear_notifications">Clear lock screen notifications</string>
     <string name="lockscreen_clear_notifications_summary">Clear glass that shows the wallpaper, instead of dark blur</string>
     <string name="shade_notification_stack">Stacked notifications</string>
@@ -143,6 +146,7 @@
     <!-- UI Features -->
     <string name="user_interface">User Interface</string>
     <string name="quick_settings">Quick Settings</string>
+    <string name="quick_settings_card_summary">Panel style, animation and notifications</string>
     <string name="quick_settings_description">Brightness slider, tiles &amp; panel customization</string>
     <string name="status_bar">Status Bar</string>
     <string name="status_bar_description">Clock, icons and network indicators</string>
@@ -812,18 +816,15 @@
     <string name="keywords_ram_plus">ram plus, swap, zram, virtual ram, virtual memory, memory expansion</string>
     <string name="keywords_app_optimization">app optimization, odex, speed up, dexopt, launch speed, pre-compile</string>
     <!-- HyperOS style shade animation -->
-    <string name="qs_glass_category">Quick Settings</string>
+    <string name="qs_glass_category">Panel</string>
     <string name="qs_glass_title">iOS style QS</string>
     <string name="qs_glass_summary">Control panel that opens from the top right corner. The Notification Center opens from the top left</string>
     <string name="qs_glass_dark_title">Dark look</string>
     <string name="qs_glass_dark_summary">Dark glass with one color for what is on, instead of clear glass with white tiles</string>
     <string name="qs_glass_blue_title">Blue accent</string>
     <string name="qs_glass_blue_summary">Use blue in the dark look, instead of the wallpaper color</string>
-    <string name="qs_glass_size_title">iOS style QS size</string>
-    <string name="qs_glass_size_summary">How large the tiles, cards and sliders are</string>
-    <string name="qs_glass_size_small">Small</string>
-    <string name="qs_glass_size_medium">Medium</string>
-    <string name="qs_glass_size_large">Large</string>
+    <string name="qs_glass_look_title">iOS style QS look</string>
+    <string name="qs_glass_look_summary">Dark look and blue accent</string>
     <string name="qs_glass_restart_title">Restart System UI?</string>
     <string name="qs_glass_restart_message">The status bar and Quick Settings restart to switch the panel design. The screen goes blank for a few seconds.</string>
     <string name="qs_miui_animation_category">Animation</string>

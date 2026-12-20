@@ -36,8 +36,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
 import com.android.axion.axionparts.device.PersonalizeSlot
@@ -45,9 +47,12 @@ import com.android.axion.axionparts.ui.components.FeatureCard
 import com.android.axion.compose.preferences.*
 import com.android.axion.compose.scaffold.AxionScaffold
 
+/** A screen that is opened from another one comes after it: the order tells which way to slide. */
 private enum class UIFeaturesSubScreen {
     MAIN,
     QUICK_SETTINGS,
+    QS_LOOK,
+    NOTIFICATION_OPTIONS,
     STATUS_BAR,
     DYNAMIC_BAR,
     DYNAMIC_BAR_GUIDE,
@@ -63,6 +68,9 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
         when (currentScreen) {
             UIFeaturesSubScreen.MAIN -> stringResource(R.string.user_interface)
             UIFeaturesSubScreen.QUICK_SETTINGS -> stringResource(R.string.quick_settings)
+            UIFeaturesSubScreen.QS_LOOK -> stringResource(R.string.qs_glass_look_title)
+            UIFeaturesSubScreen.NOTIFICATION_OPTIONS ->
+                stringResource(R.string.notification_options_title)
             UIFeaturesSubScreen.STATUS_BAR -> stringResource(R.string.status_bar)
             UIFeaturesSubScreen.DYNAMIC_BAR -> stringResource(R.string.dynamic_bar)
             UIFeaturesSubScreen.DYNAMIC_BAR_GUIDE -> stringResource(R.string.dynamic_bar_guide_title)
@@ -70,10 +78,12 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
         }
 
     val handleBack: () -> Unit = {
-        if (currentScreen == UIFeaturesSubScreen.MAIN) {
-            onBackClick()
-        } else {
-            currentScreen = UIFeaturesSubScreen.MAIN
+        when (currentScreen) {
+            UIFeaturesSubScreen.MAIN -> onBackClick()
+            UIFeaturesSubScreen.QS_LOOK,
+            UIFeaturesSubScreen.NOTIFICATION_OPTIONS ->
+                currentScreen = UIFeaturesSubScreen.QUICK_SETTINGS
+            else -> currentScreen = UIFeaturesSubScreen.MAIN
         }
     }
 
@@ -84,7 +94,7 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
         AnimatedContent(
             targetState = currentScreen,
             transitionSpec = {
-                val isNavigatingForward = targetState != UIFeaturesSubScreen.MAIN
+                val isNavigatingForward = targetState > initialState
 
                 if (isNavigatingForward) {
                     (slideInHorizontally(
@@ -126,7 +136,17 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                         },
                     )
                 UIFeaturesSubScreen.QUICK_SETTINGS ->
-                    QuickSettingsContent(modifier = Modifier.padding(innerPadding))
+                    QuickSettingsContent(
+                        modifier = Modifier.padding(innerPadding),
+                        onNavigateToLook = { currentScreen = UIFeaturesSubScreen.QS_LOOK },
+                        onNavigateToNotificationOptions = {
+                            currentScreen = UIFeaturesSubScreen.NOTIFICATION_OPTIONS
+                        },
+                    )
+                UIFeaturesSubScreen.QS_LOOK ->
+                    QsLookContent(modifier = Modifier.padding(innerPadding))
+                UIFeaturesSubScreen.NOTIFICATION_OPTIONS ->
+                    NotificationOptionsContent(modifier = Modifier.padding(innerPadding))
                 UIFeaturesSubScreen.STATUS_BAR ->
                     StatusBarContent(modifier = Modifier.padding(innerPadding))
                 UIFeaturesSubScreen.DYNAMIC_BAR ->
@@ -196,93 +216,15 @@ private fun UIFeaturesMainContent(
                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.weight(1f),
             )
-            Spacer(modifier = Modifier.weight(1f))
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        PreferenceGroup(title = stringResource(R.string.qs_glass_category)) {
-            item { GlassQsSwitch() }
-            item {
-                SecureSettingSwitch(
-                    settingKey = "ax_glass_qs_dark",
-                    title = stringResource(R.string.qs_glass_dark_title),
-                    summary = stringResource(R.string.qs_glass_dark_summary),
-                    defaultValue = false,
-                )
-            }
-            item {
-                SecureSettingSwitch(
-                    settingKey = "ax_glass_qs_blue_accent",
-                    title = stringResource(R.string.qs_glass_blue_title),
-                    summary = stringResource(R.string.qs_glass_blue_summary),
-                    defaultValue = false,
-                )
-            }
-            item {
-                SecureListPreference(
-                    key = "ax_glass_qs_size",
-                    title = stringResource(R.string.qs_glass_size_title),
-                    summary = stringResource(R.string.qs_glass_size_summary),
-                    options =
-                        listOf(
-                            "80" to stringResource(R.string.qs_glass_size_small),
-                            "90" to stringResource(R.string.qs_glass_size_medium),
-                            "100" to stringResource(R.string.qs_glass_size_large),
-                        ),
-                    defaultValue = "90",
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        PreferenceGroup(title = stringResource(R.string.qs_miui_animation_category)) {
-            item {
-                SecureSettingSwitch(
-                    settingKey = "axion_qs_miui_animation",
-                    title = stringResource(R.string.qs_miui_animation_title),
-                    summary = stringResource(R.string.qs_miui_animation_summary),
-                    defaultValue = false,
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        PreferenceGroup(title = stringResource(R.string.notification_shade)) {
-            item {
-                SecureSettingSwitch(
-                    settingKey = "ax_notification_style",
-                    title = stringResource(R.string.notification_one_ui_style),
-                    summary = stringResource(R.string.notification_one_ui_style_summary),
-                    defaultValue = false,
-                )
-            }
-            item {
-                SecureSettingSwitch(
-                    settingKey = "ax_shade_notification_stack",
-                    title = stringResource(R.string.shade_notification_stack),
-                    summary = stringResource(R.string.shade_notification_stack_summary),
-                    defaultValue = false,
-                )
-            }
-            item {
-                SecureSettingSwitch(
-                    settingKey = "ax_lockscreen_clear_notifications",
-                    title = stringResource(R.string.lockscreen_clear_notifications),
-                    summary = stringResource(R.string.lockscreen_clear_notifications_summary),
-                    defaultValue = true,
-                )
-            }
-            item {
-                SecureSettingSwitch(
-                    settingKey = "ax_notification_rim",
-                    title = stringResource(R.string.notification_rim),
-                    summary = stringResource(R.string.notification_rim_summary),
-                    defaultValue = false,
-                )
-            }
+            FeatureCard(
+                title = stringResource(R.string.quick_settings),
+                subtitle = stringResource(R.string.quick_settings_card_summary),
+                icon = ImageVector.vectorResource(R.drawable.ic_quick_settings_panel),
+                onClick = onNavigateToQuickSettings,
+                illustrationColor = MaterialTheme.colorScheme.secondaryContainer,
+                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.weight(1f),
+            )
         }
 
         MaintainerPartsSection(slot = PersonalizeSlot.UI_FEATURES)
@@ -343,40 +285,134 @@ private const val QS_STYLE_STOCK = 0
 private const val QS_STYLE_GLASS = 2
 
 @Composable
-fun QuickSettingsContent(modifier: Modifier = Modifier) {
+private fun QuickSettingsContent(
+    modifier: Modifier = Modifier,
+    onNavigateToLook: () -> Unit,
+    onNavigateToNotificationOptions: () -> Unit,
+) {
     Column(
         modifier =
             modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
     ) {
         Spacer(modifier = Modifier.height(8.dp))
 
-
-        PreferenceGroup(title = stringResource(R.string.brightness_slider)) {
+        PreferenceGroup(title = stringResource(R.string.qs_glass_category)) {
+            item { GlassQsSwitch() }
             item {
-                SecureListPreference(
-                    key = "qs_brightness_slider_enabled",
-                    title = stringResource(R.string.brightness_slider),
-                    summary = stringResource(R.string.brightness_slider_summary),
-                    options =
-                        listOf(
-                            "0" to stringResource(R.string.brightness_hidden),
-                            "1" to stringResource(R.string.brightness_show_expanded),
-                            "2" to stringResource(R.string.brightness_always_visible),
-                        ),
-                    defaultValue = "2",
+                ClickablePreference(
+                    title = stringResource(R.string.qs_glass_look_title),
+                    summary = stringResource(R.string.qs_glass_look_summary),
+                    icon = Icons.Default.Tune,
+                    onClick = onNavigateToLook,
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        PreferenceGroup(title = stringResource(R.string.qs_miui_animation_category)) {
+            item {
+                SecureSettingSwitch(
+                    settingKey = "axion_qs_miui_animation",
+                    title = stringResource(R.string.qs_miui_animation_title),
+                    summary = stringResource(R.string.qs_miui_animation_summary),
+                    defaultValue = false,
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        PreferenceGroup(title = stringResource(R.string.notification_shade)) {
+            item {
+                SecureSettingSwitch(
+                    settingKey = "ax_notification_style",
+                    title = stringResource(R.string.notification_one_ui_style),
+                    summary = stringResource(R.string.notification_one_ui_style_summary),
+                    defaultValue = false,
                 )
             }
             item {
-                SecureListPreference(
-                    key = "qs_brightness_slider_top",
-                    title = stringResource(R.string.brightness_slider_position),
-                    summary = stringResource(R.string.brightness_slider_position_summary),
-                    options =
-                        listOf(
-                            "0" to stringResource(R.string.position_bottom),
-                            "1" to stringResource(R.string.position_top),
-                        ),
-                    defaultValue = "0",
+                ClickablePreference(
+                    title = stringResource(R.string.notification_options_title),
+                    summary = stringResource(R.string.notification_options_summary),
+                    icon = Icons.Default.Tune,
+                    onClick = onNavigateToNotificationOptions,
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(32.dp))
+    }
+}
+
+@Composable
+private fun QsLookContent(modifier: Modifier = Modifier) {
+    Column(
+        modifier =
+            modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
+    ) {
+        Spacer(modifier = Modifier.height(8.dp))
+
+        PreferenceGroup(title = stringResource(R.string.qs_glass_title)) {
+            item {
+                SecureSettingSwitch(
+                    settingKey = "ax_glass_qs_dark",
+                    title = stringResource(R.string.qs_glass_dark_title),
+                    summary = stringResource(R.string.qs_glass_dark_summary),
+                    defaultValue = false,
+                )
+            }
+            item {
+                SecureSettingSwitch(
+                    settingKey = "ax_glass_qs_blue_accent",
+                    title = stringResource(R.string.qs_glass_blue_title),
+                    summary = stringResource(R.string.qs_glass_blue_summary),
+                    defaultValue = false,
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(32.dp))
+    }
+}
+
+@Composable
+private fun NotificationOptionsContent(modifier: Modifier = Modifier) {
+    Column(
+        modifier =
+            modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
+    ) {
+        Spacer(modifier = Modifier.height(8.dp))
+
+        PreferenceGroup(title = stringResource(R.string.notification_shade)) {
+            item {
+                SecureSettingSwitch(
+                    settingKey = "ax_shade_notification_stack",
+                    title = stringResource(R.string.shade_notification_stack),
+                    summary = stringResource(R.string.shade_notification_stack_summary),
+                    defaultValue = false,
+                )
+            }
+            item {
+                SecureSettingSwitch(
+                    settingKey = "ax_notification_rim",
+                    title = stringResource(R.string.notification_rim),
+                    summary = stringResource(R.string.notification_rim_summary),
+                    defaultValue = false,
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        PreferenceGroup(title = stringResource(R.string.lockscreen_notifications_category)) {
+            item {
+                SecureSettingSwitch(
+                    settingKey = "ax_lockscreen_clear_notifications",
+                    title = stringResource(R.string.lockscreen_clear_notifications),
+                    summary = stringResource(R.string.lockscreen_clear_notifications_summary),
+                    defaultValue = true,
                 )
             }
         }
