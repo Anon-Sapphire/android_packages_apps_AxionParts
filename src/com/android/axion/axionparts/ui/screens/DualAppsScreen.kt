@@ -50,6 +50,7 @@ import androidx.core.graphics.drawable.toBitmap
 import com.android.axion.axionparts.R
 import com.android.axion.compose.applist.AppFilter
 import com.android.axion.compose.applist.rememberAppList
+import com.android.axion.compose.preferences.ClickablePreference
 import com.android.axion.compose.preferences.PreferenceGroup
 import com.android.axion.compose.preferences.SwitchPreference
 import com.android.axion.compose.scaffold.AxionScaffold
@@ -109,6 +110,8 @@ fun DualAppsScreen(
     } else {
         DualAppsContent(
             showDeleteSpaceDialogState = showDeleteSpaceDialogState,
+            // Settings shows this page below its own bar, which has no place for the delete button.
+            showClearItem = dualSpaceExistsState.value,
             onDualSpaceExistsChanged = { dualSpaceExistsState.value = it },
         )
     }
@@ -118,6 +121,7 @@ fun DualAppsScreen(
 private fun DualAppsContent(
     modifier: Modifier = Modifier,
     showDeleteSpaceDialogState: MutableState<Boolean>,
+    showClearItem: Boolean = false,
     onDualSpaceExistsChanged: (Boolean) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
@@ -306,6 +310,22 @@ private fun DualAppsContent(
                     )
                 }
                 Spacer(modifier = Modifier.height(8.dp))
+            }
+
+            if (showClearItem && searchQuery.isBlank()) {
+                PreferenceGroup {
+                    item {
+                        ClickablePreference(
+                            title = stringResource(R.string.dual_apps_clear_all),
+                            summary = stringResource(R.string.dual_apps_delete_space_dialog_message),
+                            icon = icons.Delete,
+                            onClick = { showDeleteSpaceDialogState.value = true },
+                            enabled = !controlsLocked,
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
             }
 
             if (filteredRecommended.isNotEmpty()) {
