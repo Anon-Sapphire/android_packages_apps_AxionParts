@@ -819,12 +819,14 @@
     <string name="qs_glass_category">Panel</string>
     <string name="qs_glass_title">iOS style QS</string>
     <string name="qs_glass_summary">Control panel that opens from the top right corner. The Notification Center opens from the top left</string>
+    <string name="qs_glass_water_title">Clear tiles</string>
+    <string name="qs_glass_water_summary">Show the screen behind through the tiles, bent at the edge like water. Not used with the dark look</string>
     <string name="qs_glass_dark_title">Dark look</string>
     <string name="qs_glass_dark_summary">Dark glass with one color for what is on, instead of clear glass with white tiles</string>
     <string name="qs_glass_blue_title">Blue accent</string>
     <string name="qs_glass_blue_summary">Use blue in the dark look, instead of the wallpaper color</string>
     <string name="qs_glass_look_title">iOS style QS look</string>
-    <string name="qs_glass_look_summary">Dark look and blue accent</string>
+    <string name="qs_glass_look_summary">Clear tiles, dark look and blue accent</string>
     <string name="qs_glass_restart_title">Restart System UI?</string>
     <string name="qs_glass_restart_message">The status bar and Quick Settings restart to switch the panel design. The screen goes blank for a few seconds.</string>
     <string name="qs_miui_animation_category">Animation</string>

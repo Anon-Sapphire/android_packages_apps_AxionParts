@@ -357,6 +357,14 @@ private fun QsLookContent(modifier: Modifier = Modifier) {
         PreferenceGroup(title = stringResource(R.string.qs_glass_title)) {
             item {
                 SecureSettingSwitch(
+                    settingKey = "ax_glass_qs_water",
+                    title = stringResource(R.string.qs_glass_water_title),
+                    summary = stringResource(R.string.qs_glass_water_summary),
+                    defaultValue = true,
+                )
+            }
+            item {
+                SecureSettingSwitch(
                     settingKey = "ax_glass_qs_dark",
                     title = stringResource(R.string.qs_glass_dark_title),
                     summary = stringResource(R.string.qs_glass_dark_summary),
