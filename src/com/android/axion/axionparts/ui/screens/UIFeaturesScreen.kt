@@ -227,6 +227,8 @@ private fun UIFeaturesMainContent(
             )
         }
 
+        LauncherStyleSection()
+
         MaintainerPartsSection(slot = PersonalizeSlot.UI_FEATURES)
 
         Spacer(modifier = Modifier.height(32.dp))
