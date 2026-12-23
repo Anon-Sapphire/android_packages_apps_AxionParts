@@ -326,3 +326,27 @@ internal fun StatusBarClockSection() {
         )
     }
 }
+
+/** Lunaris QS header clock style (Singularity: qs_header_clock_style, System table). */
+@Composable
+internal fun QsHeaderClockSection() {
+    val system = rememberSettingsFlow(SettingsType.SYSTEM)
+    val style by rememberSettingInt("qs_header_clock_style", SettingsType.SYSTEM, 0)
+    PreferenceGroup(title = stringResource(R.string.qs_header_clock_style_title)) {
+        item {
+            ListPreference(
+                title = stringResource(R.string.qs_header_clock_style_title),
+                options =
+                    listOf(
+                        "0" to stringResource(R.string.qs_header_style_default),
+                        "1" to stringResource(R.string.qs_header_style1),
+                        "2" to stringResource(R.string.qs_header_style2),
+                        "3" to stringResource(R.string.qs_header_style3),
+                        "4" to stringResource(R.string.qs_header_style4),
+                    ),
+                value = style.toString(),
+                onValueChange = { system.putInt("qs_header_clock_style", it.toInt()) },
+            )
+        }
+    }
+}

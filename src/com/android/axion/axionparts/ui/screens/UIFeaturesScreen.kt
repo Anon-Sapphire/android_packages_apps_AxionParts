@@ -312,6 +312,10 @@ private fun QuickSettingsContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        QsHeaderClockSection()
+
+        Spacer(modifier = Modifier.height(16.dp))
+
         PreferenceGroup(title = stringResource(R.string.qs_miui_animation_category)) {
             item {
                 SecureSettingSwitch(
