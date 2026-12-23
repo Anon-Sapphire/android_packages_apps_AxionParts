@@ -52,4 +52,7 @@
     <string name="clock_chip_gradient_mask_text_title">Clock text style</string>
     <string name="clock_chip_gradient_mask_text_default">Default</string>
     <string name="clock_chip_gradient_mask_text_mask">Transparent (Mask)</string>
+    <!-- Lock screen card that opens Lock Styles (Lunaris Singularity text) -->
+    <string name="ls_clock_title">Lockscreen Clocks</string>
+    <string name="ls_clock_summary">Set your clock style and widgets</string>
 </resources>

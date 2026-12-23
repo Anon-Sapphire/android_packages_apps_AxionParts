@@ -17,6 +17,7 @@
 package com.android.axion.axionparts.ui.screens
 
 import android.graphics.Color as AndroidColor
+import android.content.Intent
 import android.os.SystemProperties
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
@@ -56,12 +57,14 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Nightlight
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.Button
@@ -207,6 +210,30 @@ private fun LockscreenMainContent(
         Spacer(modifier = Modifier.height(8.dp))
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Lunaris lock screen clocks and widgets live in the Lock Styles app.
+            val context = LocalContext.current
+            Row(
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                FeatureCard(
+                    title = stringResource(R.string.ls_clock_title),
+                    subtitle = stringResource(R.string.ls_clock_summary),
+                    icon = Icons.Filled.Schedule,
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent("org.lunaris.lockstyles.action.LOCK_SCREEN_CLOCK")
+                                    .setPackage("org.lunaris.lockstyles")
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            )
+                        }
+                    },
+                    illustrationColor = MaterialTheme.colorScheme.primaryContainer,
+                    iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.weight(1f),
+                )
+            }
             Row(
                 modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
