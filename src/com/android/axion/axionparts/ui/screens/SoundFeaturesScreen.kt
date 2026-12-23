@@ -103,6 +103,8 @@ fun SoundFeaturesScreen(onBackClick: () -> Unit) {
                 )
             }
 
+            VolumePanelSection()
+
             MaintainerPartsSection(slot = PersonalizeSlot.SOUND)
 
             Spacer(modifier = Modifier.height(32.dp))
