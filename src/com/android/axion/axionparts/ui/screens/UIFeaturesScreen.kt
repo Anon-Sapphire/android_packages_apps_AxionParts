@@ -459,6 +459,8 @@ fun StatusBarContent(modifier: Modifier = Modifier) {
             }
         }
 
+        StatusBarClockSection()
+
         Spacer(modifier = Modifier.height(16.dp))
 
         StatusBarLogoPreferences()
