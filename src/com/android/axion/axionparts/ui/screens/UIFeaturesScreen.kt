@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.DynamicFeed
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.SignalCellularAlt
@@ -57,7 +58,20 @@ private enum class UIFeaturesSubScreen {
     DYNAMIC_BAR,
     DYNAMIC_BAR_GUIDE,
     DYNAMIC_ISLAND,
+    AXION_EXTRAS,
+    EXTRAS_RIM,
+    EXTRAS_NOTIFICATIONS,
+    EXTRAS_POWER_MENU,
+    EXTRAS_LOCK_SCREEN,
 }
+
+private fun AxionExtrasPage.subScreen(): UIFeaturesSubScreen =
+    when (this) {
+        AxionExtrasPage.RIM -> UIFeaturesSubScreen.EXTRAS_RIM
+        AxionExtrasPage.NOTIFICATIONS -> UIFeaturesSubScreen.EXTRAS_NOTIFICATIONS
+        AxionExtrasPage.POWER_MENU -> UIFeaturesSubScreen.EXTRAS_POWER_MENU
+        AxionExtrasPage.LOCK_SCREEN -> UIFeaturesSubScreen.EXTRAS_LOCK_SCREEN
+    }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -75,6 +89,12 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
             UIFeaturesSubScreen.DYNAMIC_BAR -> stringResource(R.string.dynamic_bar)
             UIFeaturesSubScreen.DYNAMIC_BAR_GUIDE -> stringResource(R.string.dynamic_bar_guide_title)
             UIFeaturesSubScreen.DYNAMIC_ISLAND -> stringResource(R.string.dynamic_island)
+            UIFeaturesSubScreen.AXION_EXTRAS -> stringResource(R.string.ax_extras_title)
+            UIFeaturesSubScreen.EXTRAS_RIM -> stringResource(R.string.ax_extras_rim_title)
+            UIFeaturesSubScreen.EXTRAS_NOTIFICATIONS -> stringResource(R.string.ax_extras_notif_title)
+            UIFeaturesSubScreen.EXTRAS_POWER_MENU ->
+                stringResource(R.string.ax_extras_power_menu_title)
+            UIFeaturesSubScreen.EXTRAS_LOCK_SCREEN -> stringResource(R.string.ax_extras_ls_title)
         }
 
     val handleBack: () -> Unit = {
@@ -83,7 +103,12 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
             UIFeaturesSubScreen.QS_LOOK,
             UIFeaturesSubScreen.NOTIFICATION_OPTIONS ->
                 currentScreen = UIFeaturesSubScreen.QUICK_SETTINGS
-            else -> currentScreen = UIFeaturesSubScreen.MAIN
+            UIFeaturesSubScreen.EXTRAS_RIM,
+            UIFeaturesSubScreen.EXTRAS_NOTIFICATIONS,
+            UIFeaturesSubScreen.EXTRAS_POWER_MENU,
+            UIFeaturesSubScreen.EXTRAS_LOCK_SCREEN ->
+                currentScreen = UIFeaturesSubScreen.AXION_EXTRAS
+            else ->currentScreen = UIFeaturesSubScreen.MAIN
         }
     }
 
@@ -134,6 +159,9 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                         onNavigateToDynamicIsland = {
                             currentScreen = UIFeaturesSubScreen.DYNAMIC_ISLAND
                         },
+                        onNavigateToAxionExtras = {
+                            currentScreen = UIFeaturesSubScreen.AXION_EXTRAS
+                        },
                     )
                 UIFeaturesSubScreen.QUICK_SETTINGS ->
                     QuickSettingsContent(
@@ -158,6 +186,25 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                     DynamicBarGuideContent(modifier = Modifier.padding(innerPadding))
                 UIFeaturesSubScreen.DYNAMIC_ISLAND ->
                     DynamicIslandContent(modifier = Modifier.padding(innerPadding))
+                UIFeaturesSubScreen.AXION_EXTRAS ->
+                    AxionExtrasContent(
+                        modifier = Modifier.padding(innerPadding),
+                        onOpenPage = { page -> currentScreen = page.subScreen() },
+                    )
+                UIFeaturesSubScreen.EXTRAS_RIM ->
+                    AxionExtrasPageContent(AxionExtrasPage.RIM, Modifier.padding(innerPadding))
+                UIFeaturesSubScreen.EXTRAS_NOTIFICATIONS ->
+                    AxionExtrasPageContent(
+                        AxionExtrasPage.NOTIFICATIONS,
+                        Modifier.padding(innerPadding),
+                    )
+                UIFeaturesSubScreen.EXTRAS_POWER_MENU ->
+                    AxionExtrasPageContent(AxionExtrasPage.POWER_MENU, Modifier.padding(innerPadding))
+                UIFeaturesSubScreen.EXTRAS_LOCK_SCREEN ->
+                    AxionExtrasPageContent(
+                        AxionExtrasPage.LOCK_SCREEN,
+                        Modifier.padding(innerPadding),
+                    )
             }
         }
     }
@@ -170,6 +217,7 @@ private fun UIFeaturesMainContent(
     onNavigateToStatusBar: () -> Unit,
     onNavigateToDynamicBar: () -> Unit,
     onNavigateToDynamicIsland: () -> Unit,
+    onNavigateToAxionExtras: () -> Unit,
 ) {
     Column(
         modifier =
@@ -223,6 +271,20 @@ private fun UIFeaturesMainContent(
                 onClick = onNavigateToQuickSettings,
                 illustrationColor = MaterialTheme.colorScheme.secondaryContainer,
                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.weight(1f),
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Row(modifier = Modifier.fillMaxWidth()) {
+            FeatureCard(
+                title = stringResource(R.string.ax_extras_title),
+                subtitle = stringResource(R.string.ax_extras_summary),
+                icon = Icons.Filled.AutoAwesome,
+                onClick = onNavigateToAxionExtras,
+                illustrationColor = MaterialTheme.colorScheme.tertiaryContainer,
+                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                 modifier = Modifier.weight(1f),
             )
         }
