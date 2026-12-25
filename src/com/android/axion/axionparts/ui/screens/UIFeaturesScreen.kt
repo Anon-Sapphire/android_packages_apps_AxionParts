@@ -301,18 +301,31 @@ private fun UIFeaturesMainContent(
 @Composable
 private fun GlassQsSwitch() {
     val context = LocalContext.current
-    var glassOn by remember {
+    var style by remember {
         mutableStateOf(
-            Settings.System.getInt(context.contentResolver, KEY_QS_STYLE, QS_STYLE_STOCK) ==
-                QS_STYLE_GLASS
+            Settings.System.getInt(context.contentResolver, KEY_QS_STYLE, QS_STYLE_STOCK).let {
+                if (it == QS_STYLE_GLASS || it == QS_STYLE_MODULAR) it else QS_STYLE_STOCK
+            }
         )
     }
-    var pending by remember { mutableStateOf<Boolean?>(null) }
-    SwitchPreference(
-        title = stringResource(R.string.qs_glass_title),
-        summary = stringResource(R.string.qs_glass_summary),
-        checked = glassOn,
-        onCheckedChange = { pending = it },
+    var pending by remember { mutableStateOf<Int?>(null) }
+    // One box for the panel design: Stock, iOS style or Modular (MistQsMode values).
+    ListPreference(
+        title = stringResource(R.string.qs_style_title),
+        summary =
+            when (style) {
+                QS_STYLE_GLASS -> stringResource(R.string.qs_glass_summary)
+                QS_STYLE_MODULAR -> stringResource(R.string.qs_modular_style_summary)
+                else -> stringResource(R.string.qs_style_stock_summary)
+            },
+        options =
+            listOf(
+                QS_STYLE_STOCK.toString() to stringResource(R.string.qs_style_stock),
+                QS_STYLE_GLASS.toString() to stringResource(R.string.qs_glass_title),
+                QS_STYLE_MODULAR.toString() to stringResource(R.string.qs_modular_style_title),
+            ),
+        value = style.toString(),
+        onValueChange = { value -> value.toInt().let { if (it != style) pending = it } },
     )
     pending?.let { target ->
         AlertDialog(
@@ -323,12 +336,8 @@ private fun GlassQsSwitch() {
                 TextButton(
                     onClick = {
                         pending = null
-                        glassOn = target
-                        Settings.System.putInt(
-                            context.contentResolver,
-                            KEY_QS_STYLE,
-                            if (target) QS_STYLE_GLASS else QS_STYLE_STOCK,
-                        )
+                        style = target
+                        Settings.System.putInt(context.contentResolver, KEY_QS_STYLE, target)
                     }
                 ) {
                     Text(stringResource(android.R.string.ok))
@@ -343,9 +352,10 @@ private fun GlassQsSwitch() {
     }
 }
 
-// Same key and values as MistQsMode in SystemUI. 1 is the modular panel, which has no switch.
+// Same key and values as MistQsMode in SystemUI.
 private const val KEY_QS_STYLE = "qs_mist_enabled"
 private const val QS_STYLE_STOCK = 0
+private const val QS_STYLE_MODULAR = 1
 private const val QS_STYLE_GLASS = 2
 
 @Composable
