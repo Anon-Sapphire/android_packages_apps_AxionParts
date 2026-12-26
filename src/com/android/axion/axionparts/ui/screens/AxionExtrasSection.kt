@@ -95,6 +95,10 @@ private const val NOTIF_RIM = "lunaris_notif_rim"
 private const val NOTIF_ROW_COLOR = "lunaris_shade_row_color"
 private const val NOTIF_USE_APP_ICONS = "notification_use_app_icons" // Settings.System
 private const val NOTIF_REPLY_BLUR_FIX = "headsup_reply_blur_fix"
+// Modular QS tile background gradient (AxQsSettingsRepository, Settings.Secure, default 0), the
+// first two switches of Lunaris' res/xml/modular_qs_tile_background.xml.
+private const val TILE_BG_GRADIENT = "ax_qs_tile_bg_gradient_enabled"
+private const val TILE_BG_GRADIENT_NOTIFICATIONS = "ax_qs_tile_bg_gradient_notifications"
 
 // Power menu (lite_lunaris, Settings.Secure).
 private const val POWER_MENU = "lunaris_power_menu"
@@ -555,6 +559,34 @@ private fun NotificationsPage() {
         }
         item {
             SecureSwitch(NOTIF_RIM, R.string.ax_extras_notif_rim, R.string.ax_extras_notif_rim_summary)
+        }
+    }
+
+    // Lunaris modular_qs_tile_background.xml: the Modular QS tile gradient, also on shade
+    // notifications and footer buttons. Both keys are off by default.
+    val secure = rememberSettingsFlow(SettingsType.SECURE)
+    val tileGradient by rememberSettingBoolean(TILE_BG_GRADIENT, SettingsType.SECURE, false)
+    val tileGradientNotifications by
+        rememberSettingBoolean(TILE_BG_GRADIENT_NOTIFICATIONS, SettingsType.SECURE, false)
+    Spacer(modifier = Modifier.height(16.dp))
+    PreferenceGroup(title = stringResource(R.string.modular_qs_tile_bg_title)) {
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.modular_qs_tile_bg_enabled),
+                summary = stringResource(R.string.modular_qs_tile_bg_enabled_summary),
+                checked = tileGradient,
+                onCheckedChange = { secure.putInt(TILE_BG_GRADIENT, if (it) 1 else 0) },
+            )
+        }
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.modular_qs_tile_bg_notifications),
+                summary = stringResource(R.string.modular_qs_tile_bg_notifications_summary),
+                checked = tileGradientNotifications,
+                onCheckedChange = {
+                    secure.putInt(TILE_BG_GRADIENT_NOTIFICATIONS, if (it) 1 else 0)
+                },
+            )
         }
     }
 }
