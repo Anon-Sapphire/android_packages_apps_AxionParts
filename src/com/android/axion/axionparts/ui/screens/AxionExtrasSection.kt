@@ -111,6 +111,15 @@ private const val LS_STACKED = "lock_screen_stacked_notifications"
 private const val LS_BOTTOM_ANCHORED = "lock_screen_notifications_bottom_anchored"
 private const val LS_ANCHOR_POSITION = "lock_screen_notifications_anchor_position" // System
 
+// Lock screen stack style (SystemUI LockscreenNotificationStack, Settings.Secure int). Unset gives
+// iOS; 3 keeps the Lunaris deck.
+private const val LS_STACK_STYLE = "ax_ls_stack_style"
+private const val LS_STACK_STYLE_DECK = 0
+private const val LS_STACK_STYLE_FAN = 1
+private const val LS_STACK_STYLE_PILE = 2
+private const val LS_STACK_STYLE_LUNARIS = 3
+private const val LS_STACK_STYLE_IOS = 4
+
 // Lock screen shortcuts (Settings.Secure, a string: 0 hold, 1 single tap, 2 swipe).
 private const val LS_SHORTCUT_GESTURE = "keyguard_affordance_single_tap"
 
@@ -606,6 +615,11 @@ private fun LockScreenPage() {
     val secure = rememberSettingsFlow(SettingsType.SECURE)
     val stacked by rememberSettingBoolean(LS_STACKED, SettingsType.SECURE, false)
     val bottom by rememberSettingBoolean(LS_BOTTOM_ANCHORED, SettingsType.SECURE, false)
+    val savedStackStyle by rememberSettingInt(LS_STACK_STYLE, SettingsType.SECURE, LS_STACK_STYLE_IOS)
+    // SystemUI reads unknown values as iOS too.
+    val stackStyle =
+        if (savedStackStyle in LS_STACK_STYLE_DECK..LS_STACK_STYLE_IOS) savedStackStyle
+        else LS_STACK_STYLE_IOS
 
     PreferenceGroup(title = stringResource(R.string.ax_extras_ls_category)) {
         item {
@@ -614,6 +628,23 @@ private fun LockScreenPage() {
                 summary = stringResource(R.string.ax_extras_ls_stacked_summary),
                 checked = stacked,
                 onCheckedChange = { secure.putInt(LS_STACKED, if (it) 1 else 0) },
+            )
+        }
+        item {
+            ListPreference(
+                title = stringResource(R.string.ax_ls_stack_style_title),
+                options =
+                    listOf(
+                        LS_STACK_STYLE_IOS.toString() to stringResource(R.string.ax_ls_stack_style_ios),
+                        LS_STACK_STYLE_DECK.toString() to stringResource(R.string.ax_ls_stack_style_deck),
+                        LS_STACK_STYLE_FAN.toString() to stringResource(R.string.ax_ls_stack_style_fan),
+                        LS_STACK_STYLE_PILE.toString() to stringResource(R.string.ax_ls_stack_style_pile),
+                        LS_STACK_STYLE_LUNARIS.toString() to
+                            stringResource(R.string.ax_ls_stack_style_lunaris),
+                    ),
+                value = stackStyle.toString(),
+                onValueChange = { secure.putInt(LS_STACK_STYLE, it.toInt()) },
+                enabled = stacked,
             )
         }
         item {
