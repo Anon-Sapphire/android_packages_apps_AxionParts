@@ -112,6 +112,7 @@ import com.android.axion.compose.preferences.SecureSettingSwitch
 import com.android.axion.compose.preferences.SwitchPreference
 import com.android.axion.compose.preferences.SettingsType
 import com.android.axion.compose.preferences.rememberSettingBoolean
+import com.android.axion.compose.preferences.rememberSettingInt
 import com.android.axion.compose.preferences.rememberSettingString
 import com.android.axion.compose.preferences.rememberSettingsFlow
 import com.android.axion.compose.scaffold.AxionScaffold
@@ -160,6 +161,10 @@ private const val SETTINGS_KEY_EVENTS = "ax_dynamic_bar_events"
 private const val SETTINGS_KEY_KEYGUARD_HIDE_MEDIA = "ax_dynamic_bar_keyguard_hide_media_player"
 private const val SETTINGS_KEY_KEYGUARD_MUSIC_PILL = "ax_dynamic_bar_keyguard_music_pill"
 private const val SETTINGS_KEY_KEYGUARD_COLOROS_STYLE = "ax_dynamic_bar_keyguard_coloros_style"
+// Lunaris lock screen media style (Settings.System): 0 default, 1 album art, 2 One UI, 3 COS glass.
+private const val SETTINGS_KEY_LOCKSCREEN_MEDIA_STYLE = "lockscreen_media_player_style"
+private const val LOCKSCREEN_MEDIA_STYLE_DEFAULT = 0
+private const val LOCKSCREEN_MEDIA_STYLE_COS = 3
 
 @Composable
 fun DynamicBarScreen(onBackClick: () -> Unit) {
@@ -214,6 +219,12 @@ internal fun DynamicBarMainContent(
     val isKeyguardEnabled by rememberSettingBoolean(SETTINGS_KEY_KEYGUARD_ENABLED, SettingsType.SECURE, true)
     val disabledEventsJson by rememberSettingString(SETTINGS_KEY_EVENTS, SettingsType.SECURE, "")
     val secureFlow = rememberSettingsFlow(SettingsType.SECURE)
+    val systemFlow = rememberSettingsFlow(SettingsType.SYSTEM)
+    val lockscreenMediaStyle by rememberSettingInt(
+        SETTINGS_KEY_LOCKSCREEN_MEDIA_STYLE,
+        SettingsType.SYSTEM,
+        LOCKSCREEN_MEDIA_STYLE_DEFAULT,
+    )
     val disabledEvents = remember(disabledEventsJson) {
         if (disabledEventsJson.isBlank()) emptySet()
         else try {
@@ -282,6 +293,19 @@ internal fun DynamicBarMainContent(
                     summary = stringResource(R.string.dynamic_bar_keyguard_hide_media_summary),
                     defaultValue = false,
                     enabled = isEnabled && isKeyguardEnabled,
+                )
+            }
+            item {
+                SwitchPreference(
+                    title = stringResource(R.string.dynamic_bar_keyguard_glass_media_card),
+                    summary = stringResource(R.string.dynamic_bar_keyguard_glass_media_card_summary),
+                    checked = lockscreenMediaStyle != LOCKSCREEN_MEDIA_STYLE_DEFAULT,
+                    onCheckedChange = { checked ->
+                        systemFlow.putInt(
+                            SETTINGS_KEY_LOCKSCREEN_MEDIA_STYLE,
+                            if (checked) LOCKSCREEN_MEDIA_STYLE_COS else LOCKSCREEN_MEDIA_STYLE_DEFAULT,
+                        )
+                    },
                 )
             }
         }

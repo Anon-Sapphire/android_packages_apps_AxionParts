@@ -547,6 +547,8 @@
     <string name="dynamic_bar_keyguard_enable_summary">Show the Dynamic Bar chip on the lock screen with controls and quick actions</string>
     <string name="dynamic_bar_keyguard_hide_media">Hide lock screen media player</string>
     <string name="dynamic_bar_keyguard_hide_media_summary">Hide the default lock screen media player when the Dynamic Bar chip is active</string>
+    <string name="dynamic_bar_keyguard_glass_media_card">Glass media card</string>
+    <string name="dynamic_bar_keyguard_glass_media_card_summary">Show the lock screen media player as a ColorOS style glass card above the notifications</string>
     <string name="dynamic_bar_keyguard_music_pill">Music pill on lock screen</string>
     <string name="dynamic_bar_keyguard_music_pill_summary">Show music player as a pill on the lock screen</string>
     <string name="dynamic_bar_keyguard_coloros_style">ColorOS style reveal</string>
