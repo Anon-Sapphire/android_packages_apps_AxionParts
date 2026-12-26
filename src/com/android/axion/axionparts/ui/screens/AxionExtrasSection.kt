@@ -108,6 +108,9 @@ private const val POWER_MENU_CHOICE_LEGACY = -1
 
 // Lock screen notifications (lun_stack).
 private const val LS_STACKED = "lock_screen_stacked_notifications"
+// Lunaris Singularity 1a46b23e: Moto compact design, only with compact (minimalism) on.
+private const val LS_MOTO_COMPACT = "lock_screen_moto_compact_notifications"
+private const val LS_COMPACT = "lock_screen_notification_minimalism" // default 1
 private const val LS_BOTTOM_ANCHORED = "lock_screen_notifications_bottom_anchored"
 private const val LS_ANCHOR_POSITION = "lock_screen_notifications_anchor_position" // System
 
@@ -620,8 +623,23 @@ private fun LockScreenPage() {
     val stackStyle =
         if (savedStackStyle in LS_STACK_STYLE_DECK..LS_STACK_STYLE_IOS) savedStackStyle
         else LS_STACK_STYLE_IOS
+    val compact by rememberSettingBoolean(LS_COMPACT, SettingsType.SECURE, true)
+    val moto by rememberSettingBoolean(LS_MOTO_COMPACT, SettingsType.SECURE, false)
 
     PreferenceGroup(title = stringResource(R.string.ax_extras_ls_category)) {
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.lock_screen_moto_compact_notifications_title),
+                summary =
+                    stringResource(
+                        if (compact) R.string.lock_screen_moto_compact_notifications_summary
+                        else R.string.lock_screen_moto_compact_notifications_disabled_summary
+                    ),
+                checked = moto,
+                enabled = compact,
+                onCheckedChange = { secure.putInt(LS_MOTO_COMPACT, if (it) 1 else 0) },
+            )
+        }
         item {
             SwitchPreference(
                 title = stringResource(R.string.ax_extras_ls_stacked),

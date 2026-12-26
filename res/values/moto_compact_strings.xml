@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 AxionOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Lunaris Singularity 1a46b23e (+ 89a4b656 wording): Moto compact notifications -->
+    <string name="lock_screen_moto_compact_notifications_title">Moto compact notifications</string>
+    <string name="lock_screen_moto_compact_notifications_summary">Customize Compact with up to seven app icons in separate circles. Tap an icon to preview its notifications; tap again to collapse.</string>
+    <string name="lock_screen_moto_compact_notifications_disabled_summary">Turn on compact lock screen notifications to use this design</string>
+</resources>
