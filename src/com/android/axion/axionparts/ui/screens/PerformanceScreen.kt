@@ -16,6 +16,9 @@
 
 package com.android.axion.axionparts.ui.screens
 
+import android.content.ActivityNotFoundException
+import android.content.ComponentName
+import android.content.Intent
 import android.os.SystemProperties
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,6 +33,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.outlined.Apps
@@ -39,12 +43,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
 import com.android.axion.axionparts.device.PersonalizeSlot
+import com.android.axion.compose.preferences.ClickablePreference
 import com.android.axion.compose.preferences.FeatureCard
+import com.android.axion.compose.preferences.PreferenceGroup
 import com.android.axion.compose.scaffold.AxionScaffold
+
+private const val OPTIMIZER_PACKAGE = "com.lunaris.optimizer"
+private const val OPTIMIZER_ACTIVITY = "com.lunaris.optimizer.MainActivity"
 
 @Composable
 fun PerformanceScreen(
@@ -86,6 +96,10 @@ private fun PerformanceContent(
 ) {
     val ramPlusSupported = remember {
         SystemProperties.getBoolean("persist.sys.ax_rp_supp", false)
+    }
+    val context = LocalContext.current
+    val optimizerInstalled = remember {
+        runCatching { context.packageManager.getPackageInfo(OPTIMIZER_PACKAGE, 0) }.isSuccess
     }
 
     Column(
@@ -167,6 +181,37 @@ private fun PerformanceContent(
                 }
             } else {
                 Spacer(modifier = Modifier.weight(1f))
+            }
+        }
+
+        if (optimizerInstalled) {
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // The engine's MainActivity is guarded by MANAGE_DEVICE_OPTIMIZATION
+            // (signature), so the launcher cannot open it; Lunaris opens it from
+            // Singularity. AxionParts runs as system and holds it.
+            PreferenceGroup(title = stringResource(R.string.optimization_engine_category)) {
+                item {
+                    ClickablePreference(
+                        title = stringResource(R.string.optimization_engine_title),
+                        summary = stringResource(R.string.optimization_engine_summary),
+                        icon = Icons.Default.Build,
+                        showExternalIcon = true,
+                        onClick = {
+                            val intent =
+                                Intent(Intent.ACTION_MAIN).apply {
+                                    component =
+                                        ComponentName(OPTIMIZER_PACKAGE, OPTIMIZER_ACTIVITY)
+                                    flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                                }
+                            try {
+                                context.startActivity(intent)
+                            } catch (e: ActivityNotFoundException) {
+                                // Engine not installed in this build
+                            }
+                        },
+                    )
+                }
             }
         }
 

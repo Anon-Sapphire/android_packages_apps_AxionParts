@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2025 AxionOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Lunaris Optimization Engine entry (Performance page), like Lunaris' Singularity -->
+    <string name="optimization_engine_category">Maintenance</string>
+    <string name="optimization_engine_title">Optimization Engine</string>
+    <string name="optimization_engine_summary">App compilation, cache cleanup and storage maintenance</string>
+</resources>
