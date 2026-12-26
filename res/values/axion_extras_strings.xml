@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Axion extras entry on the User interface page -->
     <string name="ax_extras_title">Axion extras</string>
-    <string name="ax_extras_summary">Tile rim, glass notifications, power menu and lock screen stack</string>
+    <string name="ax_extras_summary">Tile rim, glass notifications, power menu, lock screen, glass rim, animations and buttons</string>
 
     <!-- Tile rim (titles from Lunaris Singularity modular_qs_strings.xml) -->
     <string name="ax_extras_rim_title">Tile rim</string>

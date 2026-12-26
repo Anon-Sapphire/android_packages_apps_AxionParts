@@ -790,10 +790,10 @@
 
     <!-- Search Keywords -->
     <string name="keywords_edge_light">edge, light, notifications, glow, pulse</string>
-    <string name="keywords_media_art">media art, lockscreen, album, cover, blur</string>
+    <string name="keywords_media_art">media art, lockscreen, album, cover, blur, music clock</string>
     <string name="keywords_pulse">pulse, audio, visualizer, navbar</string>
     <string name="keywords_aod">aod, always-on, doze, schedule</string>
-    <string name="keywords_ui_features">status bar, dynamic bar, stacked notifications, notification stack, glass edge</string>
+    <string name="keywords_ui_features">status bar, dynamic bar, stacked notifications, notification stack, glass edge, glass rim, liquid glass, bounce, jelly, bezel, shortcut gesture</string>
     <string name="keywords_sound">per app, volume, multi audio, volume panel, volume style</string>
     <string name="keywords_gestures">gestures, shake gestures, three finger</string>
     <string name="keywords_pcmode">pc mode, desktop</string>

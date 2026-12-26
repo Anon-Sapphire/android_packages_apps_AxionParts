@@ -19,10 +19,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Animation
+import androidx.compose.material.icons.filled.BlurOn
 import androidx.compose.material.icons.filled.BorderStyle
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.PowerSettingsNew
+import androidx.compose.material.icons.filled.SmartButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,6 +52,7 @@ import com.android.axion.compose.preferences.SliderPreference
 import com.android.axion.compose.preferences.SwitchPreference
 import com.android.axion.compose.preferences.rememberSettingBoolean
 import com.android.axion.compose.preferences.rememberSettingInt
+import com.android.axion.compose.preferences.rememberSettingString
 import com.android.axion.compose.preferences.rememberSettingsFlow
 import kotlin.math.roundToInt
 
@@ -58,7 +62,11 @@ import kotlin.math.roundToInt
  *  - Tile rim: res/xml/modular_qs_rim.xml (Settings.Secure ax_qs_tile_rim_*, LunarisQsRimOption)
  *  - Notifications: res/xml/lunaris_settings_notifications.xml + the lite_lunaris glass keys
  *  - Power menu: res/xml/power_menu.xml (style list) + the lite_lunaris power menu keys
- *  - Lock screen: the lock screen notification keys of the lun_stack kit
+ *  - Lock screen: the lock screen notification keys of the lun_stack kit, plus the shortcut
+ *    gesture of res/xml/lunaris_settings_lock_screen.xml (cbc40eed)
+ *  - Glass rim: the rim category of res/xml/system_blur_settings.xml (Settings.Global ax_blur_rim_*)
+ *  - Animations: dialog_bounce_animation of res/xml/lunaris_settings_themes.xml (71aeb95f)
+ *  - Buttons: the bezel category of res/xml/lunaris_settings_button.xml (4f555a68, 0ac065fa)
  * Every key, default and range is the one SystemUI reads.
  */
 
@@ -103,12 +111,34 @@ private const val LS_STACKED = "lock_screen_stacked_notifications"
 private const val LS_BOTTOM_ANCHORED = "lock_screen_notifications_bottom_anchored"
 private const val LS_ANCHOR_POSITION = "lock_screen_notifications_anchor_position" // System
 
+// Lock screen shortcuts (Settings.Secure, a string: 0 hold, 1 single tap, 2 swipe).
+private const val LS_SHORTCUT_GESTURE = "keyguard_affordance_single_tap"
+
+// Glass rim on Axion blur surfaces (SystemUI AxBlurRimController, Settings.Global).
+private const val BLUR_RIM_ENABLED = "ax_blur_rim_enabled"
+private const val BLUR_RIM_STYLE = "ax_blur_rim_style"
+private const val BLUR_RIM_COLOR = "ax_blur_rim_color"
+private const val BLUR_RIM_DEFAULT_COLOR = 0xFFFFFFFF.toInt()
+private const val BLUR_RIM_STYLE_CLASSIC = 0
+private const val BLUR_RIM_STYLE_DIRECTIONAL = 1
+private const val BLUR_RIM_STYLE_LIQUID = 2
+
+// Dialog and toast bounce (Settings.System, on by default).
+private const val DIALOG_BOUNCE = "dialog_bounce_animation"
+
+// Button bezel animation (SystemUI ButtonBezelEffect, Settings.Secure, off by default).
+private const val BEZEL_ENABLED = "button_bezel_enabled"
+private const val BEZEL_POWER_ON_LEFT = "power_bezel_on_left"
+
 /** The pages of Axion extras. */
 internal enum class AxionExtrasPage {
     RIM,
     NOTIFICATIONS,
     POWER_MENU,
     LOCK_SCREEN,
+    BLUR_RIM,
+    ANIMATIONS,
+    BUTTONS,
 }
 
 /** How a slider shows its value (the units of the Lunaris seek bars). */
@@ -119,6 +149,7 @@ private enum class ValueFormat {
     DEGREES,
     RADIUS,
     PX,
+    DP,
 }
 
 /** One integer setting on a slider, written when the finger is let go. */
@@ -184,6 +215,51 @@ private val LS_ANCHOR_SLIDER =
         summary = R.string.ax_extras_ls_anchor_position_summary,
     )
 
+// system_blur_settings.xml, rim category: the same keys, defaults and ranges AxBlurRimController
+// reads (Settings.Global). Lunaris shows each list only for its rim style.
+private val BLUR_RIM_COMMON_SLIDERS =
+    listOf(
+        IntSlider("ax_blur_rim_strength", R.string.system_blur_rim_strength_title, 100, 0, 100, ValueFormat.PERCENT, SettingsType.GLOBAL),
+    )
+
+private val BLUR_RIM_CLASSIC_SLIDERS =
+    listOf(
+        IntSlider("ax_blur_rim_top_alpha", R.string.system_blur_rim_top_title, 14, 0, 100, ValueFormat.PERCENT, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_bottom_alpha", R.string.system_blur_rim_bottom_title, 50, 0, 100, ValueFormat.PERCENT, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_side_alpha", R.string.system_blur_rim_side_title, 0, 0, 100, ValueFormat.PERCENT, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_edge_width", R.string.system_blur_rim_width_title, 8, 0, 200, ValueFormat.TENTH_DP, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_glow_depth", R.string.system_blur_rim_depth_title, 125, 0, 300, ValueFormat.TENTH_DP, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_glow_alpha", R.string.system_blur_rim_glow_title, 30, 0, 100, ValueFormat.PERCENT, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_corner_width_scale", R.string.system_blur_rim_corner_width_title, 100, 0, 100, ValueFormat.PERCENT, SettingsType.GLOBAL, R.string.system_blur_rim_corner_width_summary),
+        IntSlider("ax_blur_rim_corner_alpha_scale", R.string.system_blur_rim_corner_brightness_title, 80, 0, 100, ValueFormat.PERCENT, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_corner_taper_power", R.string.system_blur_rim_taper_title, 68, 1, 80, ValueFormat.TENTH, SettingsType.GLOBAL, R.string.system_blur_rim_taper_summary),
+    )
+
+private val BLUR_RIM_GLASS_SLIDERS =
+    listOf(
+        IntSlider("ax_blur_rim_light_angle", R.string.system_blur_rim_light_angle_title, 131, 0, 360, ValueFormat.DEGREES, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_light_intensity", R.string.system_blur_rim_light_intensity_title, 180, 0, 250, ValueFormat.PERCENT, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_opposite_intensity", R.string.system_blur_rim_opposite_intensity_title, 120, 0, 250, ValueFormat.PERCENT, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_light_angle_range", R.string.system_blur_rim_light_angle_range_title, 70, 15, 100, ValueFormat.PERCENT, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_glass_edge_width", R.string.system_blur_rim_glass_edge_width_title, 80, 10, 240, ValueFormat.TENTH_DP, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_glass_edge_pow", R.string.system_blur_rim_glass_edge_pow_title, 30, 5, 80, ValueFormat.TENTH, SettingsType.GLOBAL, R.string.system_blur_rim_glass_edge_pow_summary),
+    )
+
+private val BLUR_RIM_LIQUID_SLIDERS =
+    listOf(
+        IntSlider("ax_blur_rim_liquid_refraction", R.string.system_blur_rim_liquid_refraction_title, 100, 0, 200, ValueFormat.PERCENT, SettingsType.GLOBAL, R.string.system_blur_rim_liquid_refraction_summary),
+        IntSlider("ax_blur_rim_liquid_bevel_width", R.string.system_blur_rim_liquid_bevel_width_title, 180, 20, 400, ValueFormat.TENTH_DP, SettingsType.GLOBAL),
+        IntSlider("ax_blur_rim_liquid_chroma", R.string.system_blur_rim_liquid_chroma_title, 40, 0, 100, ValueFormat.PERCENT, SettingsType.GLOBAL, R.string.system_blur_rim_liquid_chroma_summary),
+    )
+
+// lunaris_settings_button.xml, "Button animations" (ButtonBezelEffect defaults and ranges).
+private val BEZEL_SLIDERS =
+    listOf(
+        IntSlider("power_bezel_vertical_position", R.string.power_bezel_vertical_position_title, 40, 0, 100, ValueFormat.PERCENT, summary = R.string.power_bezel_vertical_position_summary),
+        IntSlider("volume_bezel_vertical_position", R.string.volume_bezel_vertical_position_title, 50, 0, 100, ValueFormat.PERCENT, summary = R.string.volume_bezel_vertical_position_summary),
+        IntSlider("volume_bezel_gap", R.string.volume_bezel_gap_title, 0, 0, 100, ValueFormat.DP, summary = R.string.volume_bezel_gap_summary),
+    )
+
 /** The Axion extras list: one entry per page. */
 @Composable
 internal fun AxionExtrasContent(
@@ -224,6 +300,30 @@ internal fun AxionExtrasContent(
                     onClick = { onOpenPage(AxionExtrasPage.LOCK_SCREEN) },
                 )
             }
+            item {
+                ClickablePreference(
+                    title = stringResource(R.string.system_blur_rim_category),
+                    summary = stringResource(R.string.system_blur_rim_summary),
+                    icon = Icons.Filled.BlurOn,
+                    onClick = { onOpenPage(AxionExtrasPage.BLUR_RIM) },
+                )
+            }
+            item {
+                ClickablePreference(
+                    title = stringResource(R.string.ax_extras_anim_title),
+                    summary = stringResource(R.string.ax_extras_anim_summary),
+                    icon = Icons.Filled.Animation,
+                    onClick = { onOpenPage(AxionExtrasPage.ANIMATIONS) },
+                )
+            }
+            item {
+                ClickablePreference(
+                    title = stringResource(R.string.button_bezel_category),
+                    summary = stringResource(R.string.ax_extras_buttons_summary),
+                    icon = Icons.Filled.SmartButton,
+                    onClick = { onOpenPage(AxionExtrasPage.BUTTONS) },
+                )
+            }
         }
     }
 }
@@ -237,6 +337,9 @@ internal fun AxionExtrasPageContent(page: AxionExtrasPage, modifier: Modifier = 
             AxionExtrasPage.NOTIFICATIONS -> NotificationsPage()
             AxionExtrasPage.POWER_MENU -> PowerMenuPage()
             AxionExtrasPage.LOCK_SCREEN -> LockScreenPage()
+            AxionExtrasPage.BLUR_RIM -> BlurRimPage()
+            AxionExtrasPage.ANIMATIONS -> AnimationsPage()
+            AxionExtrasPage.BUTTONS -> ButtonsPage()
         }
     }
 }
@@ -359,22 +462,29 @@ private fun RimPreview(enabled: Boolean, mode: Int) {
 }
 
 @Composable
-private fun RimColorPreference(settingKey: String, @StringRes title: Int, default: Int) {
-    val secure = rememberSettingsFlow(SettingsType.SECURE)
-    val color by rememberSettingInt(settingKey, SettingsType.SECURE, default)
+private fun RimColorPreference(
+    settingKey: String,
+    @StringRes title: Int,
+    default: Int,
+    type: SettingsType = SettingsType.SECURE,
+    enabled: Boolean = true,
+) {
+    val settings = rememberSettingsFlow(type)
+    val color by rememberSettingInt(settingKey, type, default)
     var pick by remember { mutableStateOf(false) }
     val label = stringResource(title)
     ClickablePreference(
         title = label,
         summary = String.format("#%08X", color),
         onClick = { pick = true },
+        enabled = enabled,
     )
-    if (pick) {
+    if (pick && enabled) {
         ColorPickerDialog(
             initialColor = Color(color),
             onDismiss = { pick = false },
             onColorSelected = { picked ->
-                secure.putInt(settingKey, picked.toArgb())
+                settings.putInt(settingKey, picked.toArgb())
                 pick = false
             },
             title = label,
@@ -518,6 +628,131 @@ private fun LockScreenPage() {
             item { key(LS_ANCHOR_POSITION) { IntSliderPreference(LS_ANCHOR_SLIDER) } }
         }
     }
+
+    // Lunaris lock screen page, "Shortcuts": KeyguardQuickAffordancesCombinedViewModel reads the
+    // string "1" as single tap, "2" as swipe and anything else as touch & hold.
+    val gesture by rememberSettingString(LS_SHORTCUT_GESTURE, SettingsType.SECURE, "0")
+    Spacer(modifier = Modifier.height(16.dp))
+    PreferenceGroup(title = stringResource(R.string.ax_extras_ls_shortcuts_category)) {
+        item {
+            ListPreference(
+                title = stringResource(R.string.keyguard_affordance_gesture_title),
+                options =
+                    listOf(
+                        "0" to stringResource(R.string.keyguard_affordance_gesture_hold),
+                        "1" to stringResource(R.string.keyguard_affordance_gesture_single_tap),
+                        "2" to stringResource(R.string.keyguard_affordance_gesture_swipe),
+                    ),
+                value = if (gesture == "1" || gesture == "2") gesture else "0",
+                onValueChange = { secure.putString(LS_SHORTCUT_GESTURE, it) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun BlurRimPage() {
+    val global = rememberSettingsFlow(SettingsType.GLOBAL)
+    val enabled by rememberSettingBoolean(BLUR_RIM_ENABLED, SettingsType.GLOBAL, false)
+    val savedStyle by rememberSettingInt(BLUR_RIM_STYLE, SettingsType.GLOBAL, BLUR_RIM_STYLE_CLASSIC)
+    // AxBlurRimController clamps the style the same way.
+    val style = savedStyle.coerceIn(BLUR_RIM_STYLE_CLASSIC, BLUR_RIM_STYLE_LIQUID)
+
+    PreferenceGroup(title = stringResource(R.string.system_blur_rim_category)) {
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.system_blur_rim_title),
+                summary = stringResource(R.string.system_blur_rim_summary),
+                checked = enabled,
+                onCheckedChange = { global.putInt(BLUR_RIM_ENABLED, if (it) 1 else 0) },
+            )
+        }
+        item {
+            ListPreference(
+                title = stringResource(R.string.system_blur_rim_style_title),
+                options =
+                    listOf(
+                        BLUR_RIM_STYLE_CLASSIC.toString() to
+                            stringResource(R.string.system_blur_rim_style_classic),
+                        BLUR_RIM_STYLE_DIRECTIONAL.toString() to
+                            stringResource(R.string.system_blur_rim_style_directional),
+                        BLUR_RIM_STYLE_LIQUID.toString() to
+                            stringResource(R.string.system_blur_rim_style_liquid),
+                    ),
+                value = style.toString(),
+                onValueChange = { global.putInt(BLUR_RIM_STYLE, it.toInt()) },
+                enabled = enabled,
+            )
+        }
+        item {
+            RimColorPreference(
+                BLUR_RIM_COLOR,
+                R.string.system_blur_rim_color_title,
+                BLUR_RIM_DEFAULT_COLOR,
+                SettingsType.GLOBAL,
+                enabled,
+            )
+        }
+        BLUR_RIM_COMMON_SLIDERS.forEach { slider ->
+            item { key(slider.key) { IntSliderPreference(slider, enabled) } }
+        }
+        val styleSliders =
+            when (style) {
+                BLUR_RIM_STYLE_LIQUID -> BLUR_RIM_GLASS_SLIDERS + BLUR_RIM_LIQUID_SLIDERS
+                BLUR_RIM_STYLE_DIRECTIONAL -> BLUR_RIM_GLASS_SLIDERS
+                else -> BLUR_RIM_CLASSIC_SLIDERS
+            }
+        styleSliders.forEach { slider ->
+            item { key(slider.key) { IntSliderPreference(slider, enabled) } }
+        }
+    }
+}
+
+@Composable
+private fun AnimationsPage() {
+    val system = rememberSettingsFlow(SettingsType.SYSTEM)
+    // DialogTransitionAnimator, SystemUIToast and WindowManagerService read 1 when unset.
+    val bounce by rememberSettingBoolean(DIALOG_BOUNCE, SettingsType.SYSTEM, true)
+
+    PreferenceGroup(title = stringResource(R.string.ax_extras_anim_title)) {
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.dialog_bounce_animation_title),
+                summary = stringResource(R.string.dialog_bounce_animation_summary),
+                checked = bounce,
+                onCheckedChange = { system.putInt(DIALOG_BOUNCE, if (it) 1 else 0) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun ButtonsPage() {
+    val secure = rememberSettingsFlow(SettingsType.SECURE)
+    val enabled by rememberSettingBoolean(BEZEL_ENABLED, SettingsType.SECURE, false)
+    val powerOnLeft by rememberSettingBoolean(BEZEL_POWER_ON_LEFT, SettingsType.SECURE, false)
+
+    PreferenceGroup(title = stringResource(R.string.button_bezel_category)) {
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.button_bezel_title),
+                summary = stringResource(R.string.button_bezel_summary),
+                checked = enabled,
+                onCheckedChange = { secure.putInt(BEZEL_ENABLED, if (it) 1 else 0) },
+            )
+        }
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.power_bezel_on_left_title),
+                checked = powerOnLeft,
+                onCheckedChange = { secure.putInt(BEZEL_POWER_ON_LEFT, if (it) 1 else 0) },
+                enabled = enabled,
+            )
+        }
+        BEZEL_SLIDERS.forEach { slider ->
+            item { key(slider.key) { IntSliderPreference(slider, enabled) } }
+        }
+    }
 }
 
 /** A Settings.Secure switch that is on by default, like every lite_lunaris key. */
@@ -534,7 +769,7 @@ private fun SecureSwitch(settingKey: String, @StringRes title: Int, @StringRes s
 }
 
 @Composable
-private fun IntSliderPreference(slider: IntSlider) {
+private fun IntSliderPreference(slider: IntSlider, enabled: Boolean = true) {
     val settings = rememberSettingsFlow(slider.type)
     val saved by rememberSettingInt(slider.key, slider.type, slider.default)
     // The slider follows the finger and writes the setting when it is let go.
@@ -549,6 +784,7 @@ private fun IntSliderPreference(slider: IntSlider) {
         valueRange = slider.min.toFloat()..slider.max.toFloat(),
         steps = (slider.max - slider.min - 1).coerceAtLeast(0),
         displayValue = formatValue(slider.format, value.roundToInt()),
+        enabled = enabled,
         onReset = {
             value = slider.default.toFloat()
             settings.putInt(slider.key, slider.default)
@@ -564,6 +800,7 @@ private fun formatValue(format: ValueFormat, value: Int): String =
         ValueFormat.TENTH -> stringResource(R.string.ax_extras_value_tenth, value / 10f)
         ValueFormat.DEGREES -> stringResource(R.string.ax_extras_value_degrees, value)
         ValueFormat.PX -> stringResource(R.string.ax_extras_value_px, value)
+        ValueFormat.DP -> stringResource(R.string.ax_extras_value_dp, value)
         ValueFormat.RADIUS ->
             if (value < 0) stringResource(R.string.ax_extras_rim_match_surface)
             else stringResource(R.string.ax_extras_value_dp, value)

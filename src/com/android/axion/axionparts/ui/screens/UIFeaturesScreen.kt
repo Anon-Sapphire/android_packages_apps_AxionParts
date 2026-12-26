@@ -63,6 +63,9 @@ private enum class UIFeaturesSubScreen {
     EXTRAS_NOTIFICATIONS,
     EXTRAS_POWER_MENU,
     EXTRAS_LOCK_SCREEN,
+    EXTRAS_BLUR_RIM,
+    EXTRAS_ANIMATIONS,
+    EXTRAS_BUTTONS,
 }
 
 private fun AxionExtrasPage.subScreen(): UIFeaturesSubScreen =
@@ -71,6 +74,9 @@ private fun AxionExtrasPage.subScreen(): UIFeaturesSubScreen =
         AxionExtrasPage.NOTIFICATIONS -> UIFeaturesSubScreen.EXTRAS_NOTIFICATIONS
         AxionExtrasPage.POWER_MENU -> UIFeaturesSubScreen.EXTRAS_POWER_MENU
         AxionExtrasPage.LOCK_SCREEN -> UIFeaturesSubScreen.EXTRAS_LOCK_SCREEN
+        AxionExtrasPage.BLUR_RIM -> UIFeaturesSubScreen.EXTRAS_BLUR_RIM
+        AxionExtrasPage.ANIMATIONS -> UIFeaturesSubScreen.EXTRAS_ANIMATIONS
+        AxionExtrasPage.BUTTONS -> UIFeaturesSubScreen.EXTRAS_BUTTONS
     }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -95,6 +101,9 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
             UIFeaturesSubScreen.EXTRAS_POWER_MENU ->
                 stringResource(R.string.ax_extras_power_menu_title)
             UIFeaturesSubScreen.EXTRAS_LOCK_SCREEN -> stringResource(R.string.ax_extras_ls_title)
+            UIFeaturesSubScreen.EXTRAS_BLUR_RIM -> stringResource(R.string.system_blur_rim_category)
+            UIFeaturesSubScreen.EXTRAS_ANIMATIONS -> stringResource(R.string.ax_extras_anim_title)
+            UIFeaturesSubScreen.EXTRAS_BUTTONS -> stringResource(R.string.button_bezel_category)
         }
 
     val handleBack: () -> Unit = {
@@ -106,7 +115,10 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
             UIFeaturesSubScreen.EXTRAS_RIM,
             UIFeaturesSubScreen.EXTRAS_NOTIFICATIONS,
             UIFeaturesSubScreen.EXTRAS_POWER_MENU,
-            UIFeaturesSubScreen.EXTRAS_LOCK_SCREEN ->
+            UIFeaturesSubScreen.EXTRAS_LOCK_SCREEN,
+            UIFeaturesSubScreen.EXTRAS_BLUR_RIM,
+            UIFeaturesSubScreen.EXTRAS_ANIMATIONS,
+            UIFeaturesSubScreen.EXTRAS_BUTTONS ->
                 currentScreen = UIFeaturesSubScreen.AXION_EXTRAS
             else ->currentScreen = UIFeaturesSubScreen.MAIN
         }
@@ -205,6 +217,12 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                         AxionExtrasPage.LOCK_SCREEN,
                         Modifier.padding(innerPadding),
                     )
+                UIFeaturesSubScreen.EXTRAS_BLUR_RIM ->
+                    AxionExtrasPageContent(AxionExtrasPage.BLUR_RIM, Modifier.padding(innerPadding))
+                UIFeaturesSubScreen.EXTRAS_ANIMATIONS ->
+                    AxionExtrasPageContent(AxionExtrasPage.ANIMATIONS, Modifier.padding(innerPadding))
+                UIFeaturesSubScreen.EXTRAS_BUTTONS ->
+                    AxionExtrasPageContent(AxionExtrasPage.BUTTONS, Modifier.padding(innerPadding))
             }
         }
     }

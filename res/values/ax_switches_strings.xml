@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 AxionOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Axion extras: new pages -->
+    <string name="ax_extras_anim_title">Animations</string>
+    <string name="ax_extras_anim_summary">Dialog and toast bounce</string>
+    <string name="ax_extras_buttons_summary">Bezel animation on power and volume presses</string>
+    <string name="ax_extras_ls_shortcuts_category">Shortcuts</string>
+
+    <!-- Lunaris Singularity 71aeb95f: dialog and toast bounce -->
+    <string name="dialog_bounce_animation_title">Dialog and toast bounce animation</string>
+    <string name="dialog_bounce_animation_summary">Use a bouncy animation when dialogs and toasts appear. Turn off to use the stock animation.</string>
+
+    <!-- Lunaris Singularity c1af61c0 + cbc40eed: lock screen shortcut gesture -->
+    <string name="keyguard_affordance_gesture_title">Keyguard affordance gesture</string>
+    <string name="keyguard_affordance_gesture_hold">Hold</string>
+    <string name="keyguard_affordance_gesture_single_tap">Single tap</string>
+    <string name="keyguard_affordance_gesture_swipe">Swipe</string>
+
+    <!-- Lunaris Singularity 4f555a68 + 0ac065fa: button bezel animation -->
+    <string name="button_bezel_category">Button animations</string>
+    <string name="button_bezel_title">Animate the bezel</string>
+    <string name="button_bezel_summary">The screen edge moves inward when you press the power or volume buttons. Volume buttons use the same side as the volume panel.</string>
+    <string name="power_bezel_on_left_title">Power button on left</string>
+    <string name="power_bezel_vertical_position_title">Power button position</string>
+    <string name="power_bezel_vertical_position_summary">Lower values move the animation up. Higher values move it down.</string>
+    <string name="volume_bezel_vertical_position_title">Volume buttons position</string>
+    <string name="volume_bezel_vertical_position_summary">Lower values move both animations up. Higher values move them down.</string>
+    <string name="volume_bezel_gap_title">Volume buttons gap</string>
+    <string name="volume_bezel_gap_summary">Space between the volume up and volume down animations</string>
+
+    <!-- Lunaris Singularity d9c7dc75: Music Clock -->
+    <string name="lockscreen_media_art_music_clock_title">Music Clock</string>
+    <string name="lockscreen_media_art_music_clock_offset">Vertical position</string>
+    <string name="lockscreen_media_art_music_clock_size">Text size</string>
+    <string name="lockscreen_media_art_music_clock_summary">Show a small clock and date above the artwork while music plays</string>
+
+    <!-- Lunaris Singularity system_blur_rim_strings.xml + lunaris_arrays.xml system_blur_rim_styles -->
+    <string name="system_blur_rim_category">Glass rim</string>
+    <string name="system_blur_rim_title">Enable glass rim</string>
+    <string name="system_blur_rim_summary">Add soft edge highlights to system and launcher blur surfaces</string>
+    <string name="system_blur_rim_style_title">Rim style</string>
+    <string name="system_blur_rim_style_classic">Classic frosted</string>
+    <string name="system_blur_rim_style_directional">Directional glass</string>
+    <string name="system_blur_rim_style_liquid">Liquid glass</string>
+    <string name="system_blur_rim_color_title">Rim color</string>
+    <string name="system_blur_rim_strength_title">Overall brightness</string>
+    <string name="system_blur_rim_top_title">Top edge brightness</string>
+    <string name="system_blur_rim_bottom_title">Bottom edge brightness</string>
+    <string name="system_blur_rim_side_title">Side edge brightness</string>
+    <string name="system_blur_rim_width_title">Edge width</string>
+    <string name="system_blur_rim_depth_title">Glow depth</string>
+    <string name="system_blur_rim_glow_title">Glow brightness</string>
+    <string name="system_blur_rim_corner_width_title">Corner width</string>
+    <string name="system_blur_rim_corner_width_summary" formatted="false">Lower values make corners thinner; 100% keeps the width uniform</string>
+    <string name="system_blur_rim_corner_brightness_title">Corner brightness</string>
+    <string name="system_blur_rim_taper_title">Corner taper</string>
+    <string name="system_blur_rim_taper_summary">Higher values concentrate thinning more narrowly in the corners</string>
+    <string name="system_blur_rim_light_angle_title">Light angle</string>
+    <string name="system_blur_rim_light_intensity_title">Primary light intensity</string>
+    <string name="system_blur_rim_opposite_intensity_title">Opposite rim bounce</string>
+    <string name="system_blur_rim_light_angle_range_title">Light spread</string>
+    <string name="system_blur_rim_glass_edge_width_title">Glass bevel depth</string>
+    <string name="system_blur_rim_glass_edge_pow_title">Edge sharpness</string>
+    <string name="system_blur_rim_glass_edge_pow_summary">Higher values concentrate the specular highlight closer to the outer edge</string>
+    <string name="system_blur_rim_liquid_refraction_title">Liquid refraction</string>
+    <string name="system_blur_rim_liquid_refraction_summary">Warps background content along the curved glass border</string>
+    <string name="system_blur_rim_liquid_bevel_width_title">Refraction bevel width</string>
+    <string name="system_blur_rim_liquid_chroma_title">Edge chromatic dispersion</string>
+    <string name="system_blur_rim_liquid_chroma_summary">Adds prismatic RGB color separation at refracting edges</string>
+</resources>

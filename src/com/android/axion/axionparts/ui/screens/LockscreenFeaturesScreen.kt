@@ -501,7 +501,59 @@ fun LockscreenMediaContent(modifier: Modifier = Modifier) {
             }
         }
 
+        MusicClockSection()
+
         Spacer(modifier = Modifier.height(16.dp))
+    }
+}
+
+/**
+ * Lunaris Music Clock (Singularity d9c7dc75, media_art_settings.xml): Settings.System
+ * ls_media_art_music_clock*. Axion's MusicClockSection shows it only over the Concept (art card)
+ * media art style, so like Lunaris it is only offered for that style.
+ */
+@Composable
+private fun MusicClockSection() {
+    val mediaArtEnabled by rememberSettingBoolean("ls_media_art_enabled", SettingsType.SECURE, false)
+    val artStyle by rememberSettingString("ls_media_art_style", SettingsType.SECURE, "0")
+    val musicClock by rememberSettingBoolean("ls_media_art_music_clock", SettingsType.SYSTEM, false)
+    if (artStyle != "1") return
+
+    Spacer(modifier = Modifier.height(12.dp))
+    PreferenceGroup(title = stringResource(R.string.lockscreen_media_art_music_clock_title)) {
+        item {
+            SystemSettingSwitch(
+                settingKey = "ls_media_art_music_clock",
+                title = stringResource(R.string.lockscreen_media_art_music_clock_title),
+                summary = stringResource(R.string.lockscreen_media_art_music_clock_summary),
+                defaultValue = false,
+                enabled = mediaArtEnabled,
+            )
+        }
+        item {
+            SystemSettingSlider(
+                settingKey = "ls_media_art_music_clock_offset",
+                title = stringResource(R.string.lockscreen_media_art_music_clock_offset),
+                summary = "",
+                min = 0,
+                max = 96,
+                unit = "dp",
+                defaultValue = 0,
+                enabled = mediaArtEnabled && musicClock,
+            )
+        }
+        item {
+            SystemSettingSlider(
+                settingKey = "ls_media_art_music_clock_size",
+                title = stringResource(R.string.lockscreen_media_art_music_clock_size),
+                summary = "",
+                min = 12,
+                max = 32,
+                unit = "sp",
+                defaultValue = 18,
+                enabled = mediaArtEnabled && musicClock,
+            )
+        }
     }
 }
 
