@@ -282,9 +282,80 @@ private fun LockscreenMainContent(
             }
         }
 
+        Spacer(modifier = Modifier.height(12.dp))
+        Ios26BouncerSection()
+
         MaintainerPartsSection(slot = PersonalizeSlot.LOCKSCREEN)
 
         Spacer(modifier = Modifier.height(32.dp))
+    }
+}
+
+/** Axion: iOS 26 liquid glass passcode screen (PIN, password and pattern). */
+@Composable
+private fun Ios26BouncerSection() {
+    val enabled by rememberSettingBoolean("ax_ios26_bouncer", SettingsType.SECURE, false)
+    val glass by rememberSettingString("ax_ios26_bouncer_glass", SettingsType.SECURE, "0")
+    val clear = stringResource(R.string.ax_ios26_bouncer_glass_clear)
+    val light = stringResource(R.string.ax_ios26_bouncer_glass_light)
+    val dark = stringResource(R.string.ax_ios26_bouncer_glass_dark)
+
+    PreferenceGroup(title = stringResource(R.string.ax_ios26_bouncer_category)) {
+        item {
+            SecureSettingSwitch(
+                settingKey = "ax_ios26_bouncer",
+                title = stringResource(R.string.ax_ios26_bouncer_title),
+                summary = stringResource(R.string.ax_ios26_bouncer_summary),
+                defaultValue = false,
+            )
+        }
+        item {
+            SecureListPreference(
+                key = "ax_ios26_bouncer_glass",
+                title = stringResource(R.string.ax_ios26_bouncer_glass_title),
+                summary =
+                    when (glass) {
+                        "1" -> light
+                        "2" -> dark
+                        else -> clear
+                    },
+                options = listOf("0" to clear, "1" to light, "2" to dark),
+                defaultValue = "0",
+                dependencyKey = "ax_ios26_bouncer",
+            )
+        }
+        item {
+            SecureSettingSlider(
+                settingKey = "ax_ios26_bouncer_key_size",
+                title = stringResource(R.string.ax_ios26_bouncer_key_size_title),
+                summary = stringResource(R.string.ax_ios26_bouncer_key_size_summary),
+                min = 70,
+                max = 86,
+                defaultValue = 78,
+                unit = "dp",
+                enabled = enabled,
+            )
+        }
+        item {
+            SecureSettingSlider(
+                settingKey = "ax_ios26_bouncer_dim",
+                title = stringResource(R.string.ax_ios26_bouncer_dim_title),
+                summary = stringResource(R.string.ax_ios26_bouncer_dim_summary),
+                min = 0,
+                max = 60,
+                defaultValue = 15,
+                unit = "%",
+                enabled = enabled,
+            )
+        }
+        item {
+            SecureSettingSwitch(
+                settingKey = "ax_ios26_bouncer_scramble",
+                title = stringResource(R.string.ax_ios26_bouncer_scramble_title),
+                summary = stringResource(R.string.ax_ios26_bouncer_scramble_summary),
+                defaultValue = false,
+            )
+        }
     }
 }
 

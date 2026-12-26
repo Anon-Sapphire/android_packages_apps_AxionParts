@@ -921,4 +921,19 @@
     <string name="volume_dialog_timeout_value">%1$d ms</string>
     <string name="volume_dialog_haptic_feedback_title">Volume panel haptics</string>
     <string name="volume_dialog_haptic_feedback_summary">Vibrate while sliding the volume</string>
+
+    <!-- Axion: iOS 26 liquid glass passcode screen -->
+    <string name="ax_ios26_bouncer_category">Glass passcode screen</string>
+    <string name="ax_ios26_bouncer_title">iOS 26 glass passcode</string>
+    <string name="ax_ios26_bouncer_summary">Liquid glass keys, dots and pattern for PIN, password and pattern</string>
+    <string name="ax_ios26_bouncer_glass_title">Glass</string>
+    <string name="ax_ios26_bouncer_glass_clear">Clear</string>
+    <string name="ax_ios26_bouncer_glass_light">Light</string>
+    <string name="ax_ios26_bouncer_glass_dark">Dark</string>
+    <string name="ax_ios26_bouncer_key_size_title">Key size</string>
+    <string name="ax_ios26_bouncer_key_size_summary">Size of the round PIN keys</string>
+    <string name="ax_ios26_bouncer_dim_title">Background dim</string>
+    <string name="ax_ios26_bouncer_dim_summary">Darkens the blurred wallpaper behind the keys</string>
+    <string name="ax_ios26_bouncer_scramble_title">Scramble PIN keys</string>
+    <string name="ax_ios26_bouncer_scramble_summary">Shuffle the numbers each time the passcode screen opens</string>
 </resources>
