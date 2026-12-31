@@ -104,7 +104,7 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
             UIFeaturesSubScreen.EXTRAS_POWER_MENU ->
                 stringResource(R.string.ax_extras_power_menu_title)
             UIFeaturesSubScreen.EXTRAS_LOCK_SCREEN -> stringResource(R.string.ax_extras_ls_title)
-            UIFeaturesSubScreen.EXTRAS_BLUR_RIM -> stringResource(R.string.system_blur_rim_category)
+            UIFeaturesSubScreen.EXTRAS_BLUR_RIM -> stringResource(R.string.system_blur_title)
             UIFeaturesSubScreen.EXTRAS_ANIMATIONS -> stringResource(R.string.ax_extras_anim_title)
             UIFeaturesSubScreen.EXTRAS_BUTTONS -> stringResource(R.string.button_bezel_category)
         }

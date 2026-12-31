@@ -38,6 +38,30 @@
     <string name="lockscreen_media_art_music_clock_size">Text size</string>
     <string name="lockscreen_media_art_music_clock_summary">Show a small clock and date above the artwork while music plays</string>
 
+    <!-- System blur: tint, strength, dialogs and toasts -->
+    <string name="system_blur_title">System blur</string>
+    <string name="system_blur_summary">Glass look of notifications, lock screen, island, dialogs and toasts</string>
+    <string name="system_blur_tint_category">Tint</string>
+    <string name="system_blur_tint_title">Custom tint</string>
+    <string name="system_blur_tint_summary">Use one colour over every blurred surface</string>
+    <string name="system_blur_tint_mode_title">Tint colour</string>
+    <string name="system_blur_tint_accent">Accent</string>
+    <string name="system_blur_tint_secondary">Secondary</string>
+    <string name="system_blur_tint_custom">Custom</string>
+    <string name="system_blur_tint_color_title">Pick a colour</string>
+    <string name="system_blur_tint_alpha_title">Tint strength</string>
+    <string name="system_blur_light_white_title">Extra white in light mode</string>
+    <string name="system_blur_light_white_summary">Keeps dark text readable on clear notification cards</string>
+    <string name="system_blur_radius_category">Blur strength</string>
+    <string name="system_blur_radius_enabled_title">Custom blur strength</string>
+    <string name="system_blur_radius_enabled_summary">Use one blur strength for every blurred surface</string>
+    <string name="system_blur_radius_title">Strength</string>
+    <string name="system_blur_windows_category">Dialogs and toasts</string>
+    <string name="dialog_blur_title">Dialog blur</string>
+    <string name="dialog_blur_summary">Glass background for dialogs of system apps</string>
+    <string name="toast_blur_title">Toast blur</string>
+    <string name="toast_blur_summary">Glass background for toasts</string>
+
     <!-- Lunaris Singularity system_blur_rim_strings.xml + lunaris_arrays.xml system_blur_rim_styles -->
     <string name="system_blur_rim_category">Glass rim</string>
     <string name="system_blur_rim_title">Enable glass rim</string>

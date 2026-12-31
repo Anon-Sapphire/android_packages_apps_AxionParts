@@ -52,6 +52,7 @@ import com.android.axion.compose.preferences.SettingsType
 import com.android.axion.compose.preferences.SliderPreference
 import com.android.axion.compose.preferences.SwitchPreference
 import com.android.axion.compose.preferences.rememberSettingBoolean
+import com.android.axion.compose.preferences.rememberSettingFloat
 import com.android.axion.compose.preferences.rememberSettingInt
 import com.android.axion.compose.preferences.rememberSettingString
 import com.android.axion.compose.preferences.rememberSettingsFlow
@@ -65,7 +66,7 @@ import kotlin.math.roundToInt
  *  - Power menu: res/xml/power_menu.xml (style list) + the lite_lunaris power menu keys
  *  - Lock screen: the lock screen notification keys of the lun_stack kit, plus the shortcut
  *    gesture of res/xml/lunaris_settings_lock_screen.xml (cbc40eed)
- *  - Glass rim: the rim category of res/xml/system_blur_settings.xml (Settings.Global ax_blur_rim_*)
+ *  - System blur: res/xml/system_blur_settings.xml (Settings.Global ax_blur_*), dialogs and toasts
  *  - Animations: dialog_bounce_animation of res/xml/lunaris_settings_themes.xml (71aeb95f)
  *  - Buttons: the bezel category of res/xml/lunaris_settings_button.xml (4f555a68, 0ac065fa)
  * Every key, default and range is the one SystemUI reads.
@@ -142,6 +143,16 @@ private const val LS_STACK_STYLE_IOS = 4
 private const val LS_SHORTCUT_GESTURE = "keyguard_affordance_single_tap"
 
 // Glass rim on Axion blur surfaces (SystemUI AxBlurRimController, Settings.Global).
+private const val BLUR_TINT_ENABLED = "ax_blur_tint_override_enabled"
+private const val BLUR_TINT_MODE = "ax_blur_tint_override_mode"
+private const val BLUR_TINT_COLOR = "ax_blur_tint_override_color"
+private const val BLUR_TINT_DEFAULT_COLOR = 0xFF448AFF.toInt()
+private const val BLUR_TINT_ACCENT = 0
+private const val BLUR_TINT_SECONDARY = 1
+private const val BLUR_TINT_CUSTOM = 2
+private const val BLUR_RADIUS_ENABLED = "ax_blur_radius_override_enabled"
+private const val DIALOG_BLUR = "dialog_blur_enabled" // Settings.System, default 1
+private const val TOAST_BLUR = "toast_blur_enabled" // Settings.System, default 1
 private const val BLUR_RIM_ENABLED = "ax_blur_rim_enabled"
 private const val BLUR_RIM_STYLE = "ax_blur_rim_style"
 private const val BLUR_RIM_COLOR = "ax_blur_rim_color"
@@ -262,6 +273,15 @@ private val LS_ANCHOR_SLIDER =
 
 // system_blur_settings.xml, rim category: the same keys, defaults and ranges AxBlurRimController
 // reads (Settings.Global). Lunaris shows each list only for its rim style.
+private val BLUR_TINT_SLIDERS =
+    listOf(
+        IntSlider("ax_blur_tint_override_alpha", R.string.system_blur_tint_alpha_title, 50, 0, 100, ValueFormat.PERCENT, SettingsType.GLOBAL),
+        IntSlider("ax_blur_light_white", R.string.system_blur_light_white_title, 40, 0, 90, ValueFormat.PERCENT, SettingsType.GLOBAL, R.string.system_blur_light_white_summary),
+    )
+
+private val BLUR_RADIUS_SLIDER =
+    IntSlider("ax_blur_radius_override_dp", R.string.system_blur_radius_title, 34, 0, 60, ValueFormat.DP, SettingsType.GLOBAL)
+
 private val BLUR_RIM_COMMON_SLIDERS =
     listOf(
         IntSlider("ax_blur_rim_strength", R.string.system_blur_rim_strength_title, 100, 0, 100, ValueFormat.PERCENT, SettingsType.GLOBAL),
@@ -355,8 +375,8 @@ internal fun AxionExtrasContent(
             }
             item {
                 ClickablePreference(
-                    title = stringResource(R.string.system_blur_rim_category),
-                    summary = stringResource(R.string.system_blur_rim_summary),
+                    title = stringResource(R.string.system_blur_title),
+                    summary = stringResource(R.string.system_blur_summary),
                     icon = Icons.Filled.BlurOn,
                     onClick = { onOpenPage(AxionExtrasPage.BLUR_RIM) },
                 )
@@ -838,6 +858,10 @@ private fun BlurRimPage() {
     // AxBlurRimController clamps the style the same way.
     val style = savedStyle.coerceIn(BLUR_RIM_STYLE_CLASSIC, BLUR_RIM_STYLE_LIQUID)
 
+    BlurTintAndRadius()
+
+    Spacer(modifier = Modifier.height(16.dp))
+
     PreferenceGroup(title = stringResource(R.string.system_blur_rim_category)) {
         item {
             SwitchPreference(
@@ -884,6 +908,99 @@ private fun BlurRimPage() {
             }
         styleSliders.forEach { slider ->
             item { key(slider.key) { IntSliderPreference(slider, enabled) } }
+        }
+    }
+
+    Spacer(modifier = Modifier.height(16.dp))
+    BlurWindows()
+}
+
+@Composable
+private fun BlurTintAndRadius() {
+    val global = rememberSettingsFlow(SettingsType.GLOBAL)
+    val tint by rememberSettingBoolean(BLUR_TINT_ENABLED, SettingsType.GLOBAL, false)
+    val savedMode by rememberSettingInt(BLUR_TINT_MODE, SettingsType.GLOBAL, BLUR_TINT_ACCENT)
+    val mode = savedMode.coerceIn(BLUR_TINT_ACCENT, BLUR_TINT_CUSTOM)
+    val radius by rememberSettingBoolean(BLUR_RADIUS_ENABLED, SettingsType.GLOBAL, false)
+
+    PreferenceGroup(title = stringResource(R.string.system_blur_tint_category)) {
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.system_blur_tint_title),
+                summary = stringResource(R.string.system_blur_tint_summary),
+                checked = tint,
+                onCheckedChange = { global.putInt(BLUR_TINT_ENABLED, if (it) 1 else 0) },
+            )
+        }
+        item {
+            ListPreference(
+                title = stringResource(R.string.system_blur_tint_mode_title),
+                options =
+                    listOf(
+                        BLUR_TINT_ACCENT.toString() to
+                            stringResource(R.string.system_blur_tint_accent),
+                        BLUR_TINT_SECONDARY.toString() to
+                            stringResource(R.string.system_blur_tint_secondary),
+                        BLUR_TINT_CUSTOM.toString() to
+                            stringResource(R.string.system_blur_tint_custom),
+                    ),
+                value = mode.toString(),
+                onValueChange = { global.putInt(BLUR_TINT_MODE, it.toInt()) },
+                enabled = tint,
+            )
+        }
+        if (mode == BLUR_TINT_CUSTOM) {
+            item {
+                RimColorPreference(
+                    BLUR_TINT_COLOR,
+                    R.string.system_blur_tint_color_title,
+                    BLUR_TINT_DEFAULT_COLOR,
+                    SettingsType.GLOBAL,
+                    tint,
+                )
+            }
+        }
+        BLUR_TINT_SLIDERS.forEach { slider ->
+            item { key(slider.key) { IntSliderPreference(slider, tint) } }
+        }
+    }
+
+    Spacer(modifier = Modifier.height(16.dp))
+    PreferenceGroup(title = stringResource(R.string.system_blur_radius_category)) {
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.system_blur_radius_enabled_title),
+                summary = stringResource(R.string.system_blur_radius_enabled_summary),
+                checked = radius,
+                onCheckedChange = { global.putInt(BLUR_RADIUS_ENABLED, if (it) 1 else 0) },
+            )
+        }
+        item { key(BLUR_RADIUS_SLIDER.key) { IntSliderPreference(BLUR_RADIUS_SLIDER, radius) } }
+    }
+}
+
+@Composable
+private fun BlurWindows() {
+    val system = rememberSettingsFlow(SettingsType.SYSTEM)
+    val dialogs by rememberSettingBoolean(DIALOG_BLUR, SettingsType.SYSTEM, true)
+    val toasts by rememberSettingBoolean(TOAST_BLUR, SettingsType.SYSTEM, true)
+
+    PreferenceGroup(title = stringResource(R.string.system_blur_windows_category)) {
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.dialog_blur_title),
+                summary = stringResource(R.string.dialog_blur_summary),
+                checked = dialogs,
+                onCheckedChange = { system.putInt(DIALOG_BLUR, if (it) 1 else 0) },
+            )
+        }
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.toast_blur_title),
+                summary = stringResource(R.string.toast_blur_summary),
+                checked = toasts,
+                onCheckedChange = { system.putInt(TOAST_BLUR, if (it) 1 else 0) },
+            )
         }
     }
 }
@@ -951,7 +1068,9 @@ private fun SecureSwitch(settingKey: String, @StringRes title: Int, @StringRes s
 @Composable
 private fun IntSliderPreference(slider: IntSlider, enabled: Boolean = true) {
     val settings = rememberSettingsFlow(slider.type)
-    val saved by rememberSettingInt(slider.key, slider.type, slider.default)
+    // As a number with a point too: some of these keys are read as a float.
+    val savedValue by rememberSettingFloat(slider.key, slider.type, slider.default.toFloat())
+    val saved = savedValue.roundToInt()
     // The slider follows the finger and writes the setting when it is let go.
     var value by
         remember(saved) { mutableFloatStateOf(saved.coerceIn(slider.min, slider.max).toFloat()) }
