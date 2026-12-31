@@ -60,7 +60,6 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Upload
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
@@ -95,6 +94,7 @@ import androidx.core.graphics.drawable.toBitmap
 import com.android.axion.axionparts.R
 import com.android.axion.compose.applist.AppFilter
 import com.android.axion.compose.applist.rememberAppList
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.*
 import android.provider.Settings
 import android.util.Base64
@@ -408,7 +408,7 @@ fun TrickyStoreContent(modifier: Modifier = Modifier) {
         }
 
     if (showDeleteDialog) {
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text(stringResource(R.string.delete_keybox_title)) },
             text = { Text(stringResource(R.string.delete_keybox_message)) },

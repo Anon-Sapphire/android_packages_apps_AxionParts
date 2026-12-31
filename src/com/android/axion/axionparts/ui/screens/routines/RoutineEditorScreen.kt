@@ -48,7 +48,6 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -61,6 +60,7 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.ExpressiveSwitch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -514,7 +514,7 @@ private fun TypePickerDialog(
     onSelect: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
@@ -555,7 +555,7 @@ private fun TriggerConfigDialog(
             var selectedDays by remember {
                 mutableStateOf(init?.daysOfWeek ?: Trigger.ALL_DAYS)
             }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = {
                     Column {
@@ -598,7 +598,7 @@ private fun TriggerConfigDialog(
             var minutes by remember {
                 mutableIntStateOf((initial as? Trigger.Interval)?.intervalMinutes ?: 30)
             }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_interval)) },
                 text = {
@@ -639,7 +639,7 @@ private fun TriggerConfigDialog(
                 mutableStateOf(init?.direction == Trigger.BatteryLevel.Direction.BELOW ||
                     init == null)
             }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_battery_level)) },
                 text = {
@@ -689,7 +689,7 @@ private fun TriggerConfigDialog(
             var connected by remember { mutableStateOf(init?.connected ?: true) }
             var ssid by remember { mutableStateOf(init?.ssid ?: "") }
             var ssidPattern by remember { mutableStateOf(init?.ssidPattern ?: "") }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_wifi)) },
                 text = {
@@ -738,7 +738,7 @@ private fun TriggerConfigDialog(
             val init = initial as? Trigger.BluetoothState
             var connected by remember { mutableStateOf(init?.connected ?: true) }
             var address by remember { mutableStateOf(init?.deviceAddress ?: "") }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_bluetooth)) },
                 text = {
@@ -809,7 +809,7 @@ private fun TriggerConfigDialog(
             var phoneNumbers by remember {
                 mutableStateOf(init?.phoneNumbers?.joinToString(", ") ?: "")
             }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_incoming_call)) },
                 text = {
@@ -847,7 +847,7 @@ private fun TriggerConfigDialog(
             var senderNumbers by remember {
                 mutableStateOf(init?.senderNumbers?.joinToString(", ") ?: "")
             }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_sms_message)) },
                 text = {
@@ -930,7 +930,7 @@ private fun TriggerConfigDialog(
             var ssid by remember {
                 mutableStateOf((initial as? Trigger.CaptivePortal)?.ssid ?: "")
             }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_captive_portal)) },
                 text = {
@@ -993,7 +993,7 @@ private fun TriggerConfigDialog(
                 }
             }
 
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_nfc_tag)) },
                 text = {
@@ -1113,7 +1113,7 @@ private fun ActionConfigDialog(
             val streamLevel = streamLevelForVolumePercent(level, minLevel, maxLevel)
             val displayPercent = volumePercentForStreamLevel(streamLevel, minLevel, maxLevel)
             val streamSteps = (maxLevel - minLevel - 1).coerceAtLeast(0)
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_set_volume)) },
                 text = {
@@ -1160,7 +1160,7 @@ private fun ActionConfigDialog(
             var level by remember {
                 mutableFloatStateOf((initial as? Action.SetBrightness)?.level?.toFloat() ?: 128f)
             }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_set_brightness)) },
                 text = {
@@ -1204,7 +1204,7 @@ private fun ActionConfigDialog(
                 )
             } else {
                 val pkgName = selectedPackageName ?: init?.packageName ?: ""
-                AlertDialog(
+                AxAlertDialog(
                     onDismissRequest = onDismiss,
                     title = { Text(stringResource(R.string.routines_launch_app)) },
                     text = {
@@ -1274,7 +1274,7 @@ private fun ActionConfigDialog(
             var extras by remember { mutableStateOf(init?.extras ?: emptyMap()) }
             val canSave = action.isNotBlank() ||
                 (componentPackage.isNotBlank() && componentClass.isNotBlank())
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_send_broadcast)) },
                 text = {
@@ -1358,7 +1358,7 @@ private fun ActionConfigDialog(
             val init = initial as? Action.ShowNotification
             var title by remember { mutableStateOf(init?.title ?: "") }
             var text by remember { mutableStateOf(init?.text ?: "") }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_show_notification)) },
                 text = {
@@ -1399,7 +1399,7 @@ private fun ActionConfigDialog(
             var seconds by remember {
                 mutableIntStateOf(((initial as? Action.Delay)?.durationMs?.div(1000))?.toInt() ?: 5)
             }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_delay)) },
                 text = {
@@ -1430,7 +1430,7 @@ private fun ActionConfigDialog(
             }
             var key by remember { mutableStateOf(init?.key ?: "") }
             var value by remember { mutableStateOf(init?.value ?: "") }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_set_setting)) },
                 text = {
@@ -1493,7 +1493,7 @@ private fun ActionConfigDialog(
         Action.TYPE_SEND_LOCATION_SMS -> {
             val init = initial as? Action.SendLocationSms
             var phoneNumber by remember { mutableStateOf(init?.phoneNumber ?: "") }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_send_location_sms)) },
                 text = {
@@ -1546,7 +1546,7 @@ private fun ActionConfigDialog(
                 mutableStateOf(init?.requireValidatedInternet ?: true)
             }
             val methods = listOf("GET", "POST", "PUT", "DELETE", "PATCH")
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_http_request)) },
                 text = {
@@ -1674,7 +1674,7 @@ private fun ConditionConfigDialog(
             val startState = rememberTimePickerState(init?.startHour ?: 9, init?.startMinute ?: 0, true)
             val endState = rememberTimePickerState(init?.endHour ?: 17, init?.endMinute ?: 0, true)
             var showEnd by remember { mutableStateOf(false) }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = {
                     Text(
@@ -1717,7 +1717,7 @@ private fun ConditionConfigDialog(
             var selectedDays by remember {
                 mutableStateOf((initial as? Condition.DayOfWeek)?.days ?: Trigger.ALL_DAYS)
             }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_day_of_week)) },
                 text = {
@@ -1744,7 +1744,7 @@ private fun ConditionConfigDialog(
             val init = initial as? Condition.BatteryRange
             var min by remember { mutableFloatStateOf(init?.min?.toFloat() ?: 20f) }
             var max by remember { mutableFloatStateOf(init?.max?.toFloat() ?: 80f) }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_battery_range)) },
                 text = {
@@ -1788,7 +1788,7 @@ private fun ConditionConfigDialog(
             val init = initial as? Condition.WifiConnected
             var ssid by remember { mutableStateOf(init?.ssid ?: "") }
             var ssidPattern by remember { mutableStateOf(init?.ssidPattern ?: "") }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_wifi_connected)) },
                 text = {
@@ -1832,7 +1832,7 @@ private fun ConditionConfigDialog(
             var address by remember {
                 mutableStateOf((initial as? Condition.BluetoothConnected)?.deviceAddress ?: "")
             }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_bluetooth_connected)) },
                 text = {
@@ -1902,7 +1902,7 @@ private fun ConditionConfigDialog(
             val initIp = initial as? Condition.IpAddress
             var cidr by remember { mutableStateOf(initIp?.cidr ?: "") }
             var useRegex by remember { mutableStateOf(initIp?.isRegex ?: false) }
-            AlertDialog(
+            AxAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_ip_address)) },
                 text = {
@@ -1956,7 +1956,7 @@ private fun BooleanTriggerDialog(
     onConfirm: (Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
@@ -1994,7 +1994,7 @@ private fun FeatureSelectDialog(
     var selectedFeature by remember { mutableStateOf<String?>(initialFeature) }
     var enabled by remember { mutableStateOf(initialEnabled) }
 
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
@@ -2048,7 +2048,7 @@ private fun RingerModeDialog(
     onConfirm: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.routines_ringer_mode)) },
         text = {
@@ -2095,7 +2095,7 @@ private fun AppPickerDialog(
     val sdkApps = rememberFilteredAppList(searchQuery, AppFilter.LAUNCHABLE_ONLY, AppFilter.NO_OVERLAYS)
     val filtered = sdkApps.value.map { it.packageName to it.label }
 
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
@@ -2218,7 +2218,7 @@ private fun SensorPrivacyTriggerDialog(
 ) {
     var sensor by remember { mutableIntStateOf(initialSensor) }
     var blocked by remember { mutableStateOf(initialBlocked) }
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.routines_sensor_privacy)) },
         text = {
@@ -2273,7 +2273,7 @@ private fun SensorPrivacyActionDialog(
 ) {
     var sensor by remember { mutableIntStateOf(initialSensor) }
     var blocked by remember { mutableStateOf(initialBlocked) }
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.routines_set_sensor_privacy)) },
         text = {
@@ -2329,7 +2329,7 @@ private fun LocationTriggerDialog(
     var longitude by remember { mutableStateOf(initial?.longitude?.toString() ?: "") }
     var radius by remember { mutableStateOf(initial?.radiusMeters?.toInt()?.toString() ?: "200") }
     var entering by remember { mutableStateOf(initial?.entering ?: true) }
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.routines_location)) },
         text = {
@@ -2401,7 +2401,7 @@ private fun LocationConditionDialog(
     var latitude by remember { mutableStateOf(initial?.latitude?.toString() ?: "") }
     var longitude by remember { mutableStateOf(initial?.longitude?.toString() ?: "") }
     var radius by remember { mutableStateOf(initial?.radiusMeters?.toInt()?.toString() ?: "200") }
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.routines_location_near)) },
         text = {

@@ -59,13 +59,13 @@ import androidx.compose.material.icons.filled.AutoMode
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Upload
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.ExpressiveSwitch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -403,7 +403,7 @@ private fun RoutinesListContent(
     }
 
     routineToDelete?.let { id ->
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { routineToDelete = null },
             title = { Text(stringResource(R.string.routines_delete_title)) },
             text = { Text(stringResource(R.string.routines_delete_message)) },

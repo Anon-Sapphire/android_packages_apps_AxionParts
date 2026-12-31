@@ -54,7 +54,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Upload
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -86,6 +85,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.ListPreference
 import com.android.axion.compose.preferences.LocalPreferencePosition
 import com.android.axion.compose.preferences.PreferenceGroup
@@ -481,7 +481,7 @@ fun PlayIntegrityFixContent(
     }
     
     if (showDeleteDialog) {
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text(context.getString(R.string.delete_file_title, deleteTargetFile)) },
             text = { Text(context.getString(R.string.delete_config_message)) },
@@ -510,7 +510,7 @@ fun PlayIntegrityFixContent(
         )
     }
     editingFieldKey?.let { fieldKey ->
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { editingFieldKey = null },
             title = { Text("Edit $fieldKey") },
             text = {
@@ -547,7 +547,7 @@ fun PlayIntegrityFixContent(
                 selectedSeries.devices
             }
         }
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { showSeriesDialog = false },
             title = { Text("Select Channel & Pixel Device") },
             text = {

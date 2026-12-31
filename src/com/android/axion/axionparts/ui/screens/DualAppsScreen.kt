@@ -25,7 +25,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -50,6 +49,7 @@ import androidx.core.graphics.drawable.toBitmap
 import com.android.axion.axionparts.R
 import com.android.axion.compose.applist.AppFilter
 import com.android.axion.compose.applist.rememberAppList
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.ClickablePreference
 import com.android.axion.compose.preferences.PreferenceGroup
 import com.android.axion.compose.preferences.SwitchPreference
@@ -383,7 +383,7 @@ private fun DualAppsContent(
     }
 
     pendingDeleteApp?.let { app ->
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { pendingDeleteAppState.value = null },
             title = { Text(stringResource(R.string.dual_apps_delete_dialog_title)) },
             text = { Text(stringResource(R.string.dual_apps_delete_dialog_message)) },
@@ -414,7 +414,7 @@ private fun DualAppsContent(
     }
 
     if (showDeleteSpaceDialogState.value) {
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { showDeleteSpaceDialogState.value = false },
             title = { Text(stringResource(R.string.dual_apps_delete_space_dialog_title)) },
             text = { Text(stringResource(R.string.dual_apps_delete_space_dialog_message)) },

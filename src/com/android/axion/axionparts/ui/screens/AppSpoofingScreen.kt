@@ -45,6 +45,7 @@ import com.android.axion.axionparts.R
 import com.android.axion.compose.applist.AppEntry
 import com.android.axion.compose.applist.AppFilter
 import com.android.axion.compose.applist.rememberFilteredAppList
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.ExpressiveSwitch
 import com.android.axion.compose.scaffold.AxionScaffold
 import kotlinx.coroutines.*
@@ -225,7 +226,7 @@ fun AppSpoofingContent(modifier: Modifier = Modifier) {
     }
 
     if (showDeleteDialog && deleteTarget != null) {
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text(stringResource(R.string.remove_game_title)) },
             text = { Text(stringResource(R.string.remove_game_message)) },
@@ -535,7 +536,7 @@ fun AddSpoofAppDialog(
         )
     }
 
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.add_app_title)) },
         text = {
@@ -773,7 +774,7 @@ fun CreatePresetDialog(onDismiss: () -> Unit, onPresetCreated: (DeviceProfile) -
         }
     }
 
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.create_preset_title)) },
         text = {
@@ -835,7 +836,7 @@ fun EditSpoofAppDialog(app: AppSpoofConfig, onDismiss: () -> Unit, onAppUpdated:
     val context = LocalContext.current
 
     if (showSavePresetDialog) {
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { showSavePresetDialog = false },
             title = { Text(stringResource(R.string.save_as_preset_title)) },
             text = {
@@ -879,7 +880,7 @@ fun EditSpoofAppDialog(app: AppSpoofConfig, onDismiss: () -> Unit, onAppUpdated:
         )
     }
 
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(R.string.edit_app, app.appName), textAlign = TextAlign.Center) },
         text = {

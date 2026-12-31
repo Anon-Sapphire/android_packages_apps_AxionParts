@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Circle
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
 import com.android.axion.compose.color.ColorPickerDialog
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.ClickablePreference
 import com.android.axion.compose.preferences.ListPreference
 import com.android.axion.compose.preferences.PreferenceGroup
@@ -285,7 +285,7 @@ internal fun StatusBarClockSection() {
 
     if (showCustomFormat) {
         var text by remember { mutableStateOf(dateFormat) }
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { showCustomFormat = false },
             title = { Text(stringResource(R.string.status_bar_date_string_edittext_title)) },
             text = {

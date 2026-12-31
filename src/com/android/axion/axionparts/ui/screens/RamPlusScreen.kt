@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -44,6 +43,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.BasePreference
 import com.android.axion.compose.preferences.ListPreference
 import com.android.axion.compose.preferences.PreferenceGroup
@@ -134,7 +134,7 @@ private fun RamPlusContent(modifier: Modifier = Modifier) {
 
     if (showRestartDialog) {
         val context = LocalContext.current
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { showRestartDialog = false },
             title = { Text(stringResource(R.string.ram_plus_restart_title)) },
             text = { Text(stringResource(R.string.ram_plus_restart_message)) },

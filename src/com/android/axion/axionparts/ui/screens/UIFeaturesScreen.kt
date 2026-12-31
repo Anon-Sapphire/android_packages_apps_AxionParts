@@ -26,7 +26,6 @@ import androidx.compose.material.icons.filled.DynamicFeed
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.SignalCellularAlt
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -45,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
 import com.android.axion.axionparts.device.PersonalizeSlot
 import com.android.axion.axionparts.ui.components.FeatureCard
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.*
 import com.android.axion.compose.scaffold.AxionScaffold
 
@@ -352,7 +352,7 @@ private fun GlassQsSwitch() {
         onValueChange = { value -> value.toInt().let { if (it != style) pending = it } },
     )
     pending?.let { target ->
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { pending = null },
             title = { Text(stringResource(R.string.qs_glass_restart_title)) },
             text = { Text(stringResource(R.string.qs_glass_restart_message)) },

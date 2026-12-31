@@ -46,7 +46,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -67,6 +66,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.ClickablePreference
 import com.android.axion.compose.preferences.ListPreference
 import com.android.axion.compose.preferences.PreferenceGroup
@@ -281,7 +281,7 @@ fun StatusBarLogoPreferences() {
 
 @Composable
 private fun LogoStyleDialog(selected: Int, onSelect: (Int) -> Unit, onDismiss: () -> Unit) {
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.status_bar_logo_style_title)) },
         text = {
@@ -327,7 +327,7 @@ private fun LogoColorDialog(initial: Int, onSelect: (Int) -> Unit, onDismiss: ()
     var brightness by remember { mutableFloatStateOf(start[2]) }
     val argb = android.graphics.Color.HSVToColor(floatArrayOf(hue, saturation, brightness))
 
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.status_bar_logo_color_title)) },
         text = {

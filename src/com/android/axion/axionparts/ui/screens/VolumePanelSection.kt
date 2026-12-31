@@ -8,7 +8,6 @@ package com.android.axion.axionparts.ui.screens
 import android.app.ActivityManager
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -22,6 +21,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.ListPreference
 import com.android.axion.compose.preferences.PreferenceGroup
 import com.android.axion.compose.preferences.SettingsType
@@ -176,7 +176,7 @@ internal fun VolumePanelSection() {
 
     // SystemUI picks the panel type when it starts, so a new type needs a SystemUI restart.
     pendingType?.let { type ->
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { pendingType = null },
             title = { Text(stringResource(R.string.qs_glass_restart_title)) },
             text = { Text(stringResource(R.string.volume_dialog_type_restart_message)) },

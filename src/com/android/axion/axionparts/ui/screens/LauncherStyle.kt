@@ -11,7 +11,6 @@ import android.os.PowerManager
 import android.os.SystemProperties
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -24,6 +23,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.BasePreference
 import com.android.axion.compose.preferences.ListPreference
 import com.android.axion.compose.preferences.PreferenceGroup
@@ -90,7 +90,7 @@ internal fun LauncherStyleSection() {
     }
 
     if (showRestartDialog) {
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { showRestartDialog = false },
             title = { Text(stringResource(R.string.ram_plus_restart_title)) },
             text = { Text(stringResource(R.string.launcher_style_restart_message)) },

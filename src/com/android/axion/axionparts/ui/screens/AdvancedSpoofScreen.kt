@@ -44,6 +44,7 @@ import com.android.axion.axionparts.R
 import com.android.axion.compose.applist.AppEntry
 import com.android.axion.compose.applist.AppFilter
 import com.android.axion.compose.applist.rememberFilteredAppList
+import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.ExpressiveSwitch
 import com.android.axion.compose.scaffold.AxionScaffold
 import kotlinx.coroutines.*
@@ -165,7 +166,7 @@ fun AdvancedSpoofContent(modifier: Modifier = Modifier) {
     }
 
     deleteTarget?.let { target ->
-        AlertDialog(
+        AxAlertDialog(
             onDismissRequest = { deleteTarget = null },
             title = { Text(stringResource(R.string.remove_game_title)) },
             text = { Text(stringResource(R.string.remove_game_message)) },
@@ -452,7 +453,7 @@ private fun AdvancedSpoofAppDialog(
     var cpu by remember { mutableStateOf(existing?.cpu ?: "") }
     val pickingApp = existing == null && selectedApp == null
 
-    AlertDialog(
+    AxAlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
