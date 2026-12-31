@@ -60,6 +60,7 @@ private enum class UIFeaturesSubScreen {
     DYNAMIC_ISLAND,
     AXION_EXTRAS,
     EXTRAS_RIM,
+    EXTRAS_SHADE,
     EXTRAS_NOTIFICATIONS,
     EXTRAS_POWER_MENU,
     EXTRAS_LOCK_SCREEN,
@@ -71,6 +72,7 @@ private enum class UIFeaturesSubScreen {
 private fun AxionExtrasPage.subScreen(): UIFeaturesSubScreen =
     when (this) {
         AxionExtrasPage.RIM -> UIFeaturesSubScreen.EXTRAS_RIM
+        AxionExtrasPage.SHADE -> UIFeaturesSubScreen.EXTRAS_SHADE
         AxionExtrasPage.NOTIFICATIONS -> UIFeaturesSubScreen.EXTRAS_NOTIFICATIONS
         AxionExtrasPage.POWER_MENU -> UIFeaturesSubScreen.EXTRAS_POWER_MENU
         AxionExtrasPage.LOCK_SCREEN -> UIFeaturesSubScreen.EXTRAS_LOCK_SCREEN
@@ -97,6 +99,7 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
             UIFeaturesSubScreen.DYNAMIC_ISLAND -> stringResource(R.string.dynamic_island)
             UIFeaturesSubScreen.AXION_EXTRAS -> stringResource(R.string.ax_extras_title)
             UIFeaturesSubScreen.EXTRAS_RIM -> stringResource(R.string.ax_extras_rim_title)
+            UIFeaturesSubScreen.EXTRAS_SHADE -> stringResource(R.string.ax_extras_shade_title)
             UIFeaturesSubScreen.EXTRAS_NOTIFICATIONS -> stringResource(R.string.ax_extras_notif_title)
             UIFeaturesSubScreen.EXTRAS_POWER_MENU ->
                 stringResource(R.string.ax_extras_power_menu_title)
@@ -113,6 +116,7 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
             UIFeaturesSubScreen.NOTIFICATION_OPTIONS ->
                 currentScreen = UIFeaturesSubScreen.QUICK_SETTINGS
             UIFeaturesSubScreen.EXTRAS_RIM,
+            UIFeaturesSubScreen.EXTRAS_SHADE,
             UIFeaturesSubScreen.EXTRAS_NOTIFICATIONS,
             UIFeaturesSubScreen.EXTRAS_POWER_MENU,
             UIFeaturesSubScreen.EXTRAS_LOCK_SCREEN,
@@ -205,6 +209,8 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                     )
                 UIFeaturesSubScreen.EXTRAS_RIM ->
                     AxionExtrasPageContent(AxionExtrasPage.RIM, Modifier.padding(innerPadding))
+                UIFeaturesSubScreen.EXTRAS_SHADE ->
+                    AxionExtrasPageContent(AxionExtrasPage.SHADE, Modifier.padding(innerPadding))
                 UIFeaturesSubScreen.EXTRAS_NOTIFICATIONS ->
                     AxionExtrasPageContent(
                         AxionExtrasPage.NOTIFICATIONS,

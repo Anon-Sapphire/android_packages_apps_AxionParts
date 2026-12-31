@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.BlurOn
 import androidx.compose.material.icons.filled.BorderStyle
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.SmartButton
 import androidx.compose.material3.MaterialTheme
@@ -100,6 +101,16 @@ private const val NOTIF_REPLY_BLUR_FIX = "headsup_reply_blur_fix"
 private const val TILE_BG_GRADIENT = "ax_qs_tile_bg_gradient_enabled"
 private const val TILE_BG_GRADIENT_NOTIFICATIONS = "ax_qs_tile_bg_gradient_notifications"
 
+// Shade look of Lunaris (Settings.System). -1: the look of the ROM.
+private const val SHADE_BLUR = "qs_blur_enabled"
+private const val SHADE_SCRIM_ALPHA = "shade_scrim_alpha"
+private const val NOTIF_SCRIM_ALPHA = "notification_scrim_alpha"
+private const val SHADE_COLOR_ENABLED = "custom_shade_color_enabled"
+private const val SHADE_COLOR = "custom_shade_color"
+private const val NOTIF_SCRIM_COLOR_ENABLED = "custom_notif_scrim_color_enabled"
+private const val NOTIF_SCRIM_COLOR = "custom_notif_scrim_color"
+private const val SHADE_DEFAULT_COLOR = 0xFF101418.toInt()
+
 // Power menu (lite_lunaris, Settings.Secure).
 private const val POWER_MENU = "lunaris_power_menu"
 private const val POWER_MENU_STYLE = "power_menu_style"
@@ -149,6 +160,7 @@ private const val BEZEL_POWER_ON_LEFT = "power_bezel_on_left"
 /** The pages of Axion extras. */
 internal enum class AxionExtrasPage {
     RIM,
+    SHADE,
     NOTIFICATIONS,
     POWER_MENU,
     LOCK_SCREEN,
@@ -166,6 +178,7 @@ private enum class ValueFormat {
     RADIUS,
     PX,
     DP,
+    DARKNESS,
 }
 
 /** One integer setting on a slider, written when the finger is let go. */
@@ -221,6 +234,22 @@ private val NOTIF_BLUR_RADIUS_SLIDER =
 
 private val POWER_MENU_SIZE_SLIDER =
     IntSlider(POWER_MENU_SIZE, R.string.ax_extras_power_menu_size, 100, 60, 100, ValueFormat.PERCENT)
+
+private val SHADE_SCRIM_SLIDER =
+    IntSlider(
+        SHADE_SCRIM_ALPHA,
+        R.string.ax_extras_shade_darkness,
+        -1, -1, 100, ValueFormat.DARKNESS,
+        type = SettingsType.SYSTEM,
+    )
+
+private val NOTIF_SCRIM_SLIDER =
+    IntSlider(
+        NOTIF_SCRIM_ALPHA,
+        R.string.ax_extras_shade_notif_darkness,
+        -1, -1, 100, ValueFormat.DARKNESS,
+        type = SettingsType.SYSTEM,
+    )
 
 private val LS_ANCHOR_SLIDER =
     IntSlider(
@@ -294,6 +323,14 @@ internal fun AxionExtrasContent(
             }
             item {
                 ClickablePreference(
+                    title = stringResource(R.string.ax_extras_shade_title),
+                    summary = stringResource(R.string.ax_extras_shade_summary),
+                    icon = Icons.Filled.Palette,
+                    onClick = { onOpenPage(AxionExtrasPage.SHADE) },
+                )
+            }
+            item {
+                ClickablePreference(
                     title = stringResource(R.string.ax_extras_notif_title),
                     summary = stringResource(R.string.ax_extras_notif_summary),
                     icon = Icons.Filled.Notifications,
@@ -350,6 +387,7 @@ internal fun AxionExtrasPageContent(page: AxionExtrasPage, modifier: Modifier = 
     ExtrasColumn(modifier) {
         when (page) {
             AxionExtrasPage.RIM -> RimPage()
+            AxionExtrasPage.SHADE -> ShadePage()
             AxionExtrasPage.NOTIFICATIONS -> NotificationsPage()
             AxionExtrasPage.POWER_MENU -> PowerMenuPage()
             AxionExtrasPage.LOCK_SCREEN -> LockScreenPage()
@@ -505,6 +543,67 @@ private fun RimColorPreference(
             },
             title = label,
         )
+    }
+}
+
+@Composable
+private fun ShadePage() {
+    val system = rememberSettingsFlow(SettingsType.SYSTEM)
+    val blur by rememberSettingBoolean(SHADE_BLUR, SettingsType.SYSTEM, true)
+    val shadeColor by rememberSettingBoolean(SHADE_COLOR_ENABLED, SettingsType.SYSTEM, false)
+    val notifColor by rememberSettingBoolean(NOTIF_SCRIM_COLOR_ENABLED, SettingsType.SYSTEM, false)
+
+    PreferenceGroup {
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.ax_extras_shade_blur),
+                summary = stringResource(R.string.ax_extras_shade_blur_summary),
+                checked = blur,
+                onCheckedChange = { system.putInt(SHADE_BLUR, if (it) 1 else 0) },
+            )
+        }
+        item { key(SHADE_SCRIM_ALPHA) { IntSliderPreference(SHADE_SCRIM_SLIDER) } }
+        item { key(NOTIF_SCRIM_ALPHA) { IntSliderPreference(NOTIF_SCRIM_SLIDER) } }
+    }
+
+    Spacer(modifier = Modifier.height(16.dp))
+    PreferenceGroup(title = stringResource(R.string.ax_extras_shade_colors)) {
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.ax_extras_shade_color_enabled),
+                summary = stringResource(R.string.ax_extras_shade_color_enabled_summary),
+                checked = shadeColor,
+                onCheckedChange = { system.putInt(SHADE_COLOR_ENABLED, if (it) 1 else 0) },
+            )
+        }
+        if (shadeColor) {
+            item {
+                RimColorPreference(
+                    SHADE_COLOR,
+                    R.string.ax_extras_shade_color,
+                    SHADE_DEFAULT_COLOR,
+                    SettingsType.SYSTEM,
+                )
+            }
+        }
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.ax_extras_shade_notif_color_enabled),
+                summary = stringResource(R.string.ax_extras_shade_notif_color_enabled_summary),
+                checked = notifColor,
+                onCheckedChange = { system.putInt(NOTIF_SCRIM_COLOR_ENABLED, if (it) 1 else 0) },
+            )
+        }
+        if (notifColor) {
+            item {
+                RimColorPreference(
+                    NOTIF_SCRIM_COLOR,
+                    R.string.ax_extras_shade_notif_color,
+                    SHADE_DEFAULT_COLOR,
+                    SettingsType.SYSTEM,
+                )
+            }
+        }
     }
 }
 
@@ -880,6 +979,9 @@ private fun formatValue(format: ValueFormat, value: Int): String =
         ValueFormat.TENTH_DP -> stringResource(R.string.ax_extras_value_tenth_dp, value / 10f)
         ValueFormat.TENTH -> stringResource(R.string.ax_extras_value_tenth, value / 10f)
         ValueFormat.DEGREES -> stringResource(R.string.ax_extras_value_degrees, value)
+        ValueFormat.DARKNESS ->
+            if (value < 0) stringResource(R.string.ax_extras_shade_default)
+            else stringResource(R.string.ax_extras_value_percent, value)
         ValueFormat.PX -> stringResource(R.string.ax_extras_value_px, value)
         ValueFormat.DP -> stringResource(R.string.ax_extras_value_dp, value)
         ValueFormat.RADIUS ->

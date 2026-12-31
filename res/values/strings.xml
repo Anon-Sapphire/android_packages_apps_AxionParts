@@ -938,4 +938,20 @@
     <string name="ax_ios26_bouncer_dim_summary">Darkens the blurred wallpaper behind the keys</string>
     <string name="ax_ios26_bouncer_scramble_title">Scramble PIN keys</string>
     <string name="ax_ios26_bouncer_scramble_summary">Shuffle the numbers each time the passcode screen opens</string>
+
+    <!-- Axion extras: shade look -->
+    <string name="ax_extras_shade_title">Shade look</string>
+    <string name="ax_extras_shade_summary">Blur, darkness and colours behind the panels</string>
+    <string name="ax_extras_shade_blur">Shade blur</string>
+    <string name="ax_extras_shade_blur_summary">Blur behind Quick Settings and notifications</string>
+    <string name="ax_extras_shade_darkness">Shade darkness</string>
+    <string name="ax_extras_shade_notif_darkness">Darkness behind notifications</string>
+    <string name="ax_extras_shade_default">Default</string>
+    <string name="ax_extras_shade_colors">Colours</string>
+    <string name="ax_extras_shade_color_enabled">Custom shade colour</string>
+    <string name="ax_extras_shade_color_enabled_summary">Use your own colour behind the panels</string>
+    <string name="ax_extras_shade_color">Shade colour</string>
+    <string name="ax_extras_shade_notif_color_enabled">Custom notification backdrop</string>
+    <string name="ax_extras_shade_notif_color_enabled_summary">Use your own colour behind notifications</string>
+    <string name="ax_extras_shade_notif_color">Notification backdrop colour</string>
 </resources>
