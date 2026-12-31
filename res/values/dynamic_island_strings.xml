@@ -32,10 +32,6 @@
     <string name="dynamic_island_alt_media_summary">Use the alternative layout for the media popup</string>
     <string name="dynamic_island_alt_flashlight">Alternative flashlight card</string>
     <string name="dynamic_island_alt_flashlight_summary">Use the alternative layout for the flashlight popup</string>
-    <string name="dynamic_island_popup_color">Popup background</string>
-    <string name="dynamic_island_popup_color_default">Default</string>
-    <string name="dynamic_island_popup_color_blur">Blur</string>
-    <string name="dynamic_island_popup_color_black">Solid black</string>
     <string name="dynamic_island_width_scale">Island width</string>
     <string name="dynamic_island_height_scale">Island height</string>
     <string name="dynamic_island_scale_summary">Scale relative to the default size</string>
@@ -110,4 +106,24 @@
     <string name="dynamic_island_liquid_timeout_never">Never</string>
     <string name="dynamic_island_liquid_hide_gaming">Hide while gaming</string>
     <string name="dynamic_island_liquid_hide_gaming_summary">Use regular heads-up while a game is in the foreground</string>
+    <string name="dynamic_island_event_recent_apps">Recent apps</string>
+    <string name="dynamic_island_event_recent_apps_summary">Show the apps that are still running</string>
+    <string name="dynamic_island_event_weather">Weather</string>
+    <string name="dynamic_island_event_weather_summary">Show the current weather</string>
+    <string name="dynamic_island_event_weather_alerts">Weather alerts</string>
+    <string name="dynamic_island_event_weather_alerts_summary">Show a notice when the forecast has bad weather</string>
+    <string name="dynamic_island_event_calendar">Calendar</string>
+    <string name="dynamic_island_event_calendar_summary">Show the next event of today</string>
+    <string name="dynamic_island_event_steps">Steps</string>
+    <string name="dynamic_island_event_steps_summary">Show the steps of today</string>
+    <string name="dynamic_island_capsule_blur">Glass capsule</string>
+    <string name="dynamic_island_capsule_blur_summary">Blur what is behind the island</string>
+    <string name="dynamic_island_expanded_depth">Depth on cards</string>
+    <string name="dynamic_island_expanded_depth_summary">Add light and depth to the edge of open cards</string>
+    <string name="dynamic_island_expanded_swipe_dismiss">Swipe to dismiss</string>
+    <string name="dynamic_island_expanded_swipe_dismiss_summary">Swipe an open card sideways to dismiss it</string>
+    <string name="dynamic_island_animation_grow">Morph</string>
+    <string name="dynamic_island_morph_media_style">Music look with Morph</string>
+    <string name="dynamic_island_morph_media_standard">Standard</string>
+    <string name="dynamic_island_morph_media_glow">Glow</string>
 </resources>

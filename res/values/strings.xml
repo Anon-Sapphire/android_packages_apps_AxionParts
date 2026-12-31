@@ -954,4 +954,9 @@
     <string name="ax_extras_shade_notif_color_enabled">Custom notification backdrop</string>
     <string name="ax_extras_shade_notif_color_enabled_summary">Use your own colour behind notifications</string>
     <string name="ax_extras_shade_notif_color">Notification backdrop colour</string>
+    <string name="dynamic_bar_keyguard_show_on_aod">Show on always-on display</string>
+    <string name="dynamic_bar_keyguard_show_on_aod_summary">Keep the chip visible while the screen is dozing</string>
+    <string name="dynamic_bar_keyguard_large_chips">Large chips</string>
+    <string name="dynamic_bar_keyguard_large_chips_summary">Use bigger lock screen chips with two lines of text</string>
+    <string name="dynamic_bar_keyguard_events">Lock screen events</string>
 </resources>

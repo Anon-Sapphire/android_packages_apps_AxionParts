@@ -158,6 +158,11 @@ private val EVENT_TOGGLES = listOf(
 private const val SETTINGS_KEY_ENABLED = "ax_dynamic_bar_enabled"
 private const val SETTINGS_KEY_KEYGUARD_ENABLED = "ax_dynamic_bar_keyguard_enabled"
 private const val SETTINGS_KEY_EVENTS = "ax_dynamic_bar_events"
+// Unset means the lock screen follows the status bar list.
+private const val SETTINGS_KEY_KEYGUARD_EVENTS = "ax_dynamic_bar_lockscreen_events"
+private const val EVENTS_UNSET = "unset"
+private const val SETTINGS_KEY_KEYGUARD_SHOW_ON_AOD = "ax_dynamic_bar_keyguard_show_on_aod"
+private const val SETTINGS_KEY_KEYGUARD_LARGE_CHIPS = "ax_dynamic_bar_keyguard_large_chips"
 private const val SETTINGS_KEY_KEYGUARD_HIDE_MEDIA = "ax_dynamic_bar_keyguard_hide_media_player"
 private const val SETTINGS_KEY_KEYGUARD_MUSIC_PILL = "ax_dynamic_bar_keyguard_music_pill"
 private const val SETTINGS_KEY_KEYGUARD_COLOROS_STYLE = "ax_dynamic_bar_keyguard_coloros_style"
@@ -225,18 +230,18 @@ internal fun DynamicBarMainContent(
         SettingsType.SYSTEM,
         LOCKSCREEN_MEDIA_STYLE_DEFAULT,
     )
-    val disabledEvents = remember(disabledEventsJson) {
-        if (disabledEventsJson.isBlank()) emptySet()
-        else try {
-            val arr = JSONArray(disabledEventsJson)
-            (0 until arr.length()).mapTo(mutableSetOf()) { arr.getString(it) }
-        } catch (_: Exception) { emptySet() }
+    val keyguardEventsJson by
+        rememberSettingString(SETTINGS_KEY_KEYGUARD_EVENTS, SettingsType.SECURE, EVENTS_UNSET)
+    val disabledEvents = remember(disabledEventsJson) { parseDisabledEvents(disabledEventsJson) }
+    val keyguardDisabledEvents = remember(disabledEvents, keyguardEventsJson) {
+        if (keyguardEventsJson == EVENTS_UNSET) disabledEvents
+        else parseDisabledEvents(keyguardEventsJson)
     }
 
-    fun toggleEvent(typeId: String, enabled: Boolean) {
-        val updated = if (enabled) disabledEvents - typeId else disabledEvents + typeId
+    fun toggleEvent(key: String, disabled: Set<String>, typeId: String, enabled: Boolean) {
+        val updated = if (enabled) disabled - typeId else disabled + typeId
         val json = if (updated.isEmpty()) "" else JSONArray(updated.toList()).toString()
-        secureFlow.putString(SETTINGS_KEY_EVENTS, json)
+        secureFlow.putString(key, json)
     }
 
     Column(
@@ -288,6 +293,24 @@ internal fun DynamicBarMainContent(
             }
             item {
                 SecureSettingSwitch(
+                    settingKey = SETTINGS_KEY_KEYGUARD_SHOW_ON_AOD,
+                    title = stringResource(R.string.dynamic_bar_keyguard_show_on_aod),
+                    summary = stringResource(R.string.dynamic_bar_keyguard_show_on_aod_summary),
+                    defaultValue = true,
+                    enabled = isEnabled && isKeyguardEnabled,
+                )
+            }
+            item {
+                SecureSettingSwitch(
+                    settingKey = SETTINGS_KEY_KEYGUARD_LARGE_CHIPS,
+                    title = stringResource(R.string.dynamic_bar_keyguard_large_chips),
+                    summary = stringResource(R.string.dynamic_bar_keyguard_large_chips_summary),
+                    defaultValue = false,
+                    enabled = isEnabled && isKeyguardEnabled,
+                )
+            }
+            item {
+                SecureSettingSwitch(
                     settingKey = SETTINGS_KEY_KEYGUARD_HIDE_MEDIA,
                     title = stringResource(R.string.dynamic_bar_keyguard_hide_media),
                     summary = stringResource(R.string.dynamic_bar_keyguard_hide_media_summary),
@@ -324,7 +347,38 @@ internal fun DynamicBarMainContent(
                             EventToggleItem(
                                 toggle = toggle,
                                 enabled = toggle.typeId !in disabledEvents,
-                                onToggle = { toggleEvent(toggle.typeId, it) },
+                                onToggle = {
+                                    toggleEvent(SETTINGS_KEY_EVENTS, disabledEvents, toggle.typeId, it)
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        AnimatedVisibility(
+            visible = isEnabled && isKeyguardEnabled,
+            enter = expandVertically() + fadeIn(),
+            exit = shrinkVertically() + fadeOut(),
+        ) {
+            Column {
+                Spacer(Modifier.height(20.dp))
+
+                PreferenceGroup(title = stringResource(R.string.dynamic_bar_keyguard_events)) {
+                    EVENT_TOGGLES.forEach { toggle ->
+                        item {
+                            EventToggleItem(
+                                toggle = toggle,
+                                enabled = toggle.typeId !in keyguardDisabledEvents,
+                                onToggle = {
+                                    toggleEvent(
+                                        SETTINGS_KEY_KEYGUARD_EVENTS,
+                                        keyguardDisabledEvents,
+                                        toggle.typeId,
+                                        it,
+                                    )
+                                },
                             )
                         }
                     }
@@ -509,6 +563,13 @@ private fun HeroBanner(isEnabled: Boolean) {
         }
     }
 }
+
+private fun parseDisabledEvents(json: String): Set<String> =
+    if (json.isBlank()) emptySet()
+    else try {
+        val arr = JSONArray(json)
+        (0 until arr.length()).mapTo(mutableSetOf()) { arr.getString(it) }
+    } catch (_: Exception) { emptySet() }
 
 @Composable
 private fun EventToggleItem(

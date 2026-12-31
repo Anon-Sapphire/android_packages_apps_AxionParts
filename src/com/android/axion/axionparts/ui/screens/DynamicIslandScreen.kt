@@ -83,6 +83,11 @@ private val EVENT_TOGGLES = listOf(
     IslandToggle("timer", R.string.dynamic_island_event_timer, R.string.dynamic_island_event_timer_summary, false),
     IslandToggle("audio_recording", R.string.dynamic_island_event_audio_recording, R.string.dynamic_island_event_audio_recording_summary, false),
     IslandToggle("now_playing", R.string.dynamic_island_event_now_playing, R.string.dynamic_island_event_now_playing_summary, false),
+    IslandToggle("recent_apps", R.string.dynamic_island_event_recent_apps, R.string.dynamic_island_event_recent_apps_summary, false),
+    IslandToggle("weather", R.string.dynamic_island_event_weather, R.string.dynamic_island_event_weather_summary, false),
+    IslandToggle("weather_alerts", R.string.dynamic_island_event_weather_alerts, R.string.dynamic_island_event_weather_alerts_summary, false),
+    IslandToggle("calendar", R.string.dynamic_island_event_calendar, R.string.dynamic_island_event_calendar_summary, false),
+    IslandToggle("steps", R.string.dynamic_island_event_steps, R.string.dynamic_island_event_steps_summary, false),
 )
 
 private val POPUP_TOGGLES = listOf(
@@ -102,6 +107,9 @@ private data class JsonToggle(val key: String, val title: Int, val summary: Int,
 private val STYLE_TOGGLES = listOf(
     JsonToggle("stacked_compact", R.string.dynamic_island_stacked_compact, R.string.dynamic_island_stacked_compact_summary, false),
     JsonToggle("always_visible", R.string.dynamic_island_always_visible, R.string.dynamic_island_always_visible_summary, false),
+    JsonToggle("capsule_blur", R.string.dynamic_island_capsule_blur, R.string.dynamic_island_capsule_blur_summary, false),
+    JsonToggle("expanded_depth", R.string.dynamic_island_expanded_depth, R.string.dynamic_island_expanded_depth_summary, true),
+    JsonToggle("expanded_swipe_dismiss", R.string.dynamic_island_expanded_swipe_dismiss, R.string.dynamic_island_expanded_swipe_dismiss_summary, false),
     JsonToggle("haptics", R.string.dynamic_island_haptics, R.string.dynamic_island_haptics_summary, true),
     JsonToggle("reduce_motion", R.string.dynamic_island_reduce_motion, R.string.dynamic_island_reduce_motion_summary, false),
 )
@@ -161,19 +169,6 @@ fun DynamicIslandContent(modifier: Modifier = Modifier) {
                         }
                     }
                     item {
-                        val mode by rememberSettingInt(KEY_PREFIX + "popup_color_mode", SettingsType.SYSTEM, 0)
-                        ListPreference(
-                            title = stringResource(R.string.dynamic_island_popup_color),
-                            options = listOf(
-                                "0" to stringResource(R.string.dynamic_island_popup_color_default),
-                                "1" to stringResource(R.string.dynamic_island_popup_color_blur),
-                                "2" to stringResource(R.string.dynamic_island_popup_color_black),
-                            ),
-                            value = mode.toString(),
-                            onValueChange = { systemFlow.putInt(KEY_PREFIX + "popup_color_mode", it.toInt()) },
-                        )
-                    }
-                    item {
                         SystemSettingSlider(
                             settingKey = KEY_PREFIX + "width_scale",
                             title = stringResource(R.string.dynamic_island_width_scale),
@@ -220,10 +215,24 @@ fun DynamicIslandContent(modifier: Modifier = Modifier) {
                                 "0" to stringResource(R.string.dynamic_island_animation_original),
                                 "1" to stringResource(R.string.dynamic_island_animation_morph),
                                 "2" to stringResource(R.string.dynamic_island_animation_coloros),
+                                "3" to stringResource(R.string.dynamic_island_animation_grow),
                             ),
                             value = style.toString(),
                             onValueChange = { putJson("animation_style", it.toInt()) },
                         )
+                    }
+                    if (json.optInt("animation_style", 0) == 3) {
+                        item {
+                            ListPreference(
+                                title = stringResource(R.string.dynamic_island_morph_media_style),
+                                options = listOf(
+                                    "0" to stringResource(R.string.dynamic_island_morph_media_standard),
+                                    "1" to stringResource(R.string.dynamic_island_morph_media_glow),
+                                ),
+                                value = json.optInt("morph_media_style", 0).toString(),
+                                onValueChange = { putJson("morph_media_style", it.toInt()) },
+                            )
+                        }
                     }
                     STYLE_TOGGLES.forEach { t ->
                         item {
