@@ -330,8 +330,8 @@ private fun Ios26BouncerSection() {
                 title = stringResource(R.string.ax_ios26_bouncer_key_size_title),
                 summary = stringResource(R.string.ax_ios26_bouncer_key_size_summary),
                 min = 70,
-                max = 86,
-                defaultValue = 78,
+                max = 96,
+                defaultValue = 93,
                 unit = "dp",
                 enabled = enabled,
             )
@@ -343,7 +343,7 @@ private fun Ios26BouncerSection() {
                 summary = stringResource(R.string.ax_ios26_bouncer_dim_summary),
                 min = 0,
                 max = 60,
-                defaultValue = 15,
+                defaultValue = 36,
                 unit = "%",
                 enabled = enabled,
             )
