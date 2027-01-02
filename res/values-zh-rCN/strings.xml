@@ -558,7 +558,7 @@
     <string name="routines_body_hint">请求正文（可选）</string>
     <string name="routines_timeout_hint">超时时间（秒）</string>
 
-    <string name="ax_bravia_engine">AxBravia 引擎</string>
+    <string name="ax_bravia_engine">Bravia 引擎</string>
     <string name="ax_bravia_engine_summary">色彩增强与锐化</string>
     <string name="ax_bravia_engine_mode">增强模式</string>
     <string name="ax_bravia_engine_off">关闭</string>

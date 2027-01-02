@@ -6,31 +6,28 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Axion extras: new pages -->
     <string name="ax_extras_anim_title">Animations</string>
-    <string name="ax_extras_anim_summary">Dialog and toast bounce</string>
-    <string name="ax_extras_buttons_summary">Bezel animation on power and volume presses</string>
+    <string name="ax_extras_anim_summary">Bounce of dialogs</string>
+    <string name="ax_extras_buttons_summary">Edge effect beside the buttons</string>
     <string name="ax_extras_ls_shortcuts_category">Shortcuts</string>
 
     <!-- Lunaris Singularity 71aeb95f: dialog and toast bounce -->
-    <string name="dialog_bounce_animation_title">Dialog and toast bounce animation</string>
-    <string name="dialog_bounce_animation_summary">Use a bouncy animation when dialogs and toasts appear. Turn off to use the stock animation.</string>
+    <string name="dialog_bounce_animation_title">Dialog bounce</string>
+    <string name="dialog_bounce_animation_summary">Dialogs and toasts land with a soft bounce</string>
 
     <!-- Lunaris Singularity c1af61c0 + cbc40eed: lock screen shortcut gesture -->
-    <string name="keyguard_affordance_gesture_title">Keyguard affordance gesture</string>
+    <string name="keyguard_affordance_gesture_title">Open with</string>
     <string name="keyguard_affordance_gesture_hold">Hold</string>
-    <string name="keyguard_affordance_gesture_single_tap">Single tap</string>
+    <string name="keyguard_affordance_gesture_single_tap">Tap</string>
     <string name="keyguard_affordance_gesture_swipe">Swipe</string>
 
     <!-- Lunaris Singularity 4f555a68 + 0ac065fa: button bezel animation -->
-    <string name="button_bezel_category">Button animations</string>
-    <string name="button_bezel_title">Animate the bezel</string>
-    <string name="button_bezel_summary">The screen edge moves inward when you press the power or volume buttons. Volume buttons use the same side as the volume panel.</string>
-    <string name="power_bezel_on_left_title">Power button on left</string>
-    <string name="power_bezel_vertical_position_title">Power button position</string>
-    <string name="power_bezel_vertical_position_summary">Lower values move the animation up. Higher values move it down.</string>
-    <string name="volume_bezel_vertical_position_title">Volume buttons position</string>
-    <string name="volume_bezel_vertical_position_summary">Lower values move both animations up. Higher values move them down.</string>
-    <string name="volume_bezel_gap_title">Volume buttons gap</string>
-    <string name="volume_bezel_gap_summary">Space between the volume up and volume down animations</string>
+    <string name="button_bezel_category">Button Glow</string>
+    <string name="button_bezel_title">Show glow</string>
+    <string name="button_bezel_summary">The screen edge moves in when a side button is pressed. Volume uses the side of the volume panel</string>
+    <string name="power_bezel_on_left_title">Power button on the left</string>
+    <string name="power_bezel_vertical_position_title">Power position</string>
+    <string name="volume_bezel_vertical_position_title">Volume position</string>
+    <string name="volume_bezel_gap_title">Volume gap</string>
 
     <!-- Lunaris Singularity d9c7dc75: Music Clock -->
     <string name="lockscreen_media_art_music_clock_title">Music Clock</string>
@@ -39,39 +36,35 @@
     <string name="lockscreen_media_art_music_clock_summary">Show a small clock and date above the artwork while music plays</string>
 
     <!-- System blur: tint, strength, dialogs and toasts -->
-    <string name="system_blur_title">System blur</string>
-    <string name="system_blur_summary">Glass look of notifications, lock screen, island, dialogs and toasts</string>
-    <string name="system_blur_tint_category">Tint</string>
-    <string name="system_blur_tint_title">Custom tint</string>
-    <string name="system_blur_tint_summary">Use one colour over every blurred surface</string>
+    <string name="system_blur_title">System Blur</string>
+    <string name="system_blur_summary">Tint, strength, glass rim</string>
+    <string name="system_blur_tint_title">Own tint</string>
+    <string name="system_blur_tint_summary">One colour over every blurred surface</string>
     <string name="system_blur_tint_mode_title">Tint colour</string>
     <string name="system_blur_tint_accent">Accent</string>
-    <string name="system_blur_tint_secondary">Secondary</string>
+    <string name="system_blur_tint_secondary">Second</string>
     <string name="system_blur_tint_custom">Custom</string>
     <string name="system_blur_tint_color_title">Pick a colour</string>
     <string name="system_blur_tint_alpha_title">Tint strength</string>
     <string name="system_blur_light_white_title">Extra white in light mode</string>
     <string name="system_blur_light_white_summary">Keeps dark text readable on clear notification cards</string>
-    <string name="system_blur_radius_category">Blur strength</string>
-    <string name="system_blur_radius_enabled_title">Custom blur strength</string>
-    <string name="system_blur_radius_enabled_summary">Use one blur strength for every blurred surface</string>
+    <string name="system_blur_radius_enabled_title">Own blur strength</string>
+    <string name="system_blur_radius_enabled_summary">One strength for every blurred surface</string>
     <string name="system_blur_radius_title">Strength</string>
-    <string name="system_blur_windows_category">Dialogs and toasts</string>
-    <string name="dialog_blur_title">Dialog blur</string>
+    <string name="dialog_blur_title">Blur on dialogs</string>
     <string name="dialog_blur_summary">Glass background for dialogs of system apps</string>
-    <string name="toast_blur_title">Toast blur</string>
+    <string name="toast_blur_title">Blur on toasts</string>
     <string name="toast_blur_summary">Glass background for toasts</string>
 
     <!-- Lunaris Singularity system_blur_rim_strings.xml + lunaris_arrays.xml system_blur_rim_styles -->
-    <string name="system_blur_rim_category">Glass rim</string>
-    <string name="system_blur_rim_title">Enable glass rim</string>
-    <string name="system_blur_rim_summary">Add soft edge highlights to system and launcher blur surfaces</string>
+    <string name="system_blur_rim_title">Glass rim</string>
+    <string name="system_blur_rim_summary">Soft light on the edge of blurred surfaces</string>
     <string name="system_blur_rim_style_title">Rim style</string>
-    <string name="system_blur_rim_style_classic">Classic frosted</string>
-    <string name="system_blur_rim_style_directional">Directional glass</string>
-    <string name="system_blur_rim_style_liquid">Liquid glass</string>
-    <string name="system_blur_rim_color_title">Rim color</string>
-    <string name="system_blur_rim_strength_title">Overall brightness</string>
+    <string name="system_blur_rim_style_classic">Classic</string>
+    <string name="system_blur_rim_style_directional">Light</string>
+    <string name="system_blur_rim_style_liquid">Liquid</string>
+    <string name="system_blur_rim_color_title">Rim colour</string>
+    <string name="system_blur_rim_strength_title">Rim brightness</string>
     <string name="system_blur_rim_top_title">Top edge brightness</string>
     <string name="system_blur_rim_bottom_title">Bottom edge brightness</string>
     <string name="system_blur_rim_side_title">Side edge brightness</string>

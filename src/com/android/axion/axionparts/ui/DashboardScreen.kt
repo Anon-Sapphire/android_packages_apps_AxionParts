@@ -22,15 +22,12 @@
 package com.android.axion.axionparts.ui
 
 import android.app.Activity
-import android.app.WallpaperManager
 import android.content.ComponentName
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.drawable.BitmapDrawable
 import android.provider.Settings
+import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.*
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -42,7 +39,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -53,16 +49,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import com.android.axion.axionparts.R
 import com.android.axion.axionparts.device.PersonalizeSlot
 import com.android.axion.axionparts.device.rememberDeviceParts
@@ -75,6 +69,11 @@ import com.android.axion.compose.navigation.rememberAxRouteNavigator
 import com.android.axion.compose.preferences.*
 import com.android.axion.compose.scaffold.AxionScaffold
 import com.android.axion.compose.scaffold.LocalScaffoldEmbedded
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
 fun DashboardScreen(
@@ -270,16 +269,20 @@ private fun DashboardContent(
                     else -> 122.dp
                 }
 
+            val clockSize =
+                ((containerWidth - horizontalPadding * 2 - cardSpacing) / 2 * 0.33f)
+                    .coerceIn(36.dp, 64.dp)
+
             var revealPlayed by rememberSaveable { mutableStateOf(false) }
-            val scaleIn = remember { Animatable(if (revealPlayed) 1f else 0.85f) }
+            val scaleIn = remember { Animatable(if (revealPlayed) 1f else 0.94f) }
             val alphaIn = remember { Animatable(if (revealPlayed) 1f else 0f) }
             LaunchedEffect(revealPlayed) {
                 if (!revealPlayed) {
                     val scaleJob = launch {
-                        scaleIn.animateTo(1f, tween(500, easing = FastOutSlowInEasing))
+                        scaleIn.animateTo(1f, tween(260, easing = FastOutSlowInEasing))
                     }
                     val alphaJob = launch {
-                        alphaIn.animateTo(1f, tween(350, easing = FastOutSlowInEasing))
+                        alphaIn.animateTo(1f, tween(180, easing = FastOutSlowInEasing))
                     }
                     scaleJob.join()
                     alphaJob.join()
@@ -306,8 +309,10 @@ private fun DashboardContent(
                         modifier = Modifier.fillMaxWidth().height(heroHeight).then(revealModifier),
                         horizontalArrangement = Arrangement.spacedBy(cardSpacing),
                     ) {
-                        WallpaperCard(
+                        LockscreenCard(
                             title = stringResource(R.string.lockscreen),
+                            subtitle = stringResource(R.string.lockscreen_subtitle),
+                            clockSize = clockSize,
                             onClick = { onNavigateToDetail("lockscreen") },
                             modifier = Modifier.weight(1f).fillMaxHeight(),
                         )
@@ -317,6 +322,7 @@ private fun DashboardContent(
                         ) {
                             VisualCard(
                                 title = stringResource(R.string.themes),
+                                subtitle = stringResource(R.string.themes_subtitle),
                                 onClick = {
                                     val intent =
                                         Intent().apply {
@@ -331,14 +337,15 @@ private fun DashboardContent(
                                 },
                                 modifier = Modifier.fillMaxWidth().weight(1f),
                             ) {
-                                ThemesIllustration()
+                                FeaturePicture(FeatureArt.THEMES, Modifier.fillMaxSize())
                             }
                             VisualCard(
                                 title = stringResource(R.string.ui_features),
+                                subtitle = stringResource(R.string.ui_features_subtitle),
                                 onClick = { onNavigateToDetail("ui_features") },
                                 modifier = Modifier.fillMaxWidth().weight(1f),
                             ) {
-                                UIFeaturesIllustration()
+                                FeaturePicture(FeatureArt.UI_FEATURES, Modifier.fillMaxSize())
                             }
                         }
                     }
@@ -354,14 +361,14 @@ private fun DashboardContent(
                             onClick = { onNavigateToDetail("sound") },
                             modifier = Modifier.weight(1f).fillMaxHeight(),
                         ) {
-                            SoundIllustration()
+                            FeaturePicture(FeatureArt.SOUND, Modifier.fillMaxSize())
                         }
                         VisualCard(
                             title = stringResource(R.string.gestures),
                             onClick = { onNavigateToDetail("gestures") },
                             modifier = Modifier.weight(1f).fillMaxHeight(),
                         ) {
-                            GesturesIllustration()
+                            FeaturePicture(FeatureArt.GESTURES, Modifier.fillMaxSize())
                         }
                     }
                 }
@@ -375,18 +382,24 @@ private fun DashboardContent(
                             title = stringResource(R.string.routines),
                             icon = Icons.Filled.AutoMode,
                             onClick = { onNavigateToDetail("routines") },
+                            tone = MaterialTheme.colorScheme.primaryContainer,
+                            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.weight(1f),
                         )
                         DashboardCard(
                             title = stringResource(R.string.essentials),
                             icon = Icons.Filled.Workspaces,
                             onClick = { onNavigateToDetail("essentials") },
+                            tone = MaterialTheme.colorScheme.tertiaryContainer,
+                            iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                             modifier = Modifier.weight(1f),
                         )
                         DashboardCard(
                             title = stringResource(R.string.performance),
                             icon = Icons.Filled.Bolt,
                             onClick = { onNavigateToDetail("performance") },
+                            tone = MaterialTheme.colorScheme.secondaryContainer,
+                            iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -401,12 +414,16 @@ private fun DashboardContent(
                             title = stringResource(R.string.multitasking),
                             icon = Icons.Filled.Splitscreen,
                             onClick = { onNavigateToDetail("multitasking") },
+                            tone = MaterialTheme.colorScheme.secondaryContainer,
+                            iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.weight(1f),
                         )
                         DashboardCard(
                             title = stringResource(R.string.ax_bravia_engine),
                             icon = Icons.Filled.Palette,
                             onClick = { onNavigateToDetail("bravia_engine") },
+                            tone = MaterialTheme.colorScheme.primaryContainer,
+                            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.weight(1f),
                         )
                         DashboardCard(
@@ -424,6 +441,8 @@ private fun DashboardContent(
                                     }
                                 context.startActivity(intent)
                             },
+                            tone = MaterialTheme.colorScheme.tertiaryContainer,
+                            iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -611,52 +630,27 @@ private fun ManagedAppPickerScreen(
     )
 }
 
+/** The lock screen in small: the wallpaper with the date and the time on it. */
 @Composable
-private fun WallpaperCard(
+private fun LockscreenCard(
     title: String,
+    subtitle: String,
+    clockSize: Dp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
+    val colors = MaterialTheme.colorScheme
     val density = LocalDensity.current
-    val motionScheme = MaterialTheme.motionScheme
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by
         animateFloatAsState(
             targetValue = if (isPressed) 0.97f else 1f,
-            animationSpec = motionScheme.defaultSpatialSpec(),
+            animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
             label = "scale",
         )
-
-    var wallpaperImage by remember { mutableStateOf<ImageBitmap?>(null) }
-    LaunchedEffect(Unit) {
-        val wallpaperManager = WallpaperManager.getInstance(context)
-        val drawable = wallpaperManager.drawable
-        val bitmap = (drawable as? BitmapDrawable)?.bitmap
-        if (bitmap != null) {
-            val maxW = with(density) { 400.dp.roundToPx() }
-            val maxH = with(density) { 600.dp.roundToPx() }
-            wallpaperImage =
-                withContext(Dispatchers.Default) {
-                    val s =
-                        minOf(
-                            maxW.toFloat() / bitmap.width,
-                            maxH.toFloat() / bitmap.height,
-                            1f,
-                        )
-                    val sw = (bitmap.width * s).toInt().coerceAtLeast(1)
-                    val sh = (bitmap.height * s).toInt().coerceAtLeast(1)
-                    Bitmap.createScaledBitmap(bitmap, sw, sh, true).asImageBitmap()
-                }
-        }
-    }
-
-    val fallbackColors =
-        listOf(
-            MaterialTheme.colorScheme.primaryContainer,
-            MaterialTheme.colorScheme.tertiaryContainer,
-        )
+    val picture = rememberWallpaperPictures()?.sharp
+    val (date, time) = rememberDateAndTime()
 
     Box(
         modifier =
@@ -666,173 +660,101 @@ private fun WallpaperCard(
                     scaleY = scale
                 }
                 .clip(RoundedCornerShape(28.dp))
+                .drawWithCache {
+                    val fallback =
+                        Brush.linearGradient(
+                            listOf(colors.primaryContainer, colors.tertiaryContainer)
+                        )
+                    val shade =
+                        Brush.verticalGradient(
+                            0f to Color.Black.copy(alpha = 0.25f),
+                            0.35f to Color.Transparent,
+                            0.6f to Color.Transparent,
+                            1f to Color.Black.copy(alpha = 0.7f),
+                        )
+                    onDrawBehind {
+                        if (picture != null) drawCovering(picture) else drawRect(fallback)
+                        drawRect(shade)
+                    }
+                }
                 .clickable(
                     interactionSource = interactionSource,
                     indication = null,
                     onClick = onClick,
                 )
     ) {
-        val img = wallpaperImage
-        if (img != null) {
-            Image(
-                bitmap = img,
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop,
-            )
-        } else {
-            Box(
-                modifier =
-                    Modifier.fillMaxSize()
-                        .background(Brush.linearGradient(fallbackColors))
-            )
-        }
-
-        Box(
-            modifier =
-                Modifier.fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f)),
-                            startY = 100f,
-                        )
-                    )
-        )
-
-        Surface(
-            color = Color.Black.copy(alpha = 0.45f),
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmallEmphasized,
-                    color = Color.White,
-                )
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = Color.White.copy(alpha = 0.85f),
-                    modifier = Modifier.size(16.dp),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ThemesIllustration() {
-    val colors = MaterialTheme.colorScheme
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Box(
-            modifier =
-                Modifier.size(56.dp)
-                    .offset(x = (-14).dp)
-                    .clip(CircleShape)
-                    .background(colors.primary.copy(alpha = 0.7f)),
-        )
-        Box(
-            modifier =
-                Modifier.size(56.dp)
-                    .offset(x = 14.dp)
-                    .clip(CircleShape)
-                    .background(colors.tertiary.copy(alpha = 0.7f)),
-        )
-        Box(
-            modifier =
-                Modifier.size(56.dp)
-                    .offset(y = 14.dp)
-                    .clip(CircleShape)
-                    .background(colors.secondary.copy(alpha = 0.7f)),
-        )
-    }
-}
-
-@Composable
-private fun UIFeaturesIllustration() {
-    val colors = MaterialTheme.colorScheme
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        // Part of the picture: it stays as large as the card, whatever the font size is.
         Column(
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Box(
-                    modifier =
-                        Modifier.size(28.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(colors.primary),
-                )
-                Box(
-                    modifier =
-                        Modifier.size(28.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(colors.primaryContainer),
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Box(
-                    modifier =
-                        Modifier.size(28.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(colors.tertiaryContainer),
-                )
-                Box(
-                    modifier =
-                        Modifier.size(28.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(colors.secondaryContainer),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun SoundIllustration() {
-    val colors = MaterialTheme.colorScheme
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val heights = listOf(20f, 32f, 44f, 56f, 44f, 32f, 20f)
-            heights.forEach { h ->
-                Box(
-                    modifier =
-                        Modifier.width(8.dp)
-                            .height(h.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(colors.tertiary),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun GesturesIllustration() {
-    val colors = MaterialTheme.colorScheme
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Box(
-            modifier =
-                Modifier.size(60.dp)
-                    .clip(CircleShape)
-                    .background(colors.primaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Gesture,
-                contentDescription = null,
-                tint = colors.onPrimaryContainer,
-                modifier = Modifier.size(32.dp),
+            Text(
+                text = date,
+                fontSize = with(density) { (clockSize * 0.22f).toSp() },
+                lineHeight = with(density) { (clockSize * 0.3f).toSp() },
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White,
+                maxLines = 1,
+            )
+            Text(
+                text = time,
+                fontSize = with(density) { clockSize.toSp() },
+                lineHeight = with(density) { (clockSize * 1.1f).toSp() },
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.04f).em,
+                color = Color.White,
+                maxLines = 1,
+                softWrap = false,
             )
         }
+        Row(
+            modifier =
+                Modifier.align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .padding(start = 18.dp, end = 14.dp, bottom = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmallEmphasized.copy(fontSize = 15.5.sp),
+                    color = Color.White,
+                    maxLines = 1,
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White.copy(alpha = 0.85f),
+                    maxLines = 2,
+                )
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = Color.White.copy(alpha = 0.85f),
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
+}
+
+/** Changes with the minute while the card is shown. */
+@Composable
+private fun rememberDateAndTime(): Pair<String, String> {
+    val context = LocalContext.current
+    val now by
+        produceState(System.currentTimeMillis()) {
+            while (true) {
+                delay(60_000 - System.currentTimeMillis() % 60_000)
+                value = System.currentTimeMillis()
+            }
+        }
+    return remember(now, context) {
+        val locale = Locale.getDefault()
+        val day = DateFormat.getBestDateTimePattern(locale, "EEEdMMMM")
+        val hour = if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm"
+        val date = Date(now)
+        SimpleDateFormat(day, locale).format(date) to SimpleDateFormat(hour, locale).format(date)
     }
 }
 

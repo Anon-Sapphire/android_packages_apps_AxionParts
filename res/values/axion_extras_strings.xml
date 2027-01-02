@@ -6,19 +6,15 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Axion extras entry on the User interface page -->
     <string name="ax_extras_title">Axion extras</string>
-    <string name="ax_extras_summary">Tile rim, glass notifications, power menu, lock screen, glass rim, animations and buttons</string>
+    <string name="ax_extras_summary">Tile rim, shade, notifications, power menu, blur and more</string>
 
     <!-- Tile rim (titles from Lunaris Singularity modular_qs_strings.xml) -->
-    <string name="ax_extras_rim_title">Tile rim</string>
-    <string name="ax_extras_rim_summary">Edge highlight, glow, corners and rim color</string>
-    <string name="ax_extras_rim_preview">Tile rim preview</string>
-    <string name="ax_extras_rim_enabled">Enable tile rim</string>
-    <string name="ax_extras_rim_notifications">Apply rim to notifications</string>
-    <string name="ax_extras_rim_notifications_summary">Add a rim to notification backgrounds and footer buttons in the expanded shade</string>
-    <string name="ax_extras_rim_shape_category">Edge and glow</string>
-    <string name="ax_extras_rim_light_category">Light</string>
-    <string name="ax_extras_rim_color_category">Color</string>
-    <string name="ax_extras_rim_thickness">Edge width</string>
+    <string name="ax_extras_rim_title">Tile Rim</string>
+    <string name="ax_extras_rim_summary">Light edge on the tiles</string>
+    <string name="ax_extras_rim_enabled">Show rim</string>
+    <string name="ax_extras_rim_notifications">On notifications too</string>
+    <string name="ax_extras_rim_notifications_summary">Cards and buttons in the open shade</string>
+    <string name="ax_extras_rim_thickness">Thickness</string>
     <string name="ax_extras_rim_glow_depth">Glow depth</string>
     <string name="ax_extras_rim_glow_opacity">Glow opacity</string>
     <string name="ax_extras_rim_top_opacity">Top opacity</string>
@@ -30,61 +26,55 @@
     <string name="ax_extras_rim_inset">Inset from edge</string>
     <string name="ax_extras_rim_radius">Corner radius</string>
     <string name="ax_extras_rim_match_surface">Match surface</string>
-    <string name="ax_extras_rim_intensity">Intensity</string>
+    <string name="ax_extras_rim_intensity">Brightness</string>
     <string name="ax_extras_rim_spread">Angular spread</string>
     <string name="ax_extras_rim_direction">Rim direction</string>
-    <string name="ax_extras_rim_color_mode">Rim color mode</string>
-    <string name="ax_extras_rim_solid">Solid color</string>
-    <string name="ax_extras_rim_linear">Linear gradient</string>
-    <string name="ax_extras_rim_sweep">Sweep gradient</string>
-    <string name="ax_extras_rim_color">Rim color</string>
-    <string name="ax_extras_rim_end_color">Gradient end color</string>
+    <string name="ax_extras_rim_color_mode">Colour</string>
+    <string name="ax_extras_rim_solid">Solid</string>
+    <string name="ax_extras_rim_linear">Linear</string>
+    <string name="ax_extras_rim_sweep">Sweep</string>
+    <string name="ax_extras_rim_color">First colour</string>
+    <string name="ax_extras_rim_end_color">Second colour</string>
     <string name="ax_extras_rim_gradient_rotation">Gradient rotation</string>
     <string name="ax_extras_rim_midpoint">Gradient midpoint</string>
 
     <!-- Notifications -->
     <string name="ax_extras_notif_title">Notifications</string>
-    <string name="ax_extras_notif_summary">Glass blur, translucent cards, app icons and card colour</string>
-    <string name="ax_extras_notif_glass_category">Glass</string>
+    <string name="ax_extras_notif_summary">Glass, icons and colours</string>
     <string name="ax_extras_notif_blur">Glass blur</string>
     <string name="ax_extras_notif_blur_summary">Lock screen and heads-up cards</string>
     <string name="ax_extras_notif_blur_radius">Blur strength</string>
-    <string name="ax_extras_notif_blur_radius_summary">Blur radius of the glass cards</string>
-    <string name="ax_extras_notif_reply_fix">Blur while replying</string>
-    <string name="ax_extras_notif_reply_fix_summary">Keep the whole heads-up card blurred while you type a reply</string>
+    <string name="ax_extras_notif_reply_fix">Keep blur while replying</string>
+    <string name="ax_extras_notif_reply_fix_summary">The whole popup stays blurred while you type</string>
     <string name="ax_extras_notif_category">Notifications</string>
-    <string name="ax_extras_notif_transparency">Translucent notifications</string>
-    <string name="ax_extras_notif_transparency_summary">Set translucent background for notifications in QS</string>
-    <string name="ax_extras_notif_transparency_ls">Translucent lockscreen notifications</string>
-    <string name="ax_extras_notif_transparency_ls_summary">Set translucent background for notifications in lockscreen</string>
-    <string name="ax_extras_notif_app_icons">Use app icons in notifications</string>
-    <string name="ax_extras_notif_app_icons_summary">Show app launcher icon instead of small notification icon</string>
+    <string name="ax_extras_notif_transparency">Clear cards</string>
+    <string name="ax_extras_notif_transparency_summary">In the panel</string>
+    <string name="ax_extras_notif_transparency_ls">Clear cards on lock screen</string>
+    <string name="ax_extras_notif_transparency_ls_summary">Notifications on the lock screen</string>
+    <string name="ax_extras_notif_app_icons">App icons</string>
+    <string name="ax_extras_notif_app_icons_summary">Real app icon in place of the small one</string>
     <string name="ax_extras_notif_row_color">Adaptive card colour</string>
     <string name="ax_extras_notif_row_color_summary">Cards take a soft colour from the wallpaper</string>
     <string name="ax_extras_notif_rim">Tile rim on notifications</string>
-    <string name="ax_extras_notif_rim_summary">Draw the tile rim on shade notifications. Needs Enable tile rim and Apply rim to notifications</string>
+    <string name="ax_extras_notif_rim_summary">Needs Show rim and On notifications too on the Tile Rim page</string>
 
     <!-- Power menu (style titles from Lunaris power_menu.xml) -->
-    <string name="ax_extras_power_menu_title">Power menu</string>
-    <string name="ax_extras_power_menu_summary">Menu style, size and blur</string>
-    <string name="ax_extras_power_menu_style">Power menu style</string>
+    <string name="ax_extras_power_menu_title">Power Menu</string>
+    <string name="ax_extras_power_menu_summary">Style, size and blur</string>
     <string name="ax_extras_power_menu_style_legacy">Legacy</string>
     <string name="ax_extras_power_menu_style_grid">Grid</string>
     <string name="ax_extras_power_menu_style_slider">Slider</string>
-    <string name="ax_extras_power_menu_size">Power menu size</string>
-    <string name="ax_extras_power_menu_blur">Power menu blur</string>
-    <string name="ax_extras_power_menu_blur_summary">Blur the screen behind the power menu</string>
+    <string name="ax_extras_power_menu_size">Size</string>
+    <string name="ax_extras_power_menu_blur">Blur behind</string>
 
     <!-- Lock screen (titles from Lunaris lunaris_strings.xml) -->
-    <string name="ax_extras_ls_title">Lock screen</string>
-    <string name="ax_extras_ls_summary">Stacked notifications and their position</string>
-    <string name="ax_extras_ls_category">Lock screen notifications</string>
-    <string name="ax_extras_ls_stacked">iOS-style stacked notifications</string>
-    <string name="ax_extras_ls_stacked_summary">Show notifications as iOS-style stacked rounded cards. Tap the stack to expand; tap empty space to collapse. Off while compact lock screen notifications are on.</string>
-    <string name="ax_extras_ls_bottom">Bottom-aligned notifications</string>
+    <string name="ax_extras_ls_title">Lock Screen</string>
+    <string name="ax_extras_ls_summary">Stack, place, shortcuts</string>
+    <string name="ax_extras_ls_stacked">Stack notifications</string>
+    <string name="ax_extras_ls_stacked_summary">Tap the stack to open it, tap an empty place to close it. Off while compact lock screen notifications are on</string>
+    <string name="ax_extras_ls_bottom">Keep at the bottom</string>
     <string name="ax_extras_ls_bottom_summary">Position notifications near the bottom of the lock screen. Works with Compact and Full list.</string>
-    <string name="ax_extras_ls_anchor_position">Notification position</string>
-    <string name="ax_extras_ls_anchor_position_summary">Position of the bottom edge, measured from the top of the screen. Higher values move notifications lower.</string>
+    <string name="ax_extras_ls_anchor_position">Height on screen</string>
 
     <!-- Slider values -->
     <string name="ax_extras_value_percent"><xliff:g id="value">%1$d</xliff:g>%%</string>

@@ -41,7 +41,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import com.android.axion.compose.preferences.ExpressiveSwitch
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -609,77 +608,6 @@ fun FeatureCard(
     }
 }
 
-@Composable
-fun SwitchFeatureCard(
-    title: String,
-    subtitle: String,
-    icon: ImageVector,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-    illustrationColor: Color = MaterialTheme.colorScheme.primaryContainer,
-    iconTint: Color = MaterialTheme.colorScheme.onPrimaryContainer,
-) {
-    Surface(
-        modifier = modifier.fillMaxHeight(),
-        shape = RoundedCornerShape(28.dp),
-        color = MaterialTheme.colorScheme.surfaceBright,
-        onClick = { onCheckedChange(!checked) },
-    ) {
-        Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
-            Box(
-                modifier =
-                    Modifier.fillMaxWidth()
-                        .height(80.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(
-                            if (checked) illustrationColor
-                            else MaterialTheme.colorScheme.surfaceContainerHigh
-                        ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = if (checked) iconTint else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(36.dp),
-                )
-            }
-            Spacer(modifier = Modifier.height(14.dp))
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(modifier = Modifier.weight(1f))
-            Spacer(modifier = Modifier.height(12.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = if (checked) "On" else "Off",
-                    style = MaterialTheme.typography.labelMedium,
-                    color =
-                        if (checked) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                ExpressiveSwitch(checked = checked, onCheckedChange = onCheckedChange)
-            }
-        }
-    }
-}
-
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun IllustratedCard(
@@ -750,6 +678,7 @@ fun VisualCard(
     title: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
     illustration: @Composable BoxScope.() -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
@@ -780,7 +709,10 @@ fun VisualCard(
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             Box(
-                modifier = Modifier.fillMaxWidth().weight(1f).padding(14.dp),
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .weight(1f)
+                        .padding(start = 14.dp, top = 14.dp, end = 14.dp, bottom = 8.dp),
                 contentAlignment = Alignment.Center,
                 content = illustration,
             )
@@ -788,12 +720,25 @@ fun VisualCard(
                 modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 14.dp, bottom = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmallEmphasized,
-                    color = colors.onSurface,
-                    modifier = Modifier.weight(1f),
-                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        style =
+                            MaterialTheme.typography.titleSmallEmphasized.copy(fontSize = 15.5.sp),
+                        color = colors.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (subtitle != null) {
+                        Text(
+                            text = subtitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
@@ -812,6 +757,8 @@ fun DashboardCard(
     icon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    tone: Color = MaterialTheme.colorScheme.secondaryContainer,
+    iconTint: Color = MaterialTheme.colorScheme.onSecondaryContainer,
 ) {
     val colors = MaterialTheme.colorScheme
     val interactionSource = remember { MutableInteractionSource() }
@@ -846,19 +793,24 @@ fun DashboardCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = colors.onSurface,
-                modifier = Modifier.size(28.dp),
-            )
+            Box(
+                modifier = Modifier.size(50.dp).background(tone, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = iconTint,
+                    modifier = Modifier.size(26.dp),
+                )
+            }
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = title,
                 style =
                     MaterialTheme.typography.titleSmallEmphasized.copy(
-                        fontSize = 11.5.sp,
-                        lineHeight = 14.sp,
+                        fontSize = 13.sp,
+                        lineHeight = 15.sp,
                     ),
                 color = colors.onSurface,
                 maxLines = 2,

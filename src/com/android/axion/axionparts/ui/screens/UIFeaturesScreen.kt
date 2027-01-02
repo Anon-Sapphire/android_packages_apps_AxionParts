@@ -3,30 +3,16 @@ package com.android.axion.axionparts.ui.screens
 import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.DynamicFeed
-import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.SignalCellularAlt
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -36,14 +22,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
 import com.android.axion.axionparts.device.PersonalizeSlot
-import com.android.axion.axionparts.ui.components.FeatureCard
+import com.android.axion.axionparts.ui.components.CardRow
+import com.android.axion.axionparts.ui.components.FeatureArt
+import com.android.axion.axionparts.ui.components.PictureCard
+import com.android.axion.axionparts.ui.components.SubPages
+import com.android.axion.axionparts.ui.components.WidePictureCard
 import com.android.axion.compose.dialog.AxAlertDialog
 import com.android.axion.compose.preferences.*
 import com.android.axion.compose.scaffold.AxionScaffold
@@ -124,43 +112,16 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
             UIFeaturesSubScreen.EXTRAS_ANIMATIONS,
             UIFeaturesSubScreen.EXTRAS_BUTTONS ->
                 currentScreen = UIFeaturesSubScreen.AXION_EXTRAS
-            else ->currentScreen = UIFeaturesSubScreen.MAIN
+            else -> currentScreen = UIFeaturesSubScreen.MAIN
         }
     }
 
     BackHandler(enabled = currentScreen != UIFeaturesSubScreen.MAIN, onBack = handleBack)
 
     AxionScaffold(title = screenTitle, onBackClick = handleBack) { innerPadding ->
-        val motionScheme = MaterialTheme.motionScheme
-        AnimatedContent(
-            targetState = currentScreen,
-            transitionSpec = {
-                val isNavigatingForward = targetState > initialState
-
-                if (isNavigatingForward) {
-                    (slideInHorizontally(
-                            animationSpec = motionScheme.defaultSpatialSpec(),
-                            initialOffsetX = { fullWidth -> fullWidth },
-                        ) + fadeIn(animationSpec = motionScheme.defaultEffectsSpec()))
-                        .togetherWith(
-                            slideOutHorizontally(
-                                animationSpec = motionScheme.defaultSpatialSpec(),
-                                targetOffsetX = { fullWidth -> -fullWidth / 3 },
-                            ) + fadeOut(animationSpec = motionScheme.defaultEffectsSpec())
-                        )
-                } else {
-                    (slideInHorizontally(
-                            animationSpec = motionScheme.defaultSpatialSpec(),
-                            initialOffsetX = { fullWidth -> -fullWidth / 3 },
-                        ) + fadeIn(animationSpec = motionScheme.defaultEffectsSpec()))
-                        .togetherWith(
-                            slideOutHorizontally(
-                                animationSpec = motionScheme.defaultSpatialSpec(),
-                                targetOffsetX = { fullWidth -> fullWidth },
-                            ) + fadeOut(animationSpec = motionScheme.defaultEffectsSpec())
-                        )
-                }
-            },
+        SubPages(
+            page = currentScreen,
+            isForward = { from, to -> to > from },
             label = "screenTransition",
         ) { screen ->
             when (screen) {
@@ -249,70 +210,46 @@ private fun UIFeaturesMainContent(
     ) {
         Spacer(modifier = Modifier.height(8.dp))
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            FeatureCard(
+        CardRow {
+            PictureCard(
                 title = stringResource(R.string.status_bar),
                 subtitle = stringResource(R.string.status_bar_description),
-                icon = Icons.Filled.SignalCellularAlt,
+                art = FeatureArt.STATUS_BAR,
                 onClick = onNavigateToStatusBar,
-                illustrationColor = MaterialTheme.colorScheme.secondaryContainer,
-                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.weight(1f),
             )
-            FeatureCard(
+            PictureCard(
                 title = stringResource(R.string.dynamic_bar),
                 subtitle = stringResource(R.string.dynamic_bar_summary),
-                icon = Icons.Filled.DynamicFeed,
+                art = FeatureArt.DYNAMIC_BAR,
                 onClick = onNavigateToDynamicBar,
-                illustrationColor = MaterialTheme.colorScheme.tertiaryContainer,
-                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                 modifier = Modifier.weight(1f),
             )
         }
-
         Spacer(modifier = Modifier.height(12.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            FeatureCard(
+        CardRow {
+            PictureCard(
                 title = stringResource(R.string.dynamic_island),
                 subtitle = stringResource(R.string.dynamic_island_summary),
-                icon = Icons.Filled.DynamicFeed,
+                art = FeatureArt.DYNAMIC_ISLAND,
                 onClick = onNavigateToDynamicIsland,
-                illustrationColor = MaterialTheme.colorScheme.primaryContainer,
-                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.weight(1f),
             )
-            FeatureCard(
+            PictureCard(
                 title = stringResource(R.string.quick_settings),
                 subtitle = stringResource(R.string.quick_settings_card_summary),
-                icon = ImageVector.vectorResource(R.drawable.ic_quick_settings_panel),
+                art = FeatureArt.QUICK_SETTINGS,
                 onClick = onNavigateToQuickSettings,
-                illustrationColor = MaterialTheme.colorScheme.secondaryContainer,
-                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.weight(1f),
             )
         }
-
         Spacer(modifier = Modifier.height(12.dp))
-
-        Row(modifier = Modifier.fillMaxWidth()) {
-            FeatureCard(
-                title = stringResource(R.string.ax_extras_title),
-                subtitle = stringResource(R.string.ax_extras_summary),
-                icon = Icons.Filled.AutoAwesome,
-                onClick = onNavigateToAxionExtras,
-                illustrationColor = MaterialTheme.colorScheme.tertiaryContainer,
-                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
-                modifier = Modifier.weight(1f),
-            )
-        }
-
+        WidePictureCard(
+            title = stringResource(R.string.ax_extras_title),
+            subtitle = stringResource(R.string.ax_extras_summary),
+            art = FeatureArt.GLASS,
+            onClick = onNavigateToAxionExtras,
+        )
 
         MaintainerPartsSection(slot = PersonalizeSlot.UI_FEATURES)
 
@@ -332,7 +269,7 @@ private fun GlassQsSwitch() {
         )
     }
     var pending by remember { mutableStateOf<Int?>(null) }
-    // One box for the panel design: Stock, iOS style or Modular (MistQsMode values).
+    // One box for the panel design: Stock, Glass Panel or Modular (MistQsMode values).
     ListPreference(
         title = stringResource(R.string.qs_style_title),
         summary =

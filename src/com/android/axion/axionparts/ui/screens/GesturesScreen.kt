@@ -17,28 +17,14 @@
 package com.android.axion.axionparts.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Swipe
-import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,7 +35,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
 import com.android.axion.axionparts.device.PersonalizeSlot
-import com.android.axion.axionparts.ui.components.FeatureCard
+import com.android.axion.axionparts.ui.components.CardRow
+import com.android.axion.axionparts.ui.components.FeatureArt
+import com.android.axion.axionparts.ui.components.PictureCard
+import com.android.axion.axionparts.ui.components.SubPages
 import com.android.axion.compose.preferences.*
 import com.android.axion.compose.scaffold.AxionScaffold
 
@@ -82,36 +71,9 @@ fun GesturesScreen(onBackClick: () -> Unit) {
     BackHandler(enabled = currentScreen != GesturesSubScreen.MAIN, onBack = handleBack)
 
     AxionScaffold(title = screenTitle, onBackClick = handleBack) { innerPadding ->
-        val motionScheme = MaterialTheme.motionScheme
-        AnimatedContent(
-            targetState = currentScreen,
-            transitionSpec = {
-                val isNavigatingForward = targetState != GesturesSubScreen.MAIN
-
-                if (isNavigatingForward) {
-                    (slideInHorizontally(
-                            animationSpec = motionScheme.defaultSpatialSpec(),
-                            initialOffsetX = { fullWidth -> fullWidth },
-                        ) + fadeIn(animationSpec = motionScheme.defaultEffectsSpec()))
-                        .togetherWith(
-                            slideOutHorizontally(
-                                animationSpec = motionScheme.defaultSpatialSpec(),
-                                targetOffsetX = { fullWidth -> -fullWidth / 3 },
-                            ) + fadeOut(animationSpec = motionScheme.defaultEffectsSpec())
-                        )
-                } else {
-                    (slideInHorizontally(
-                            animationSpec = motionScheme.defaultSpatialSpec(),
-                            initialOffsetX = { fullWidth -> -fullWidth / 3 },
-                        ) + fadeIn(animationSpec = motionScheme.defaultEffectsSpec()))
-                        .togetherWith(
-                            slideOutHorizontally(
-                                animationSpec = motionScheme.defaultSpatialSpec(),
-                                targetOffsetX = { fullWidth -> fullWidth },
-                            ) + fadeOut(animationSpec = motionScheme.defaultEffectsSpec())
-                        )
-                }
-            },
+        SubPages(
+            page = currentScreen,
+            isForward = { _, to -> to != GesturesSubScreen.MAIN },
             label = "gesturesScreenTransition",
         ) { screen ->
             when (screen) {
@@ -142,26 +104,19 @@ private fun GesturesMainContent(
     ) {
         Spacer(modifier = Modifier.height(8.dp))
 
-        Row(
-            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            FeatureCard(
+        CardRow {
+            PictureCard(
                 title = stringResource(R.string.shake_gestures),
                 subtitle = stringResource(R.string.shake_gestures_summary),
-                icon = Icons.Filled.Vibration,
+                art = FeatureArt.SHAKE,
                 onClick = onNavigateToShake,
-                illustrationColor = MaterialTheme.colorScheme.tertiaryContainer,
-                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                 modifier = Modifier.weight(1f),
             )
-            FeatureCard(
+            PictureCard(
                 title = stringResource(R.string.three_finger_gestures),
                 subtitle = stringResource(R.string.three_finger_gestures_summary),
-                icon = Icons.Filled.Swipe,
+                art = FeatureArt.THREE_FINGERS,
                 onClick = onNavigateToThreeFinger,
-                illustrationColor = MaterialTheme.colorScheme.primaryContainer,
-                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.weight(1f),
             )
         }

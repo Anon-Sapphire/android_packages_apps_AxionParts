@@ -223,7 +223,7 @@
     <string name="gamespace">Ігровий простір</string>
     <string name="gamespace_summary">Покращуйте ігровий досвід за допомогою функцій ігрового простору</string>
     <!-- AxDiagnostics -->
-    <string name="diagnostics">AxDiagnostics</string>
+    <string name="diagnostics">Diagnostics</string>
     <string name="diagnostics_summary">Інформація про систему та діагностика апаратного забезпечення</string>
     <!-- App Spoofing -->
     <string name="game_spoofing">Підміна додатка</string>

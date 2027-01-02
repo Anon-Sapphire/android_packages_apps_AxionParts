@@ -223,7 +223,7 @@
     <string name="gamespace">Espacios de Juegos</string>
     <string name="gamespace_summary">Optimiza tu experiencia de juego con las funciones de GameSpace</string>
     <!-- AxDiagnostics -->
-    <string name="diagnostics">AxDiagnostics</string>
+    <string name="diagnostics">Diagnostics</string>
     <string name="diagnostics_summary">Información del sistema y diagnóstico de hardware</string>
     <!-- App Spoofing -->
     <string name="game_spoofing">Falsificación de aplicaciones</string>
@@ -710,7 +710,7 @@
         <item quantity="one">Exported %1$d routine</item>
         <item quantity="other">Exported %1$d routines</item>
     </plurals>
-    <string name="ax_bravia_engine">AxBravia Engine</string>
+    <string name="ax_bravia_engine">Bravia Engine</string>
     <string name="ax_bravia_engine_summary">Color enhancement and sharpening</string>
     <string name="ax_bravia_engine_mode">Enhancement mode</string>
     <string name="ax_bravia_engine_off">Desactivadas</string>

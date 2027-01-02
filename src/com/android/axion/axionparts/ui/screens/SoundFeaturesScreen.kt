@@ -16,31 +16,31 @@
 
 package com.android.axion.axionparts.ui.screens
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.GraphicEq
-import androidx.compose.material.icons.filled.MultipleStop
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
 import com.android.axion.axionparts.device.PersonalizeSlot
-import com.android.axion.axionparts.ui.components.SwitchFeatureCard
+import com.android.axion.axionparts.ui.components.CardRow
+import com.android.axion.axionparts.ui.components.FeatureArt
+import com.android.axion.axionparts.ui.components.PictureCard
+import com.android.axion.axionparts.ui.components.SubPages
+import com.android.axion.axionparts.ui.components.WidePictureCard
 import com.android.axion.compose.preferences.SettingsType
 import com.android.axion.compose.preferences.rememberSettingBoolean
 import com.android.axion.compose.preferences.rememberSettingsFlow
@@ -48,66 +48,87 @@ import com.android.axion.compose.scaffold.AxionScaffold
 
 @Composable
 fun SoundFeaturesScreen(onBackClick: () -> Unit) {
-    AxionScaffold(title = stringResource(R.string.sound), onBackClick = onBackClick) { innerPadding
-        ->
-        val context = LocalContext.current
-        val defaultMultiAudio = remember {
-            context.resources.getBoolean(
-                com.android.internal.R.bool.config_multi_audio_focus_enabled_default
-            )
+    var volumePanel by rememberSaveable { mutableStateOf(false) }
+    val handleBack: () -> Unit = {
+        if (volumePanel) {
+            volumePanel = false
+        } else {
+            onBackClick()
         }
-        val flow = rememberSettingsFlow(SettingsType.SYSTEM)
-        val appVolumeEnabled by rememberSettingBoolean("show_app_volume", SettingsType.SYSTEM)
-        val multiAudioEnabled by rememberSettingBoolean(
+    }
+
+    BackHandler(enabled = volumePanel, onBack = handleBack)
+
+    AxionScaffold(
+        title =
+            stringResource(if (volumePanel) R.string.volume_panel_category else R.string.sound),
+        onBackClick = handleBack,
+    ) { innerPadding ->
+        SubPages(page = volumePanel, isForward = { _, to -> to }, label = "soundPages") { panel ->
+            if (panel) {
+                VolumePanelContent(modifier = Modifier.padding(innerPadding))
+            } else {
+                SoundMainContent(
+                    modifier = Modifier.padding(innerPadding),
+                    onNavigateToVolumePanel = { volumePanel = true },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SoundMainContent(modifier: Modifier = Modifier, onNavigateToVolumePanel: () -> Unit) {
+    val context = LocalContext.current
+    val defaultMultiAudio = remember {
+        context.resources.getBoolean(
+            com.android.internal.R.bool.config_multi_audio_focus_enabled_default
+        )
+    }
+    val flow = rememberSettingsFlow(SettingsType.SYSTEM)
+    val appVolumeEnabled by rememberSettingBoolean("show_app_volume", SettingsType.SYSTEM)
+    val multiAudioEnabled by
+        rememberSettingBoolean(
             "multi_audio_focus_enabled",
             SettingsType.SYSTEM,
             default = defaultMultiAudio,
         )
 
-        Column(
-            modifier =
-                Modifier.fillMaxSize()
-                    .padding(innerPadding)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp)
-        ) {
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                SwitchFeatureCard(
-                    title = stringResource(R.string.per_app_volume),
-                    subtitle = stringResource(R.string.per_app_volume_summary),
-                    icon = Icons.Filled.GraphicEq,
-                    checked = appVolumeEnabled,
-                    onCheckedChange = { enabled ->
-                        flow.putInt("show_app_volume", if (enabled) 1 else 0)
-                    },
-                    illustrationColor = MaterialTheme.colorScheme.primaryContainer,
-                    iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.weight(1f),
-                )
-                SwitchFeatureCard(
-                    title = stringResource(R.string.multi_audio_focus),
-                    subtitle = stringResource(R.string.multi_audio_focus_summary),
-                    icon = Icons.Filled.MultipleStop,
-                    checked = multiAudioEnabled,
-                    onCheckedChange = { enabled ->
-                        flow.putInt("multi_audio_focus_enabled", if (enabled) 1 else 0)
-                    },
-                    illustrationColor = MaterialTheme.colorScheme.secondaryContainer,
-                    iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-
-            VolumePanelSection()
-
-            MaintainerPartsSection(slot = PersonalizeSlot.SOUND)
-
-            Spacer(modifier = Modifier.height(32.dp))
+    Column(
+        modifier =
+            modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
+    ) {
+        Spacer(modifier = Modifier.height(8.dp))
+        CardRow {
+            PictureCard(
+                title = stringResource(R.string.per_app_volume),
+                subtitle = stringResource(R.string.per_app_volume_summary),
+                art = FeatureArt.APP_VOLUME,
+                checked = appVolumeEnabled,
+                onClick = { flow.putInt("show_app_volume", if (appVolumeEnabled) 0 else 1) },
+                modifier = Modifier.weight(1f),
+            )
+            PictureCard(
+                title = stringResource(R.string.multi_audio_focus),
+                subtitle = stringResource(R.string.multi_audio_focus_summary),
+                art = FeatureArt.MULTI_AUDIO,
+                checked = multiAudioEnabled,
+                onClick = {
+                    flow.putInt("multi_audio_focus_enabled", if (multiAudioEnabled) 0 else 1)
+                },
+                modifier = Modifier.weight(1f),
+            )
         }
+        Spacer(modifier = Modifier.height(12.dp))
+        WidePictureCard(
+            title = stringResource(R.string.volume_panel_category),
+            subtitle = stringResource(R.string.volume_panel_card_summary),
+            art = FeatureArt.VOLUME_PANEL,
+            onClick = onNavigateToVolumePanel,
+        )
+
+        MaintainerPartsSection(slot = PersonalizeSlot.SOUND)
+
+        Spacer(modifier = Modifier.height(32.dp))
     }
 }

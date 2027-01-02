@@ -223,7 +223,7 @@
     <string name="gamespace">GameSpace</string>
     <string name="gamespace_summary">Optimisez votre expérience de jeu avec les fonctionnalités GameSpace</string>
     <!-- AxDiagnostics -->
-    <string name="diagnostics">AxDiagnostics</string>
+    <string name="diagnostics">Diagnostics</string>
     <string name="diagnostics_summary">System information and hardware diagnostics</string>
     <!-- App Spoofing -->
     <string name="game_spoofing">Usurpation pour les applications</string>

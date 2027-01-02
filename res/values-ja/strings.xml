@@ -223,7 +223,7 @@
     <string name="gamespace">ゲームスペース</string>
     <string name="gamespace_summary">GameSpace機能でゲーム体験を最適化</string>
     <!-- AxDiagnostics -->
-    <string name="diagnostics">AxDiagnostics</string>
+    <string name="diagnostics">Diagnostics</string>
     <string name="diagnostics_summary">システム情報とハードウェアの診断</string>
     <!-- App Spoofing -->
     <string name="game_spoofing">アプリスプーフィング</string>
@@ -708,7 +708,7 @@
     <plurals name="routines_exported_count">
         <item quantity="other">%1$d ルーティンをエクスポートしました</item>
     </plurals>
-    <string name="ax_bravia_engine">AxBravia エンジン</string>
+    <string name="ax_bravia_engine">Bravia エンジン</string>
     <string name="ax_bravia_engine_summary">色の強化とシャープニング</string>
     <string name="ax_bravia_engine_mode">拡張モード</string>
     <string name="ax_bravia_engine_off">OFF</string>

@@ -5,8 +5,8 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Axion extras > Lock screen: look of the stacked lock screen notifications -->
-    <string name="ax_ls_stack_style_title">Notification stack style</string>
-    <string name="ax_ls_stack_style_ios">iOS</string>
+    <string name="ax_ls_stack_style_title">Stack style</string>
+    <string name="ax_ls_stack_style_ios">Cascade</string>
     <string name="ax_ls_stack_style_deck">Deck</string>
     <string name="ax_ls_stack_style_fan">Fan</string>
     <string name="ax_ls_stack_style_pile">Pile</string>

@@ -223,7 +223,7 @@
     <string name="gamespace">مساحة الألعاب</string>
     <string name="gamespace_summary">عزز تجربة الألعاب الخاصة بك مع ميزات مساحة الألعاب</string>
     <!-- AxDiagnostics -->
-    <string name="diagnostics">AxDiagnostics</string>
+    <string name="diagnostics">Diagnostics</string>
     <string name="diagnostics_summary">System information and hardware diagnostics</string>
     <!-- App Spoofing -->
     <string name="game_spoofing">خداع التطبيقات</string>
@@ -718,7 +718,7 @@
         <item quantity="many">Exported %1$d routines</item>
         <item quantity="other">Exported %1$d routines</item>
     </plurals>
-    <string name="ax_bravia_engine">AxBravia Engine</string>
+    <string name="ax_bravia_engine">Bravia Engine</string>
     <string name="ax_bravia_engine_summary">Color enhancement and sharpening</string>
     <string name="ax_bravia_engine_mode">Enhancement mode</string>
     <string name="ax_bravia_engine_off">غير مفعّل</string>

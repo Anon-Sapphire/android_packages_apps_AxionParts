@@ -254,7 +254,7 @@
     <string name="gamespace_summary">Optimize your gaming experience with GameSpace features</string>
     
     <!-- AxDiagnostics -->
-    <string name="diagnostics">AxDiagnostics</string>
+    <string name="diagnostics">Diagnostics</string>
     <string name="diagnostics_summary">System information and hardware diagnostics</string>
     
     <!-- App Spoofing -->
@@ -777,7 +777,7 @@
         <item quantity="other">Exported %1$d routines</item>
     </plurals>
 
-    <string name="ax_bravia_engine">AxBravia Engine</string>
+    <string name="ax_bravia_engine">Bravia Engine</string>
     <string name="ax_bravia_engine_summary">Color enhancement and sharpening</string>
     <string name="ax_bravia_engine_mode">Enhancement mode</string>
     <string name="ax_bravia_engine_off">Off</string>
@@ -819,7 +819,7 @@
     <string name="keywords_app_optimization">app optimization, odex, speed up, dexopt, launch speed, pre-compile</string>
     <!-- HyperOS style shade animation -->
     <string name="qs_glass_category">Panel</string>
-    <string name="qs_glass_title">iOS style QS</string>
+    <string name="qs_glass_title">Glass Panel</string>
     <string name="qs_glass_summary">Control panel that opens from the top right corner. The Notification Center opens from the top left</string>
     <string name="qs_glass_water_title">Clear tiles</string>
     <string name="qs_glass_water_summary">Show the screen behind through the tiles, bent at the edge like water. Not used with the dark look</string>
@@ -827,7 +827,7 @@
     <string name="qs_glass_dark_summary">Dark glass with one color for what is on, instead of clear glass with white tiles</string>
     <string name="qs_glass_blue_title">Blue accent</string>
     <string name="qs_glass_blue_summary">Use blue in the dark look, instead of the wallpaper color</string>
-    <string name="qs_glass_look_title">iOS style QS look</string>
+    <string name="qs_glass_look_title">Glass Panel look</string>
     <string name="qs_glass_look_summary">Clear tiles, dark look and blue accent</string>
     <string name="qs_glass_restart_title">Restart System UI?</string>
     <string name="qs_style_title">Quick Settings style</string>
@@ -895,45 +895,37 @@
     <string name="device_extras_summary">Hardware and device-specific settings</string>
 
 
-    <string name="volume_panel_category">Volume panel</string>
-    <string name="volume_dialog_type_title">Volume style</string>
-    <string name="volume_dialog_type_summary">Select volume dialog style</string>
+    <string name="volume_panel_category">Volume Panel</string>
     <string name="volume_dialog_type_compose">Compose</string>
     <string name="volume_dialog_type_redesigned">Redesigned</string>
     <string name="volume_dialog_type_stock">Stock</string>
     <string name="volume_dialog_type_restart_message">The status bar and the volume panel restart to switch the volume style. The screen goes blank for a few seconds.</string>
-    <string name="compose_volume_style_title">Compose volume panel</string>
+    <string name="compose_volume_style_title">Panel look</string>
     <string name="compose_volume_style_axion">Axion</string>
     <string name="compose_volume_style_lunaris">Lunaris</string>
     <string name="compose_volume_style_moto">Moto</string>
-    <string name="compose_volume_compact_pill_title">Compact volume pill</string>
+    <string name="compose_volume_compact_pill_title">Compact pill</string>
     <string name="compose_volume_compact_pill_summary">Show a slim level indicator when adjusting volume. Tap it to open your selected panel.</string>
-    <string name="volume_panel_vertical_position_title">Volume panel vertical position</string>
-    <string name="volume_panel_vertical_position_summary">Lower values move the panel up. Higher values move it down.</string>
-    <string name="volume_dialog_timeout_title">Volume panel timeout</string>
-    <string name="volume_dialog_timeout_summary">How long the panel stays on screen after the last change</string>
-    <string name="volume_dialog_timeout_value">%1$d ms</string>
-    <string name="volume_dialog_haptic_feedback_title">Volume panel haptics</string>
-    <string name="volume_dialog_haptic_feedback_summary">Vibrate while sliding the volume</string>
+    <string name="volume_panel_vertical_position_title">Vertical position</string>
+    <string name="volume_dialog_timeout_title">Time on screen</string>
+    <string name="volume_dialog_timeout_value">%1$.1f s</string>
+    <string name="volume_dialog_haptic_feedback_title">Haptics</string>
 
-    <!-- Axion: iOS 26 liquid glass passcode screen -->
-    <string name="ax_ios26_bouncer_category">Glass passcode screen</string>
-    <string name="ax_ios26_bouncer_title">iOS 26 glass passcode</string>
-    <string name="ax_ios26_bouncer_summary">Liquid glass keys, dots and pattern for PIN, password and pattern</string>
+    <!-- Axion: liquid glass passcode screen -->
+    <string name="ax_ios26_bouncer_title">Glass Passcode</string>
+    <string name="ax_ios26_bouncer_summary">Glass keys for PIN, password and pattern</string>
     <string name="ax_ios26_bouncer_glass_title">Glass</string>
     <string name="ax_ios26_bouncer_glass_clear">Clear</string>
     <string name="ax_ios26_bouncer_glass_light">Light</string>
     <string name="ax_ios26_bouncer_glass_dark">Dark</string>
     <string name="ax_ios26_bouncer_key_size_title">Key size</string>
-    <string name="ax_ios26_bouncer_key_size_summary">Size of the round PIN keys</string>
     <string name="ax_ios26_bouncer_dim_title">Background dim</string>
-    <string name="ax_ios26_bouncer_dim_summary">Darkens the blurred wallpaper behind the keys</string>
     <string name="ax_ios26_bouncer_scramble_title">Scramble PIN keys</string>
-    <string name="ax_ios26_bouncer_scramble_summary">Shuffle the numbers each time the passcode screen opens</string>
+    <string name="ax_ios26_bouncer_scramble_summary">Digits change places each time</string>
 
     <!-- Axion extras: shade look -->
-    <string name="ax_extras_shade_title">Shade look</string>
-    <string name="ax_extras_shade_summary">Blur, darkness and colours behind the panels</string>
+    <string name="ax_extras_shade_title">Shade Look</string>
+    <string name="ax_extras_shade_summary">Blur, darkness, colours</string>
     <string name="ax_extras_shade_blur">Shade blur</string>
     <string name="ax_extras_shade_blur_summary">Blur behind Quick Settings and notifications</string>
     <string name="ax_extras_shade_darkness">Shade darkness</string>
@@ -951,4 +943,16 @@
     <string name="dynamic_bar_keyguard_large_chips">Large chips</string>
     <string name="dynamic_bar_keyguard_large_chips_summary">Use bigger lock screen chips with two lines of text</string>
     <string name="dynamic_bar_keyguard_events">Lock screen events</string>
+
+    <!-- Axion: Personalize pages -->
+    <string name="feature_state_on">On</string>
+    <string name="feature_state_off">Off</string>
+    <string name="volume_panel_card_summary">Style, position, time on screen and haptics</string>
+    <string name="ax_ios26_bouncer_use">Use Glass Passcode</string>
+    <string name="ax_ios26_bouncer_preview_title">Enter PIN</string>
+    <string name="ax_extras_fine_tuning">Fine tuning</string>
+    <string name="ax_extras_power_menu_restart">Restart</string>
+    <string name="ax_extras_power_menu_off">Off</string>
+    <string name="button_bezel_power">Power</string>
+    <string name="button_bezel_volume">Volume</string>
 </resources>

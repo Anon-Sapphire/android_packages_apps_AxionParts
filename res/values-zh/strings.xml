@@ -223,7 +223,7 @@
     <string name="gamespace">GameSpace</string>
     <string name="gamespace_summary">透過 GameSpace 功能最佳化你的遊戲體驗</string>
     <!-- AxDiagnostics -->
-    <string name="diagnostics">AxDiagnostics</string>
+    <string name="diagnostics">Diagnostics</string>
     <string name="diagnostics_summary">系统信息与硬件诊断</string>
     <!-- App Spoofing -->
     <string name="game_spoofing">應用程式偽裝</string>
@@ -708,7 +708,7 @@
     <plurals name="routines_exported_count">
         <item quantity="other">已导出 %1$d 个自动化任务</item>
     </plurals>
-    <string name="ax_bravia_engine">AxBravia 引擎</string>
+    <string name="ax_bravia_engine">Bravia 引擎</string>
     <string name="ax_bravia_engine_summary">色彩增强和锐化</string>
     <string name="ax_bravia_engine_mode">增强模式</string>
     <string name="ax_bravia_engine_off">關閉</string>

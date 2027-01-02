@@ -16,21 +16,16 @@
 
 package com.android.axion.axionparts.ui.screens
 
-import android.graphics.Color as AndroidColor
 import android.content.Intent
+import android.graphics.Color as AndroidColor
 import android.os.SystemProperties
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -40,7 +35,6 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -57,17 +51,10 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Fingerprint
-import androidx.compose.material.icons.filled.FlashOn
-import androidx.compose.material.icons.filled.GraphicEq
-import androidx.compose.material.icons.filled.Nightlight
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -91,6 +78,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -101,7 +89,11 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.android.axion.axionparts.R
 import com.android.axion.axionparts.device.PersonalizeSlot
-import com.android.axion.axionparts.ui.components.FeatureCard
+import com.android.axion.axionparts.ui.components.CardRow
+import com.android.axion.axionparts.ui.components.FeatureArt
+import com.android.axion.axionparts.ui.components.PictureCard
+import com.android.axion.axionparts.ui.components.SubPages
+import com.android.axion.axionparts.ui.components.WidePictureCard
 import com.android.axion.blur.ui.compose.axDialogGlass
 import com.android.axion.compose.preferences.*
 import com.android.axion.compose.scaffold.AxionScaffold
@@ -112,6 +104,7 @@ private enum class LockscreenSubScreen {
     MEDIA_ART,
     PULSE_VISUALIZER,
     AOD,
+    GLASS_PASSCODE,
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -126,6 +119,7 @@ fun LockscreenFeaturesScreen(onBackClick: () -> Unit) {
             LockscreenSubScreen.MEDIA_ART -> stringResource(R.string.media_art)
             LockscreenSubScreen.PULSE_VISUALIZER -> stringResource(R.string.pulse_visualizer)
             LockscreenSubScreen.AOD -> stringResource(R.string.always_on_display)
+            LockscreenSubScreen.GLASS_PASSCODE -> stringResource(R.string.ax_ios26_bouncer_title)
         }
 
     val handleBack: () -> Unit = {
@@ -139,38 +133,9 @@ fun LockscreenFeaturesScreen(onBackClick: () -> Unit) {
     BackHandler(enabled = currentScreen != LockscreenSubScreen.MAIN, onBack = handleBack)
 
     AxionScaffold(title = screenTitle, onBackClick = handleBack) { innerPadding ->
-        val motionScheme = MaterialTheme.motionScheme
-        AnimatedContent(
-            targetState = currentScreen,
-            transitionSpec = {
-                val isNavigatingForward = targetState != LockscreenSubScreen.MAIN
-
-                if (isNavigatingForward) {
-
-                    (slideInHorizontally(
-                            animationSpec = motionScheme.defaultSpatialSpec(),
-                            initialOffsetX = { fullWidth -> fullWidth },
-                        ) + fadeIn(animationSpec = motionScheme.defaultEffectsSpec()))
-                        .togetherWith(
-                            slideOutHorizontally(
-                                animationSpec = motionScheme.defaultSpatialSpec(),
-                                targetOffsetX = { fullWidth -> -fullWidth / 3 },
-                            ) + fadeOut(animationSpec = motionScheme.defaultEffectsSpec())
-                        )
-                } else {
-
-                    (slideInHorizontally(
-                            animationSpec = motionScheme.defaultSpatialSpec(),
-                            initialOffsetX = { fullWidth -> -fullWidth / 3 },
-                        ) + fadeIn(animationSpec = motionScheme.defaultEffectsSpec()))
-                        .togetherWith(
-                            slideOutHorizontally(
-                                animationSpec = motionScheme.defaultSpatialSpec(),
-                                targetOffsetX = { fullWidth -> fullWidth },
-                            ) + fadeOut(animationSpec = motionScheme.defaultEffectsSpec())
-                        )
-                }
-            },
+        SubPages(
+            page = currentScreen,
+            isForward = { _, to -> to != LockscreenSubScreen.MAIN },
             label = "screenTransition",
         ) { screen ->
             when (screen) {
@@ -183,6 +148,9 @@ fun LockscreenFeaturesScreen(onBackClick: () -> Unit) {
                             currentScreen = LockscreenSubScreen.PULSE_VISUALIZER
                         },
                         onNavigateToAod = { currentScreen = LockscreenSubScreen.AOD },
+                        onNavigateToGlassPasscode = {
+                            currentScreen = LockscreenSubScreen.GLASS_PASSCODE
+                        },
                     )
                 LockscreenSubScreen.EDGE_LIGHT ->
                     EdgeLightContent(modifier = Modifier.padding(innerPadding))
@@ -191,6 +159,8 @@ fun LockscreenFeaturesScreen(onBackClick: () -> Unit) {
                 LockscreenSubScreen.PULSE_VISUALIZER ->
                     PulseVisualizerContent(modifier = Modifier.padding(innerPadding))
                 LockscreenSubScreen.AOD -> AodContent(modifier = Modifier.padding(innerPadding))
+                LockscreenSubScreen.GLASS_PASSCODE ->
+                    GlassPasscodeContent(modifier = Modifier.padding(innerPadding))
             }
         }
     }
@@ -203,6 +173,7 @@ private fun LockscreenMainContent(
     onNavigateToMediaArt: () -> Unit,
     onNavigateToPulse: () -> Unit,
     onNavigateToAod: () -> Unit,
+    onNavigateToGlassPasscode: () -> Unit,
 ) {
     Column(
         modifier =
@@ -213,150 +184,63 @@ private fun LockscreenMainContent(
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // Lunaris lock screen clocks and widgets live in the Lock Styles app.
             val context = LocalContext.current
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                FeatureCard(
-                    title = stringResource(R.string.ls_clock_title),
-                    subtitle = stringResource(R.string.ls_clock_summary),
-                    icon = Icons.Filled.Schedule,
-                    onClick = {
-                        runCatching {
-                            context.startActivity(
-                                Intent("org.lunaris.lockstyles.action.LOCK_SCREEN_CLOCK")
-                                    .setPackage("org.lunaris.lockstyles")
-                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            )
-                        }
-                    },
-                    illustrationColor = MaterialTheme.colorScheme.primaryContainer,
-                    iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                FeatureCard(
+            WidePictureCard(
+                title = stringResource(R.string.ls_clock_title),
+                subtitle = stringResource(R.string.ls_clock_summary),
+                art = FeatureArt.CLOCK,
+                onClick = {
+                    runCatching {
+                        context.startActivity(
+                            Intent("org.lunaris.lockstyles.action.LOCK_SCREEN_CLOCK")
+                                .setPackage("org.lunaris.lockstyles")
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    }
+                },
+            )
+            CardRow {
+                PictureCard(
                     title = stringResource(R.string.edge_light),
                     subtitle = stringResource(R.string.edge_light_description),
-                    icon = Icons.Filled.FlashOn,
+                    art = FeatureArt.EDGE_LIGHT,
                     onClick = onNavigateToEdgeLight,
-                    illustrationColor = MaterialTheme.colorScheme.primaryContainer,
-                    iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.weight(1f),
                 )
-                FeatureCard(
+                PictureCard(
                     title = stringResource(R.string.media_art),
                     subtitle = stringResource(R.string.media_art_description),
-                    icon = Icons.Filled.Album,
+                    art = FeatureArt.MEDIA_ART,
                     onClick = onNavigateToMediaArt,
-                    illustrationColor = MaterialTheme.colorScheme.secondaryContainer,
-                    iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                     modifier = Modifier.weight(1f),
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                FeatureCard(
+            CardRow {
+                PictureCard(
                     title = stringResource(R.string.pulse_visualizer),
                     subtitle = stringResource(R.string.pulse_visualizer_description),
-                    icon = Icons.Filled.GraphicEq,
+                    art = FeatureArt.PULSE,
                     onClick = onNavigateToPulse,
-                    illustrationColor = MaterialTheme.colorScheme.tertiaryContainer,
-                    iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                     modifier = Modifier.weight(1f),
                 )
-                FeatureCard(
+                PictureCard(
                     title = stringResource(R.string.always_on_display),
                     subtitle = stringResource(R.string.always_on_display_description),
-                    icon = Icons.Filled.Nightlight,
+                    art = FeatureArt.AOD,
                     onClick = onNavigateToAod,
-                    illustrationColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
             }
+            WidePictureCard(
+                title = stringResource(R.string.ax_ios26_bouncer_title),
+                subtitle = stringResource(R.string.ax_ios26_bouncer_summary),
+                art = FeatureArt.PASSCODE,
+                onClick = onNavigateToGlassPasscode,
+            )
         }
-
-        Spacer(modifier = Modifier.height(12.dp))
-        Ios26BouncerSection()
 
         MaintainerPartsSection(slot = PersonalizeSlot.LOCKSCREEN)
 
         Spacer(modifier = Modifier.height(32.dp))
-    }
-}
-
-/** Axion: iOS 26 liquid glass passcode screen (PIN, password and pattern). */
-@Composable
-private fun Ios26BouncerSection() {
-    val enabled by rememberSettingBoolean("ax_ios26_bouncer", SettingsType.SECURE, false)
-    val glass by rememberSettingString("ax_ios26_bouncer_glass", SettingsType.SECURE, "0")
-    val clear = stringResource(R.string.ax_ios26_bouncer_glass_clear)
-    val light = stringResource(R.string.ax_ios26_bouncer_glass_light)
-    val dark = stringResource(R.string.ax_ios26_bouncer_glass_dark)
-
-    PreferenceGroup(title = stringResource(R.string.ax_ios26_bouncer_category)) {
-        item {
-            SecureSettingSwitch(
-                settingKey = "ax_ios26_bouncer",
-                title = stringResource(R.string.ax_ios26_bouncer_title),
-                summary = stringResource(R.string.ax_ios26_bouncer_summary),
-                defaultValue = false,
-            )
-        }
-        item {
-            SecureListPreference(
-                key = "ax_ios26_bouncer_glass",
-                title = stringResource(R.string.ax_ios26_bouncer_glass_title),
-                summary =
-                    when (glass) {
-                        "1" -> light
-                        "2" -> dark
-                        else -> clear
-                    },
-                options = listOf("0" to clear, "1" to light, "2" to dark),
-                defaultValue = "0",
-                dependencyKey = "ax_ios26_bouncer",
-            )
-        }
-        item {
-            SecureSettingSlider(
-                settingKey = "ax_ios26_bouncer_key_size",
-                title = stringResource(R.string.ax_ios26_bouncer_key_size_title),
-                summary = stringResource(R.string.ax_ios26_bouncer_key_size_summary),
-                min = 70,
-                max = 96,
-                defaultValue = 93,
-                unit = "dp",
-                enabled = enabled,
-            )
-        }
-        item {
-            SecureSettingSlider(
-                settingKey = "ax_ios26_bouncer_dim",
-                title = stringResource(R.string.ax_ios26_bouncer_dim_title),
-                summary = stringResource(R.string.ax_ios26_bouncer_dim_summary),
-                min = 0,
-                max = 60,
-                defaultValue = 36,
-                unit = "%",
-                enabled = enabled,
-            )
-        }
-        item {
-            SecureSettingSwitch(
-                settingKey = "ax_ios26_bouncer_scramble",
-                title = stringResource(R.string.ax_ios26_bouncer_scramble_title),
-                summary = stringResource(R.string.ax_ios26_bouncer_scramble_summary),
-                defaultValue = false,
-            )
-        }
     }
 }
 

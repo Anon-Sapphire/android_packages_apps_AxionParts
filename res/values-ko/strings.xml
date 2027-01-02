@@ -223,7 +223,7 @@
     <string name="gamespace">GameSpace</string>
     <string name="gamespace_summary">GameSpace 기능으로 게임 경험 최적화</string>
     <!-- AxDiagnostics -->
-    <string name="diagnostics">AxDiagnostics</string>
+    <string name="diagnostics">Diagnostics</string>
     <string name="diagnostics_summary">시스템 정보 및 하드웨어 진단</string>
     <!-- App Spoofing -->
     <string name="game_spoofing">앱 스푸핑</string>
@@ -708,7 +708,7 @@
     <plurals name="routines_exported_count">
         <item quantity="other">%1$d개의 루틴을 내보냈습니다.</item>
     </plurals>
-    <string name="ax_bravia_engine">AxBravia 엔진</string>
+    <string name="ax_bravia_engine">Bravia 엔진</string>
     <string name="ax_bravia_engine_summary">색상 향상 및 선명화</string>
     <string name="ax_bravia_engine_mode">향상 모드</string>
     <string name="ax_bravia_engine_off">사용 안함</string>
