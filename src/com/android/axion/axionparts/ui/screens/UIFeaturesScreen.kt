@@ -313,7 +313,6 @@ private fun UIFeaturesMainContent(
             )
         }
 
-        LauncherStyleSection()
 
         MaintainerPartsSection(slot = PersonalizeSlot.UI_FEATURES)
 

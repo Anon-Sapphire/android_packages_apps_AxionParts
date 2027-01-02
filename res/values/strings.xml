@@ -894,14 +894,6 @@
     <string name="device_extras_title">Device features</string>
     <string name="device_extras_summary">Hardware and device-specific settings</string>
 
-    <string name="launcher_style_category">Home screen</string>
-    <string name="launcher_style_title">Launcher style</string>
-    <string name="launcher_style_summary">Home screen, app drawer and recent apps. Each launcher keeps its own layout</string>
-    <string name="launcher_style_pending">The selected launcher starts after a restart</string>
-    <string name="launcher_style_updated">Uninstall the update of the launcher app to choose another launcher</string>
-    <string name="launcher_style_axion">Axion</string>
-    <string name="launcher_style_lunaris">Lunaris</string>
-    <string name="launcher_style_restart_message">Restart your device to change the launcher. The other launcher keeps its icons and widgets.</string>
 
     <string name="volume_panel_category">Volume panel</string>
     <string name="volume_dialog_type_title">Volume style</string>
