@@ -102,6 +102,7 @@ import androidx.compose.ui.window.Dialog
 import com.android.axion.axionparts.R
 import com.android.axion.axionparts.device.PersonalizeSlot
 import com.android.axion.axionparts.ui.components.FeatureCard
+import com.android.axion.blur.ui.compose.axDialogGlass
 import com.android.axion.compose.preferences.*
 import com.android.axion.compose.scaffold.AxionScaffold
 
@@ -986,8 +987,10 @@ private fun ColorPickerDialog(
         Column(
             modifier =
                 Modifier.fillMaxWidth()
-                    .clip(ExpressiveShapes.extraLarge)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .axDialogGlass(
+                        ExpressiveShapes.extraLarge,
+                        MaterialTheme.colorScheme.surfaceContainerHigh,
+                    )
                     .padding(24.dp)
         ) {
             Text(
